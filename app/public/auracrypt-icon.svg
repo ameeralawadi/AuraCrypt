@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="AuraCrypt, white tile">
+  <title>AuraCrypt | Split Apex on white</title>
+  <g transform="translate(50 50) scale(1) translate(-50 -50)">
+    <path d="M33 3H67C79.8 3 86.2 3 91.6 8.4S97 20.2 97 33V67C97 79.8 97 86.2 91.6 91.6S79.8 97 67 97H33C20.2 97 13.8 97 8.4 91.6S3 79.8 3 67V33C3 20.2 3 13.8 8.4 8.4S20.2 3 33 3Z" fill="#FFFFFF"/>
+    <path d="M33 3H67C79.8 3 86.2 3 91.6 8.4S97 20.2 97 33V67C97 79.8 97 86.2 91.6 91.6S79.8 97 67 97H33C20.2 97 13.8 97 8.4 91.6S3 79.8 3 67V33C3 20.2 3 13.8 8.4 8.4S20.2 3 33 3Z" fill="none" stroke="#000000" stroke-opacity="0.23" stroke-width="0.705252" transform="translate(50 50) scale(0.992553) translate(-50 -50)"/>
+  </g>
+  <g fill="#000000" transform="translate(10 9.5) scale(0.8)">
+    <path d="M8 82 43 16h19L27 82Z"/>
+    <path d="M63 28 92 82H72l-7.5-14H42Z"/>
+  </g>
+</svg>

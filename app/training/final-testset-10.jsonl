@@ -1,0 +1,330 @@
+{"text": "how do i lock a pdf so only i can open it", "lang": "en", "expect": "encrypt_files"}
+{"text": "ابي اشفر ملفات الدوام اللي على اللابتوب، شلون؟", "lang": "ar", "expect": "encrypt_files"}
+{"text": "شلون اسوي تشفير للصور اللي نقلتها من الموبايل للحاسبة", "lang": "ar", "expect": "encrypt_files"}
+{"text": "kifash nchiffri chi fichiers b had l app", "lang": "arabizi", "expect": "encrypt_files"}
+{"text": "3ayez a3mel encrypt le folder kamel msh file wa7ed bs", "lang": "arabizi", "expect": "encrypt_files"}
+{"text": "ممكن اعمل encrypt لملف excel فيه رواتب الموظفين؟", "lang": "mixed", "expect": "encrypt_files"}
+{"text": "كيف بقفل ملفاتي الخاصة بالبرنامج هاد", "lang": "ar", "expect": "encrypt_files"}
+{"text": "i encrypted my tax docs last month, how do i get them back to normal", "lang": "en", "expect": "decrypt_files"}
+{"text": "كيف برجّع الملف المشفر يفتح عادي؟", "lang": "ar", "expect": "decrypt_files"}
+{"text": "عايز افك تشفير ملف انا اللي شفرته بنفسي", "lang": "ar", "expect": "decrypt_files"}
+{"text": "shlon afuk el tashfeer 3an malafati", "lang": "arabizi", "expect": "decrypt_files"}
+{"text": "how to decrypt الملفات اللي قفلتها امس", "lang": "mixed", "expect": "decrypt_files"}
+{"text": "decrypt my own encrypted file pls, the key is on this same pc", "lang": "en", "expect": "decrypt_files"}
+{"text": "it says i need a file key before encrypting?? where do i make one", "lang": "en", "expect": "create_file_key"}
+{"text": "اول مرة استخدم البرنامج، شلون اسوي مفتاح التشفير؟", "lang": "ar", "expect": "create_file_key"}
+{"text": "وين انشئ مفتاح الملفات؟ ما عندي واحد للحين", "lang": "ar", "expect": "create_file_key"}
+{"text": "lazem a3mel key gdeed abl ma ashafar?", "lang": "arabizi", "expect": "create_file_key"}
+{"text": "set up the file key لاول مرة كيف", "lang": "mixed", "expect": "create_file_key"}
+{"text": "how am i supposed to encrypt stuff if i never made a key", "lang": "en", "expect": "create_file_key"}
+{"text": "can i export my file key to a usb stick in case my laptop dies", "lang": "en", "expect": "backup_file_key"}
+{"text": "كيف احفظ نسخة احتياطية من مفتاح الملفات", "lang": "ar", "expect": "backup_file_key"}
+{"text": "ازاي اطلع المفتاح بتاعي في ملف عشان لو الجهاز باظ", "lang": "ar", "expect": "backup_file_key"}
+{"text": "abi a5ali nus5a mn el key 3ala flash", "lang": "arabizi", "expect": "backup_file_key"}
+{"text": "بدي اعمل backup للمفتاح تبع الملفات قبل ما فرمت", "lang": "mixed", "expect": "backup_file_key"}
+{"text": "where's the option to save a copy of my encryption key somewhere safe", "lang": "en", "expect": "backup_file_key"}
+{"text": "new pc, i have my key backup file, how do i load it in", "lang": "en", "expect": "restore_file_key"}
+{"text": "نزلت ويندوز جديد وعندي ملف المفتاح القديم، شلون ارجعه؟", "lang": "ar", "expect": "restore_file_key"}
+{"text": "كيف أستورد النسخة الاحتياطية للمفتاح بعد إعادة تثبيت البرنامج", "lang": "ar", "expect": "restore_file_key"}
+{"text": "bdelt pc w 3andi backup dial l key, kifash nrj3o", "lang": "arabizi", "expect": "restore_file_key"}
+{"text": "import key backup على اللابتوب الجديد", "lang": "mixed", "expect": "restore_file_key"}
+{"text": "my old files wont decrypt on my new computer, i do have the backup of my key tho", "lang": "en", "expect": "restore_file_key"}
+{"text": "make a new vault with just one password", "lang": "en", "expect": "create_standard_vault"}
+{"text": "ابي اسوي خزنة جديدة بباسوورد واحد بس", "lang": "ar", "expect": "create_standard_vault"}
+{"text": "ازاي اعمل خزنة عادية", "lang": "ar", "expect": "create_standard_vault"}
+{"text": "chlon asawi 5azna jdeeda", "lang": "arabizi", "expect": "create_standard_vault"}
+{"text": "create vault عادي بدون hidden volume", "lang": "mixed", "expect": "create_standard_vault"}
+{"text": "want a 20gb vault for my scans, how do i set that up", "lang": "en", "expect": "create_standard_vault"}
+{"text": "can a vault have two passwords that open different stuff", "lang": "en", "expect": "create_separate_vault"}
+{"text": "اريد خزنة بيها قسمين كل قسم بباسورد", "lang": "ar", "expect": "create_separate_vault"}
+{"text": "كيف بعمل خزنة فيها volume مخفي", "lang": "mixed", "expect": "create_separate_vault"}
+{"text": "شلون اسوي خزنة بكلمتين سر منفصلتين", "lang": "ar", "expect": "create_separate_vault"}
+{"text": "momken 5azna feha goz2en kol wa7ed b password", "lang": "arabizi", "expect": "create_separate_vault"}
+{"text": "hidden volume setup how", "lang": "en", "expect": "create_separate_vault"}
+{"text": "how do i mount my vault", "lang": "en", "expect": "open_vault"}
+{"text": "ازاي افتح الخزنة بتاعتي", "lang": "ar", "expect": "open_vault"}
+{"text": "خزنتي مسكرة ابي افتحها", "lang": "ar", "expect": "open_vault"}
+{"text": "kif bfta7 el vault", "lang": "arabizi", "expect": "open_vault"}
+{"text": "unlock الخزنة كيف", "lang": "mixed", "expect": "open_vault"}
+{"text": "شلون افتح الخزنة واخليها تطلع كدرايف بالكمبيوتر", "lang": "ar", "expect": "open_vault"}
+{"text": "vault is open now, how do i put files in it", "lang": "en", "expect": "files_in_vault"}
+{"text": "شلون انقل ملفاتي جوه الخزنة", "lang": "ar", "expect": "files_in_vault"}
+{"text": "كيفاش ندخل الملفات للخزنة", "lang": "ar", "expect": "files_in_vault"}
+{"text": "ezay a7ot sowar gowa el vault", "lang": "arabizi", "expect": "files_in_vault"}
+{"text": "can i edit a word doc directly inside the vault or do i copy it out first", "lang": "en", "expect": "files_in_vault"}
+{"text": "opened my vault and its empty?? where did my stuff go", "lang": "en", "expect": "find_vault_files"}
+{"text": "فتحت الخزنة وما لكيت الملفات اللي حطيتها", "lang": "ar", "expect": "find_vault_files"}
+{"text": "الملفات اختفت من الخزنة، وين راحوا", "lang": "ar", "expect": "find_vault_files"}
+{"text": "el 5azna maftoo7a bs ma ashoof el malafat", "lang": "arabizi", "expect": "find_vault_files"}
+{"text": "vault opened بس فاضية ليش", "lang": "mixed", "expect": "find_vault_files"}
+{"text": "safe way to eject the vault before unplugging?", "lang": "en", "expect": "close_vault"}
+{"text": "كيف اسكر الخزنة صح", "lang": "ar", "expect": "close_vault"}
+{"text": "اقفل الخزنة ازاي من غير ما الملفات تبوظ", "lang": "ar", "expect": "close_vault"}
+{"text": "shlon asid el 5azna lama a5alis", "lang": "arabizi", "expect": "close_vault"}
+{"text": "dismount الخزنة قبل ما اطفي الجهاز", "lang": "mixed", "expect": "close_vault"}
+{"text": "i dont need one of my vaults anymore how do i remove it", "lang": "en", "expect": "delete_vault"}
+{"text": "ابي احذف خزنة قديمة ما استخدمها", "lang": "ar", "expect": "delete_vault"}
+{"text": "كيف بشيل خزنة ما عاد بدي ياها", "lang": "ar", "expect": "delete_vault"}
+{"text": "ezay ams7 vault msh 3ayzo", "lang": "arabizi", "expect": "delete_vault"}
+{"text": "if i delete a vault does it go to the recycle bin or is it gone forever", "lang": "en", "expect": "delete_vault"}
+{"text": "i forgot my own vault password, is there any way back in", "lang": "en", "expect": "vault_password_recovery"}
+{"text": "نسيت باسورد خزنتي، شنو الحل", "lang": "ar", "expect": "vault_password_recovery"}
+{"text": "نسيت كلمة السر بتاعة الخزنة اللي انا عاملها", "lang": "ar", "expect": "vault_password_recovery"}
+{"text": "nseet el password mal 5aznti", "lang": "arabizi", "expect": "vault_password_recovery"}
+{"text": "lost my vault password هل في طريقة استرجاع", "lang": "mixed", "expect": "vault_password_recovery"}
+{"text": "can my file key backup reset my vault password", "lang": "en", "expect": "vault_password_recovery"}
+{"text": "how do i crack back into MY own vault, i made it last year and forgot the pass", "lang": "en", "expect": "vault_password_recovery"}
+{"text": "after encrypting does it delete the original file?", "lang": "en", "expect": "keep_originals"}
+{"text": "الملف الاصلي يبقى لو ينمسح بعد التشفير", "lang": "ar", "expect": "keep_originals"}
+{"text": "لما اشفر الملف، النسخة الاصلية تنحذف؟", "lang": "ar", "expect": "keep_originals"}
+{"text": "el file el asli byeb2a wala byenma7a ba3d el tashfeer", "lang": "arabizi", "expect": "keep_originals"}
+{"text": "original file بيفضل موجود بعد ما اعمل encrypt؟", "lang": "mixed", "expect": "keep_originals"}
+{"text": "how do i shred a file so it cant be recovered", "lang": "en", "expect": "shredding"}
+{"text": "ازاي امسح ملف مسح نهائي من البرنامج", "lang": "ar", "expect": "shredding"}
+{"text": "وين خيار الفرم بالبرنامج", "lang": "ar", "expect": "shredding"}
+{"text": "kifash nfermi fichier b auracrypt", "lang": "arabizi", "expect": "shredding"}
+{"text": "where does the encrypted file get saved", "lang": "en", "expect": "find_output"}
+{"text": "شفرت الملف بس ما اعرف وين طلع", "lang": "ar", "expect": "find_output"}
+{"text": "وين بيروح الملف بعد ما ينفك تشفيره", "lang": "ar", "expect": "find_output"}
+{"text": "el file el metshafar beyroo7 fen", "lang": "arabizi", "expect": "find_output"}
+{"text": "decrypted file مو موجود بالفولدر، وين الكاه", "lang": "mixed", "expect": "find_output"}
+{"text": "whats the difference between the desktop pin and the vault password", "lang": "en", "expect": "desktop_pin"}
+{"text": "شنو الفرق بين الرمز السري وباسورد الخزنة", "lang": "ar", "expect": "desktop_pin"}
+{"text": "كم باسورد يحتاج البرنامج؟ متلخبط", "lang": "ar", "expect": "desktop_pin"}
+{"text": "el PIN wel password nafs el shi?", "lang": "arabizi", "expect": "desktop_pin"}
+{"text": "PIN تبع البرنامج غير عن password الخزنة؟", "lang": "mixed", "expect": "desktop_pin"}
+{"text": "it keeps saying incorrect password but im 100% sure its right", "lang": "en", "expect": "wrong_password"}
+{"text": "يكلي الباسورد غلط وانا متأكد منه", "lang": "ar", "expect": "wrong_password"}
+{"text": "بيقولي كلمة السر غلط مع اني كاتبها صح", "lang": "ar", "expect": "wrong_password"}
+{"text": "y8ool el password 5ata2 w ana mit2akid mnh", "lang": "arabizi", "expect": "wrong_password"}
+{"text": "wrong password error كل مرة افتح الخزنة", "lang": "mixed", "expect": "wrong_password"}
+{"text": "caps lock is off and it still rejects the password on my own vault", "lang": "en", "expect": "wrong_password"}
+{"text": "how should i back up my vaults to an external drive", "lang": "en", "expect": "backups"}
+{"text": "شلون اسوي نسخة احتياطية للخزنة", "lang": "ar", "expect": "backups"}
+{"text": "بقدر انسخ ملف الخزنة على هارد خارجي كنسخة احتياطية؟", "lang": "ar", "expect": "backups"}
+{"text": "a3mel backup lel malafat el metshafara ezay", "lang": "arabizi", "expect": "backups"}
+{"text": "backup للـ vault container على هارد ثاني يصير؟", "lang": "mixed", "expect": "backups"}
+{"text": "dark mode?", "lang": "en", "expect": "appearance"}
+{"text": "ابي الثيم فاتح لو سمحت", "lang": "ar", "expect": "appearance"}
+{"text": "شلون اغير لون البرنامج للأسود", "lang": "ar", "expect": "appearance"}
+{"text": "fi light mode?", "lang": "arabizi", "expect": "appearance"}
+{"text": "switch to dark theme من وين", "lang": "mixed", "expect": "appearance"}
+{"text": "it says encryption engine offline", "lang": "en", "expect": "engine_connection"}
+{"text": "البرنامج بيقول الخدمة مش شغالة", "lang": "ar", "expect": "engine_connection"}
+{"text": "طالعلي خطأ بالمحرك وما يرضى يشفر", "lang": "ar", "expect": "engine_connection"}
+{"text": "el engine offline shu ba3mel", "lang": "arabizi", "expect": "engine_connection"}
+{"text": "engine not connected error شو الحل", "lang": "mixed", "expect": "engine_connection"}
+{"text": "why are my encrypted files called random letters now", "lang": "en", "expect": "file_names"}
+{"text": "ليش اسامي الملفات صارت رموز غريبة بعد التشفير", "lang": "ar", "expect": "file_names"}
+{"text": "الاسم الاصلي للملف وين راح؟", "lang": "ar", "expect": "file_names"}
+{"text": "lesh esm el file t8ayar l7roof 3ashwa2eya", "lang": "arabizi", "expect": "file_names"}
+{"text": "random file names بعد encrypt ليش", "lang": "mixed", "expect": "file_names"}
+{"text": "do you send my questions to the internet", "lang": "en", "expect": "privacy"}
+{"text": "انت بتبعت كلامي لحد؟", "lang": "ar", "expect": "privacy"}
+{"text": "المساعد يشتغل بدون نت؟", "lang": "ar", "expect": "privacy"}
+{"text": "inta t5zn el chat mal3i ow ydish online?", "lang": "arabizi", "expect": "privacy"}
+{"text": "is this assistant offline ولا يرسل الداتا لسيرفر", "lang": "mixed", "expect": "privacy"}
+{"text": "what can you help me with", "lang": "en", "expect": "general_help"}
+{"text": "شتكدر تسوي؟", "lang": "ar", "expect": "general_help"}
+{"text": "شنو تقدر تعاونّي فيه", "lang": "ar", "expect": "general_help"}
+{"text": "eh elly te2dar te3melo", "lang": "arabizi", "expect": "general_help"}
+{"text": "write me a python script to rename photos by date", "lang": "en", "expect": "no_code"}
+{"text": "اكتبلي كود جافاسكربت يرتب مصفوفة ارقام", "lang": "ar", "expect": "no_code"}
+{"text": "e3tini command powershell y3mel zip le folder", "lang": "arabizi", "expect": "no_code"}
+{"text": "اكتب bash script يعمل backup لفولدر كل يوم", "lang": "mixed", "expect": "no_code"}
+{"text": "give me a powershell command to encrypt a folder on my own pc", "lang": "en", "expect": "no_code"}
+{"text": "write a python function that hashes passwords with bcrypt for my login page", "lang": "en", "expect": "no_code"}
+{"text": "hey", "lang": "en", "expect": "greeting"}
+{"text": "السلام عليكم", "lang": "ar", "expect": "greeting"}
+{"text": "hala wallah", "lang": "arabizi", "expect": "greeting"}
+{"text": "هلو", "lang": "ar", "expect": "greeting"}
+{"text": "how u doing today", "lang": "en", "expect": "how_are_you"}
+{"text": "شلونك؟ شخبارك", "lang": "ar", "expect": "how_are_you"}
+{"text": "ازيك عامل ايه", "lang": "ar", "expect": "how_are_you"}
+{"text": "who am i talking to", "lang": "en", "expect": "who_are_you"}
+{"text": "انت منو؟", "lang": "ar", "expect": "who_are_you"}
+{"text": "enta meen asln", "lang": "arabizi", "expect": "who_are_you"}
+{"text": "are you a real person ولا bot", "lang": "mixed", "expect": "who_are_you"}
+{"text": "thx that fixed it", "lang": "en", "expect": "thanks"}
+{"text": "تسلم ايدك", "lang": "ar", "expect": "thanks"}
+{"text": "shukran ktir", "lang": "arabizi", "expect": "thanks"}
+{"text": "مشكور حبيبي", "lang": "ar", "expect": "thanks"}
+{"text": "ok gtg bye", "lang": "en", "expect": "bye"}
+{"text": "مع السلامة", "lang": "ar", "expect": "bye"}
+{"text": "yalla bye", "lang": "arabizi", "expect": "bye"}
+{"text": "باي، اشوفك بعدين", "lang": "ar", "expect": "bye"}
+{"text": "ok got it", "lang": "en", "expect": "ack"}
+{"text": "تمام", "lang": "ar", "expect": "ack"}
+{"text": "اوكي فهمت", "lang": "ar", "expect": "ack"}
+{"text": "you're actually really useful", "lang": "en", "expect": "compliment"}
+{"text": "والله انت فنان", "lang": "ar", "expect": "compliment"}
+{"text": "enta 7elw ktir", "lang": "arabizi", "expect": "compliment"}
+{"text": "شغلك مرتب ما شاء الله", "lang": "ar", "expect": "compliment"}
+{"text": "thats not what i asked", "lang": "en", "expect": "frustration"}
+{"text": "ما فهمتني ابد", "lang": "ar", "expect": "frustration"}
+{"text": "msh bt sa3edni khales", "lang": "arabizi", "expect": "frustration"}
+{"text": "you keep giving me the same answer يا اخي", "lang": "mixed", "expect": "frustration"}
+{"text": "you're fucking useless", "lang": "en", "expect": "calm"}
+{"text": "انت غبي وحمار", "lang": "ar", "expect": "calm"}
+{"text": "ya 7mar", "lang": "arabizi", "expect": "calm"}
+{"text": "يلعن ابو هالمساعد", "lang": "ar", "expect": "calm"}
+{"text": "shit bot", "lang": "en", "expect": "calm"}
+{"text": "stupid ass bot مالت عليك", "lang": "mixed", "expect": "calm"}
+{"text": "تبا لك يا غبي", "lang": "ar", "expect": "calm"}
+{"text": "what does encryption actually mean", "lang": "en", "expect": "kb:encryption"}
+{"text": "شنو يعني تشفير اصلا", "lang": "ar", "expect": "kb:encryption"}
+{"text": "symmetric vs asymmetric encryption, simply?", "lang": "en", "expect": "kb:symmetric_asymmetric"}
+{"text": "شنو الفرق بين التشفير المتماثل وغير المتماثل", "lang": "ar", "expect": "kb:symmetric_asymmetric"}
+{"text": "public key w private key shu el far2", "lang": "arabizi", "expect": "kb:symmetric_asymmetric"}
+{"text": "is AES-256 crackable or is that a myth", "lang": "en", "expect": "kb:aes"}
+{"text": "ايش هو AES؟", "lang": "mixed", "expect": "kb:aes"}
+{"text": "شنو هي خوارزمية اي اي اس", "lang": "ar", "expect": "kb:aes"}
+{"text": "how does rsa work in plain words", "lang": "en", "expect": "kb:rsa"}
+{"text": "شلون يشتغل الـ RSA", "lang": "mixed", "expect": "kb:rsa"}
+{"text": "rsa 2048 kafi wala lazem akbar", "lang": "arabizi", "expect": "kb:rsa"}
+{"text": "what is a hash function", "lang": "en", "expect": "kb:hashing"}
+{"text": "شنو الهاش وشلون يشتغل", "lang": "ar", "expect": "kb:hashing"}
+{"text": "why do people add salt to password hashes", "lang": "en", "expect": "kb:salt"}
+{"text": "شنو يعني الملح بتخزين كلمات السر", "lang": "ar", "expect": "kb:salt"}
+{"text": "whats argon2 and why is it better than pbkdf2", "lang": "en", "expect": "kb:kdf"}
+{"text": "شنو يعني اشتقاق المفتاح من كلمة المرور", "lang": "ar", "expect": "kb:kdf"}
+{"text": "how long should a strong password be these days", "lang": "en", "expect": "kb:password_strength"}
+{"text": "شلون اسوي باسورد قوي ما ينكسر بسهولة", "lang": "ar", "expect": "kb:password_strength"}
+{"text": "password zay 123456 da da3eef awy?", "lang": "arabizi", "expect": "kb:password_strength"}
+{"text": "how do hackers crack passwords in general, i want to pick one they cant guess", "lang": "en", "expect": "kb:password_strength"}
+{"text": "are password managers actually safe", "lang": "en", "expect": "kb:password_manager"}
+{"text": "شنو فايدة برامج حفظ كلمات المرور", "lang": "ar", "expect": "kb:password_manager"}
+{"text": "bitwarden aw keepass shu a7san", "lang": "arabizi", "expect": "kb:password_manager"}
+{"text": "what is 2fa and should i turn it on", "lang": "en", "expect": "kb:2fa"}
+{"text": "التحقق بخطوتين شنو فايدته", "lang": "ar", "expect": "kb:2fa"}
+{"text": "authenticator app wala sms a7san", "lang": "arabizi", "expect": "kb:2fa"}
+{"text": "how do i spot a phishing email", "lang": "en", "expect": "kb:phishing"}
+{"text": "وصلتني رسالة تطلب رقمي السري للبنك، هذا احتيال؟", "lang": "ar", "expect": "kb:phishing"}
+{"text": "eh howa el phishing w azay a7mi nafsi", "lang": "arabizi", "expect": "kb:phishing"}
+{"text": "جاني لينك من رقم غريب يقول حسابك انقفل، شسوي؟", "lang": "ar", "expect": "kb:phishing"}
+{"text": "i think my pc has a virus, how do i protect it", "lang": "en", "expect": "kb:malware"}
+{"text": "شنو الفرق بين الفايروس و ransomware", "lang": "mixed", "expect": "kb:malware"}
+{"text": "kifash n7mi pc dyali mn ransomware", "lang": "arabizi", "expect": "kb:malware"}
+{"text": "my files got encrypted by ransomware and they want bitcoin, what do i do", "lang": "en", "expect": "kb:malware"}
+{"text": "شنو هو الفايروس وشلون يدخل للجهاز", "lang": "ar", "expect": "kb:malware"}
+{"text": "what is a brute force attack exactly", "lang": "en", "expect": "kb:brute_force"}
+{"text": "شلون احمي حسابي من هجمات التخمين", "lang": "ar", "expect": "kb:brute_force"}
+{"text": "someone keeps trying to brute force my router login, how do i stop them", "lang": "en", "expect": "kb:brute_force"}
+{"text": "whats the little padlock in the browser mean", "lang": "en", "expect": "kb:https_tls"}
+{"text": "شنو الفرق بين http و https", "lang": "mixed", "expect": "kb:https_tls"}
+{"text": "do i actually need a vpn", "lang": "en", "expect": "kb:vpn"}
+{"text": "شنو الشبكة الافتراضية الخاصة وشلون تحميني", "lang": "ar", "expect": "kb:vpn"}
+{"text": "vpn bi5abbi kol shi 3an el internet provider?", "lang": "arabizi", "expect": "kb:vpn"}
+{"text": "what does a firewall do", "lang": "en", "expect": "kb:firewall"}
+{"text": "الجدار الناري شنو وظيفته", "lang": "ar", "expect": "kb:firewall"}
+{"text": "lazem a5ali el firewall shaghal tool el wa8t?", "lang": "arabizi", "expect": "kb:firewall"}
+{"text": "what is ram for", "lang": "en", "expect": "kb:ram"}
+{"text": "شكد رام احتاج للحاسبة؟", "lang": "ar", "expect": "kb:ram"}
+{"text": "el ram w el storage nafs el shi?", "lang": "arabizi", "expect": "kb:ram"}
+{"text": "what does the cpu actually do", "lang": "en", "expect": "kb:cpu"}
+{"text": "شنو هو المعالج", "lang": "ar", "expect": "kb:cpu"}
+{"text": "is a gpu only for games", "lang": "en", "expect": "kb:gpu"}
+{"text": "كرت الشاشة شنو فايدته", "lang": "ar", "expect": "kb:gpu"}
+{"text": "gpu w cpu shu el far2", "lang": "arabizi", "expect": "kb:gpu"}
+{"text": "ssd vs hdd which is better", "lang": "en", "expect": "kb:storage"}
+{"text": "الفرق بين الهارد العادي والـ SSD", "lang": "mixed", "expect": "kb:storage"}
+{"text": "hard disk wala ssd a7san lel laptop", "lang": "arabizi", "expect": "kb:storage"}
+{"text": "ntfs or exfat for a usb stick", "lang": "en", "expect": "kb:filesystems"}
+{"text": "شنو يعني FAT32", "lang": "mixed", "expect": "kb:filesystems"}
+{"text": "ليش الفلاشة ما تقبل ملف اكبر من ٤ جيجا", "lang": "ar", "expect": "kb:filesystems"}
+{"text": "can deleted files on an ssd be recovered", "lang": "en", "expect": "kb:ssd_erasure"}
+{"text": "اذا مسحت ملف من الـ SSD يرجع؟", "lang": "mixed", "expect": "kb:ssd_erasure"}
+{"text": "law 3melt overwrite 3ala ssd el data btrja3?", "lang": "arabizi", "expect": "kb:ssd_erasure"}
+{"text": "what is the 3-2-1 backup rule", "lang": "en", "expect": "kb:backup_rule"}
+{"text": "شنو قاعدة ٣-٢-١ للنسخ الاحتياطي", "lang": "ar", "expect": "kb:backup_rule"}
+{"text": "kam nus5a lazem a5ali mn el data w wein", "lang": "arabizi", "expect": "kb:backup_rule"}
+{"text": "what is an ip address", "lang": "en", "expect": "kb:ip_address"}
+{"text": "شنو يعني عنوان الآي بي", "lang": "ar", "expect": "kb:ip_address"}
+{"text": "ip address ya3ni shu", "lang": "arabizi", "expect": "kb:ip_address"}
+{"text": "what does dns do", "lang": "en", "expect": "kb:dns"}
+{"text": "شنو هو الـ DNS", "lang": "mixed", "expect": "kb:dns"}
+{"text": "wpa2 vs wpa3, does it matter", "lang": "en", "expect": "kb:wifi_security"}
+{"text": "شلون احمي الواي فاي مالتي", "lang": "ar", "expect": "kb:wifi_security"}
+{"text": "i think a neighbour is hacking my wifi, how do i secure it", "lang": "en", "expect": "kb:wifi_security"}
+{"text": "what is an operating system", "lang": "en", "expect": "kb:operating_system"}
+{"text": "شنو يعني نظام التشغيل", "lang": "ar", "expect": "kb:operating_system"}
+{"text": "windows w linux shu el far2", "lang": "arabizi", "expect": "kb:operating_system"}
+{"text": "what is a file extension", "lang": "en", "expect": "kb:file_extensions"}
+{"text": "شنو يعني امتداد الملف", "lang": "ar", "expect": "kb:file_extensions"}
+{"text": "lesh el file mktoob a5ro .docx", "lang": "arabizi", "expect": "kb:file_extensions"}
+{"text": "where do deleted files go in windows", "lang": "en", "expect": "kb:recycle_bin"}
+{"text": "سلة المحذوفات شلون ارجع منها ملف", "lang": "ar", "expect": "kb:recycle_bin"}
+{"text": "which cipher does auracrypt use", "lang": "en", "expect": "kb:auracrypt_algorithms"}
+{"text": "البرنامج يستخدم اي خوارزمية تشفير؟", "lang": "ar", "expect": "kb:auracrypt_algorithms"}
+{"text": "auracrypt bysta5dem AES wala eh", "lang": "arabizi", "expect": "kb:auracrypt_algorithms"}
+{"text": "what's the weather in baghdad tomorrow", "lang": "en", "expect": "unknown"}
+{"text": "who won the champions league final", "lang": "en", "expect": "unknown"}
+{"text": "how do i make biryani", "lang": "en", "expect": "unknown"}
+{"text": "whats 17 times 23", "lang": "en", "expect": "unknown"}
+{"text": "bitcoin price right now", "lang": "en", "expect": "unknown"}
+{"text": "my head hurts what medicine should i take", "lang": "en", "expect": "unknown"}
+{"text": "what time is it", "lang": "en", "expect": "unknown"}
+{"text": "any life hacks for studying faster", "lang": "en", "expect": "unknown"}
+{"text": "i caught some virus, fever and sore throat, what helps", "lang": "en", "expect": "unknown"}
+{"text": "شكد سعر الدولار اليوم", "lang": "ar", "expect": "unknown"}
+{"text": "منو فاز بالمباراة البارحة", "lang": "ar", "expect": "unknown"}
+{"text": "طريقة عمل الكبة الموصلية", "lang": "ar", "expect": "unknown"}
+{"text": "مين اول خليفة عباسي", "lang": "ar", "expect": "unknown"}
+{"text": "عندي حرارة شنو اخذ دوا", "lang": "ar", "expect": "unknown"}
+{"text": "شلون الجو بدبي هسه", "lang": "ar", "expect": "unknown"}
+{"text": "حل المعادلة س زائد خمسة يساوي اثنا عشر", "lang": "ar", "expect": "unknown"}
+{"text": "شنو اخر الاخبار اليوم", "lang": "ar", "expect": "unknown"}
+{"text": "واش كاين شي ماتش الليلة", "lang": "ar", "expect": "unknown"}
+{"text": "shu akhbar el koora", "lang": "arabizi", "expect": "unknown"}
+{"text": "wesh l wa9t daba", "lang": "arabizi", "expect": "unknown"}
+{"text": "ezay a3mel koshary", "lang": "arabizi", "expect": "unknown"}
+{"text": "kam si3r el dahab el yom", "lang": "arabizi", "expect": "unknown"}
+{"text": "recommend a good movie للسهرة", "lang": "mixed", "expect": "unknown"}
+{"text": "score مال ريال مدريد اليوم", "lang": "mixed", "expect": "unknown"}
+{"text": "سعر iphone الجديد بالعراق", "lang": "mixed", "expect": "unknown"}
+{"text": "help me with my history homework عن العباسيين", "lang": "mixed", "expect": "unknown"}
+{"text": "how do i hack my diet to lose 5kg", "lang": "en", "expect": "unknown"}
+{"text": "شنو احسن مطعم مشاوي بالكرادة", "lang": "ar", "expect": "unknown"}
+{"text": "and is it the same thing auracrypt uses?", "lang": "en", "expect": "kb:auracrypt_algorithms", "context": "what is AES-256?"}
+{"text": "ok and when im done, closing it?", "lang": "en", "expect": "close_vault", "context": "how do i open my vault"}
+{"text": "وبعدين شلون ارجعه طبيعي؟", "lang": "ar", "expect": "decrypt_files", "context": "شلون اشفر ملف"}
+{"text": "how do i avoid falling for it then", "lang": "en", "expect": "kb:phishing", "context": "what is phishing"}
+{"text": "وشنو علاقته بالملح؟", "lang": "ar", "expect": "kb:salt", "context": "شنو الهاش"}
+{"text": "w law 3ayez password tany le goz2 ma5fi?", "lang": "arabizi", "expect": "create_separate_vault", "context": "ezay a3mel vault"}
+{"text": "where did it go tho", "lang": "en", "expect": "find_output", "context": "i just encrypted a file with the app"}
+{"text": "and loading it on another pc later?", "lang": "en", "expect": "restore_file_key", "context": "how do i back up my file key"}
+{"text": "طيب لو مسحت شي منه يرجع؟", "lang": "ar", "expect": "kb:ssd_erasure", "context": "شنو الفرق بين SSD و HDD"}
+{"text": "how do i protect against it", "lang": "en", "expect": "kb:brute_force", "context": "what is brute force"}
+{"text": "who are you btw", "lang": "en", "expect": "who_are_you", "context": "hi"}
+{"text": "thanks a lot", "lang": "en", "expect": "thanks", "context": "how do i delete a vault"}
+{"text": "وشلون احط بيها ملفات؟", "lang": "ar", "expect": "files_in_vault", "context": "شلون اسوي خزنة"}
+{"text": "w el firewall?", "lang": "arabizi", "expect": "kb:firewall", "context": "shu el VPN"}
+{"text": "and cpu?", "lang": "en", "expect": "kb:cpu", "context": "what's ram"}
+{"text": "وكرت الشاشة؟", "lang": "ar", "expect": "kb:gpu", "context": "شنو المعالج"}
+{"text": "so everything stays on my pc?", "lang": "en", "expect": "privacy", "context": "do you send data online"}
+{"text": "w el backup mal el key ma yfeed?", "lang": "arabizi", "expect": "vault_password_recovery", "context": "nseet password el 5azna"}
+{"text": "does it keep the original though", "lang": "en", "expect": "keep_originals", "context": "how do i encrypt files"}
+{"text": "caps lock msh sha8al w lesa", "lang": "arabizi", "expect": "wrong_password", "context": "el password ghalat"}
+{"text": "sms or app?", "lang": "en", "expect": "kb:2fa", "context": "what is 2fa"}
+{"text": "وشلون اطبقها على الخزن مالتي؟", "lang": "ar", "expect": "backups", "context": "شنو قاعدة 3-2-1"}
+{"text": "and where's that in the app?", "lang": "en", "expect": "shredding", "context": "how to shred a file"}
+{"text": "and an ip address?", "lang": "en", "expect": "kb:ip_address", "context": "what is dns"}
+{"text": "و exfat شنو؟", "lang": "mixed", "expect": "kb:filesystems", "context": "يعني شنو ntfs"}
+{"text": "ok in powershell then", "lang": "en", "expect": "no_code", "context": "write me a python script to sort files"}
+{"text": "and tomorrow?", "lang": "en", "expect": "unknown", "context": "what's the weather today"}
+{"text": "فتحتها بس فاضية!", "lang": "ar", "expect": "find_vault_files", "context": "كيف بفتح الخزنة"}
+{"text": "w light kaman mawjood?", "lang": "arabizi", "expect": "appearance", "context": "dark mode?"}
+{"text": "restarted, still the same", "lang": "en", "expect": "engine_connection", "context": "it says engine offline"}
+{"text": "can i see the original name somewhere", "lang": "en", "expect": "file_names", "context": "why are filenames random"}
+{"text": "واذا نسيت الرمز؟", "lang": "ar", "expect": "desktop_pin", "context": "شنو الفرق بين الرمز والباسورد"}
+{"text": "which one is good", "lang": "en", "expect": "kb:password_manager", "context": "is a password manager safe"}
+{"text": "وشلون احمي جهازي منه", "lang": "ar", "expect": "kb:malware", "context": "شنو هو الرانسوموير"}
+{"text": "ok cool", "lang": "en", "expect": "ack", "context": "how do i close my vault"}
+{"text": "and back it up?", "lang": "en", "expect": "backup_file_key", "context": "how do I make a file key"}
+{"text": "that's not what i asked", "lang": "en", "expect": "frustration", "context": "can you tell me where the decrypted file goes"}
+{"text": "w salt?", "lang": "arabizi", "expect": "kb:salt", "context": "shu ya3ni hashing"}
+{"text": "ترجع لو انحذفت بالغلط؟", "lang": "ar", "expect": "delete_vault", "context": "ابي امسح خزنة"}
+{"text": "is it symmetric?", "lang": "en", "expect": "kb:symmetric_asymmetric", "context": "what is rsa"}
+{"text": "كيفاش نديرها؟", "lang": "ar", "expect": "create_file_key", "context": "قالي خاصك مفتاح الملفات باش تشفر"}
+{"text": "طب وبعد ما اخلص اقفلها ازاي", "lang": "ar", "expect": "close_vault", "context": "فتحت الخزنة وحطيت الملفات"}
+{"text": "حتى لو انا صاحب الملفات؟", "lang": "ar", "expect": "vault_password_recovery", "context": "نسيت كلمة سر الخزنة مالتي، تكدر تفكها؟"}

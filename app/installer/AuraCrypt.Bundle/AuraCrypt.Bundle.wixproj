@@ -1,0 +1,13 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <OutputType>Bundle</OutputType>
+    <Version Condition=" '$(Version)' == '' ">0.0.0</Version>
+    <OutputName>AuraCrypt-Setup-$(Version)</OutputName>
+    <InstallerRoot>$(MSBuildThisFileDirectory)..\</InstallerRoot>
+    <DefineConstants>Version=$(Version);Root=$(InstallerRoot)..\;SetupUiDir=$(InstallerRoot)out\setupui\;MsiDir=$(InstallerRoot)out\msi\</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.BootstrapperApplications.wixext" Version="5.0.2" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="5.0.2" />
+  </ItemGroup>
+</Project>

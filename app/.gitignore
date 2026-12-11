@@ -1,0 +1,52 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Disposable vault test runs and local validation outputs
+tests/.runs/
+tests/ui-smoke-result.json
+
+# Installer build output
+installer/out
+installer/**/bin
+installer/**/obj
+
+# Local snapshots, Cheap Agent worktrees, Python env
+backups/
+.cheapag/
+training/.venv/
+
+training/models/
+training/out/
+
+# Signing keys: the update private key lives in %USERPROFILE%\.auracrypt-signing and must never be committed
+*.pem
+*.key
+*.p8
+*.pfx
+*.p12
+.auracrypt-signing/
+
+# Python bytecode caches
+__pycache__/

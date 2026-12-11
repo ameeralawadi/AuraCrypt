@@ -1,0 +1,43 @@
+<!-- AuraCrypt application MSI. Installed only through the AuraCrypt setup bundle, which owns the Apps & features entry. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- The UpgradeCode must never change: Windows uses it to recognise older AuraCrypt versions to replace. -->
+  <Package Name="AuraCrypt" Manufacturer="AuraCrypt" Version="$(Version)" UpgradeCode="7A365D33-51A6-4C28-B094-858A2424B018"
+           Scope="perMachine" Compressed="yes" Language="1033">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of AuraCrypt is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Property Id="ARPSYSTEMCOMPONENT" Value="1" />
+    <Property Id="DESKTOPSHORTCUT" Value="1" Secure="yes" />
+    <Property Id="STARTMENUSHORTCUT" Value="1" Secure="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="AuraCrypt" />
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="AuraCrypt">
+      <Files Directory="INSTALLFOLDER" Include="$(AppDir)\**" />
+
+      <Component Id="InstallRecord" Directory="INSTALLFOLDER">
+        <!-- Read back by the next setup version so an upgrade keeps the chosen folder. -->
+        <RegistryValue Root="HKLM" Key="Software\AuraCrypt\Setup" Name="InstallFolder" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+        <!-- Only administrators and SYSTEM may change program files, even in a custom folder outside Program Files:
+             the engine here receives vault passwords. Users keep read and run access. -->
+        <CreateFolder>
+          <PermissionEx Sddl="D:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)" />
+        </CreateFolder>
+      </Component>
+
+      <Component Id="StartMenuShortcut" Directory="ProgramMenuFolder" Condition="STARTMENUSHORTCUT = 1">
+        <Shortcut Id="StartMenuShortcut" Name="AuraCrypt" Description="Encrypted vaults and file protection"
+                  Target="[INSTALLFOLDER]AuraCrypt.exe" WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKLM" Key="Software\AuraCrypt\Setup" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <Component Id="DesktopShortcut" Directory="DesktopFolder" Condition="DESKTOPSHORTCUT = 1">
+        <Shortcut Id="DesktopShortcut" Name="AuraCrypt" Description="Encrypted vaults and file protection"
+                  Target="[INSTALLFOLDER]AuraCrypt.exe" WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKLM" Key="Software\AuraCrypt\Setup" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </Feature>
+  </Package>
+</Wix>

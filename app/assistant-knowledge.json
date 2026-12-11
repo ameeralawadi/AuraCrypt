@@ -1,0 +1,346 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-09",
+  "note": "Offline general knowledge for the AuraCrypt assistant. Plain-language facts only: no code, commands or attack steps. terms are the distinctive words that identify each entry; questions are example phrasings. Add or edit entries here without retraining the model.",
+  "entries": [
+    {
+      "id": "kb_auracrypt_algorithms", "category": "auracrypt", "title": "Algorithms AuraCrypt uses", "title_ar": "الخوارزميات التي يستخدمها AuraCrypt",
+      "terms": ["algorithm", "algorithms", "cipher", "ciphers", "xts", "gcm", "which encryption", "what encryption", "type of encryption", "kind of encryption", "نوع التشفير", "اي تشفير", "خوارزمية", "خوارزميات", "خوارزميه", "algorithim", "algorithem"],
+      "questions": ["which algorithm does auracrypt use", "what encryption does auracrypt use", "is auracrypt aes 256", "what cipher protects my vault", "شنو الخوارزمية اللي يستخدمها البرنامج", "ما نوع التشفير في AuraCrypt"],
+      "answer": {
+        "en": "AuraCrypt protects your vaults and files with AES-256, a widely trusted encryption standard.",
+        "ar": "يحمي AuraCrypt خزناتك وملفاتك بتشفير AES-256، وهو معيار تشفير موثوق على نطاق واسع."
+      },
+      "related": ["kb_encryption"], "source": "docs/engineering/DISCOVERY.md (source-observed native engine), key-service.cjs, docs/VAULT_VALIDATION.md"
+    },
+    {
+      "id": "kb_encryption", "category": "security", "title": "What encryption is", "title_ar": "ما هو التشفير",
+      "terms": ["encryption", "encrypted", "cryptography", "تشفير", "التشفير", "مشفر", "tashfeer", "tashfir", "tashfer"],
+      "questions": ["what is encryption", "how does encryption work", "how does encryption protect my files", "what does encrypted mean", "شنو يعني تشفير", "ما هو التشفير", "shu ya3ni tashfeer"],
+      "answer": {
+        "en": "Encryption turns readable data into scrambled data using a key. Only someone with the right key (or the password it comes from) can turn it back. If a laptop, USB drive or file is lost or stolen, encrypted data stays unreadable to whoever finds it.",
+        "ar": "التشفير يحوّل البيانات المقروءة إلى بيانات غير مفهومة باستخدام مفتاح. فقط من يملك المفتاح الصحيح (أو كلمة المرور التي يُشتق منها) يستطيع إرجاعها. إذا ضاع جهاز أو فلاشة أو ملف أو سُرق، تبقى البيانات المشفرة غير قابلة للقراءة لمن يجدها."
+      },
+      "facets": {
+        "how": {
+          "en": "An encryption algorithm mixes the data with a secret key in many rounds, so the output looks random. Decryption runs the process in reverse with the same key (symmetric encryption) or with a matching private key (asymmetric encryption). Without the key, strong encryption cannot practically be reversed.",
+          "ar": "خوارزمية التشفير تمزج البيانات مع مفتاح سري عبر عدة جولات، فيبدو الناتج عشوائياً. فك التشفير يعكس العملية بنفس المفتاح (تشفير متماثل) أو بمفتاح خاص مطابق (تشفير غير متماثل). بدون المفتاح لا يمكن عملياً عكس التشفير القوي."
+        }
+      },
+      "related": ["kb_aes", "kb_symmetric_asymmetric"], "source": "General cryptography reference (NIST glossary)"
+    },
+    {
+      "id": "kb_symmetric_asymmetric", "category": "security", "title": "Symmetric and asymmetric encryption", "title_ar": "التشفير المتماثل وغير المتماثل",
+      "terms": ["symmetric", "asymmetric", "public key", "private key", "متماثل", "المتماثل", "غير متماثل", "المفتاح العام", "المفتاح الخاص"],
+      "questions": ["what is the difference between symmetric and asymmetric encryption", "what is a public key", "what is public key encryption", "الفرق بين التشفير المتماثل وغير المتماثل"],
+      "answer": {
+        "en": "Symmetric encryption uses one secret key to encrypt and decrypt; it is fast and suits files and disks (AES is an example). Asymmetric encryption uses a key pair: a public key that anyone may have and a private key kept secret; it suits exchanging keys and digital signatures (RSA is an example). Real systems such as HTTPS use both: asymmetric to agree on a key, symmetric for the data.",
+        "ar": "التشفير المتماثل يستخدم مفتاحاً سرياً واحداً للتشفير وفك التشفير، وهو سريع ومناسب للملفات والأقراص (مثل AES). التشفير غير المتماثل يستخدم زوج مفاتيح: مفتاح عام يمكن مشاركته ومفتاح خاص يبقى سرياً، وهو مناسب لتبادل المفاتيح والتوقيعات الرقمية (مثل RSA). الأنظمة الحقيقية مثل HTTPS تستخدم الاثنين: غير المتماثل للاتفاق على مفتاح، والمتماثل للبيانات."
+      },
+      "related": ["kb_aes", "kb_rsa"], "source": "General cryptography reference"
+    },
+    {
+      "id": "kb_aes", "category": "security", "title": "AES", "title_ar": "خوارزمية AES",
+      "terms": ["aes", "aes256", "aes-256", "aes128", "rijndael", "advanced encryption standard"],
+      "questions": ["what is aes-256", "what is aes", "is aes 256 secure", "can aes be cracked", "شنو يعني AES", "ما هي خوارزمية AES"],
+      "answer": {
+        "en": "AES is a widely trusted encryption standard, used by Windows, web browsers and Wi-Fi. AuraCrypt uses its strongest version, AES-256.",
+        "ar": "AES معيار تشفير موثوق على نطاق واسع، يستخدمه Windows والمتصفحات وشبكات Wi-Fi. ويستخدم AuraCrypt أقوى إصداراته، AES-256."
+      },
+      "facets": {
+        "secure": {
+          "en": "Yes. There's no known practical way to break AES-256. The weak points are usually a short password, malware or a lost key.",
+          "ar": "نعم. لا توجد طريقة عملية معروفة لكسر AES-256. نقاط الضعف عادةً هي كلمة مرور قصيرة أو برنامج خبيث أو مفتاح ضائع."
+        },
+        "how": {
+          "en": "It scrambles your data using a secret key, and only that same key can turn it back.",
+          "ar": "يخلط بياناتك باستخدام مفتاح سري، ولا يعيدها إلى أصلها إلا المفتاح نفسه."
+        }
+      },
+      "related": ["kb_auracrypt_algorithms", "kb_symmetric_asymmetric"], "source": "NIST FIPS 197"
+    },
+    {
+      "id": "kb_rsa", "category": "security", "title": "RSA", "title_ar": "خوارزمية RSA",
+      "terms": ["rsa"],
+      "questions": ["what is rsa", "how does rsa work", "is rsa secure", "شنو يعني RSA"],
+      "answer": {
+        "en": "RSA is an asymmetric (public-key) algorithm from 1977. A public key encrypts or verifies, and the matching private key decrypts or signs. Its security relies on how hard it is to factor very large numbers. It is mostly used for key exchange and digital signatures rather than bulk data. AuraCrypt does not use RSA.",
+        "ar": "RSA خوارزمية تشفير غير متماثل (بالمفتاح العام) ظهرت عام 1977. المفتاح العام يشفّر أو يتحقق، والمفتاح الخاص المطابق يفك التشفير أو يوقّع. يعتمد أمانها على صعوبة تحليل الأعداد الكبيرة جداً إلى عواملها. تُستخدم غالباً لتبادل المفاتيح والتوقيعات الرقمية وليس لتشفير البيانات الكبيرة. لا يستخدم AuraCrypt خوارزمية RSA."
+      },
+      "facets": {
+        "secure": {
+          "en": "RSA is considered secure today with keys of at least 2048 bits, used with modern padding. Very large future quantum computers could break it, which is why newer post-quantum algorithms are being standardised.",
+          "ar": "تُعد RSA آمنة اليوم بمفاتيح طولها 2048 بت على الأقل مع طرق الحشو الحديثة. الحواسيب الكمية الكبيرة جداً في المستقبل قد تكسرها، ولهذا يجري اعتماد خوارزميات جديدة مقاومة للحوسبة الكمية."
+        }
+      },
+      "related": ["kb_symmetric_asymmetric", "kb_https_tls"], "source": "General cryptography reference; NIST SP 800-57"
+    },
+    {
+      "id": "kb_hashing", "category": "security", "title": "Hashing", "title_ar": "التجزئة (الهاش)",
+      "terms": ["hash", "hashing", "hashed", "sha256", "sha-256", "sha", "md5", "checksum", "هاش", "تجزئة", "التجزئة", "الهاش", "hashe"],
+      "questions": ["what is hashing", "what is password hashing", "what is sha-256", "is hashing the same as encryption", "شنو يعني هاش", "ما هي دالة التجزئة"],
+      "answer": {
+        "en": "A hash function turns any data into a short fixed-size fingerprint, such as SHA-256's 256-bit value. The same input always gives the same hash, a tiny change gives a completely different one, and the hash cannot be turned back into the input. Unlike encryption, there is no key and nothing to decrypt. Hashes check that files are unchanged and are used to store passwords safely, combined with a salt and a slow password-hashing function.",
+        "ar": "دالة التجزئة (الهاش) تحوّل أي بيانات إلى بصمة قصيرة بحجم ثابت، مثل قيمة SHA-256 بطول 256 بت. نفس المدخل يعطي دائماً نفس الهاش، وأي تغيير بسيط يعطي هاشاً مختلفاً تماماً، ولا يمكن إرجاع الهاش إلى المدخل. بخلاف التشفير لا يوجد مفتاح ولا شيء لفكه. تُستخدم للتحقق من أن الملفات لم تتغير ولتخزين كلمات المرور بأمان مع ملح ودالة تجزئة بطيئة مخصصة لكلمات المرور."
+      },
+      "facets": {
+        "secure": {
+          "en": "SHA-256 and SHA-3 are considered secure. MD5 and SHA-1 are broken for security uses because different inputs with the same hash can be produced. For passwords, a fast hash alone is not enough: use a slow function such as Argon2id, scrypt or PBKDF2 with a salt.",
+          "ar": "تُعد SHA-256 و SHA-3 آمنة. أما MD5 و SHA-1 فمكسورة للاستخدامات الأمنية لأنه يمكن إنتاج مدخلات مختلفة بنفس الهاش. لكلمات المرور لا يكفي هاش سريع وحده، بل تُستخدم دالة بطيئة مثل Argon2id أو scrypt أو PBKDF2 مع ملح."
+        }
+      },
+      "related": ["kb_salt", "kb_kdf"], "source": "NIST FIPS 180-4; NIST SP 800-63B"
+    },
+    {
+      "id": "kb_salt", "category": "security", "title": "Salts", "title_ar": "الملح في التشفير",
+      "terms": ["salt", "salted", "salting", "ملح", "الملح"],
+      "questions": ["what is a salt", "what is a salt in cryptography", "why are passwords salted", "شنو يعني salt بالتشفير"],
+      "answer": {
+        "en": "A salt is a random value stored next to a password hash or used when deriving a key from a password. It is not secret. Because every password gets its own salt, two people with the same password get different results, and attackers cannot reuse precomputed tables to guess many passwords at once.",
+        "ar": "الملح (Salt) قيمة عشوائية تُحفظ بجانب هاش كلمة المرور أو تُستخدم عند اشتقاق مفتاح من كلمة مرور، وهي ليست سرية. لأن لكل كلمة مرور ملحها الخاص، فإن شخصين بنفس كلمة المرور يحصلان على نتيجتين مختلفتين، ولا يستطيع المهاجم استخدام جداول محسوبة مسبقاً لتخمين كلمات مرور كثيرة دفعة واحدة."
+      },
+      "related": ["kb_hashing", "kb_kdf"], "source": "NIST SP 800-63B; NIST SP 800-132"
+    },
+    {
+      "id": "kb_kdf", "category": "security", "title": "Key derivation (Argon2, scrypt, PBKDF2)", "title_ar": "اشتقاق المفاتيح (Argon2 و scrypt و PBKDF2)",
+      "terms": ["kdf", "key derivation", "argon2", "argon2id", "argon", "scrypt", "pbkdf2", "pbkdf", "bcrypt", "اشتقاق", "اشتقاق المفتاح"],
+      "questions": ["what is key derivation", "what is argon2id", "what is pbkdf2", "how is a password turned into a key", "شنو يعني اشتقاق المفتاح", "what is scrypt"],
+      "answer": {
+        "en": "A key derivation function (KDF) turns a password into an encryption key. Password KDFs such as Argon2id, scrypt and PBKDF2 are deliberately slow and use a salt, so each guess costs an attacker real time. Argon2id and scrypt also need a lot of memory, which makes guessing on graphics cards and special hardware expensive.",
+        "ar": "دالة اشتقاق المفاتيح (KDF) تحوّل كلمة المرور إلى مفتاح تشفير. دوال كلمات المرور مثل Argon2id و scrypt و PBKDF2 بطيئة عمداً وتستخدم ملحاً، فكل تخمين يكلّف المهاجم وقتاً حقيقياً. كما تحتاج Argon2id و scrypt إلى ذاكرة كبيرة، مما يجعل التخمين على بطاقات الرسوميات والعتاد المتخصص مكلفاً."
+      },
+      "related": ["kb_salt", "kb_password_strength", "kb_auracrypt_algorithms"], "source": "RFC 9106 (Argon2); RFC 7914 (scrypt); NIST SP 800-132; docs/engineering/DISCOVERY.md"
+    },
+    {
+      "id": "kb_password_strength", "category": "security", "title": "Strong passwords", "title_ar": "كلمات المرور القوية",
+      "terms": ["strong password", "good password", "password strong", "passphrase", "password length", "secure password", "كلمة مرور قوية", "كلمة سر قوية", "باسورد قوي", "باسوورد قوي"],
+      "questions": ["how do I make a strong password", "what is a good password", "how long should my password be", "what is a passphrase", "شلون اسوي باسورد قوي", "كيف اختار كلمة مرور قوية"],
+      "answer": {
+        "en": "Length matters most. A strong password is long and unpredictable: for example a passphrase of four or more random unrelated words, or 14+ random characters. Use a different password for every account and vault, avoid names, dates and common phrases, and keep a safe record of it. AuraCrypt requires at least 12 characters for vault and backup passwords and cannot recover a lost one.",
+        "ar": "الطول هو الأهم. كلمة المرور القوية طويلة وغير متوقعة: مثلاً عبارة من أربع كلمات عشوائية غير مترابطة أو أكثر، أو 14 حرفاً عشوائياً أو أكثر. استخدم كلمة مرور مختلفة لكل حساب وخزنة، وتجنب الأسماء والتواريخ والعبارات الشائعة، واحتفظ بسجل آمن لها. يتطلب AuraCrypt اثني عشر حرفاً على الأقل لكلمات مرور الخزنات والنسخ الاحتياطية، ولا يمكنه استرجاع كلمة مرور ضائعة."
+      },
+      "related": ["kb_password_manager", "kb_2fa"], "source": "NIST SP 800-63B; AuraCrypt vault wizard (12-character minimum)"
+    },
+    {
+      "id": "kb_password_manager", "category": "security", "title": "Password managers", "title_ar": "مديرو كلمات المرور",
+      "terms": ["password manager", "password managers", "مدير كلمات المرور", "مدير كلمات السر", "برنامج حفظ الباسوردات"],
+      "questions": ["what is a password manager", "should I use a password manager", "are password managers safe", "شنو فايدة مدير كلمات المرور"],
+      "answer": {
+        "en": "A password manager is an app that stores your passwords in an encrypted vault protected by one master password. It can generate long random passwords, so every account gets a unique one. Protect the master password well and turn on two-factor authentication for the manager if it offers it. A password manager is a good place to keep a record of your AuraCrypt vault passwords.",
+        "ar": "مدير كلمات المرور تطبيق يحفظ كلمات مرورك في خزنة مشفرة محمية بكلمة مرور رئيسية واحدة. يستطيع توليد كلمات مرور طويلة وعشوائية لتكون لكل حساب كلمة فريدة. احمِ كلمة المرور الرئيسية جيداً وفعّل التحقق بخطوتين إن توفر. مدير كلمات المرور مكان مناسب لحفظ سجل كلمات مرور خزنات AuraCrypt."
+      },
+      "related": ["kb_password_strength", "kb_2fa"], "source": "NIST SP 800-63B; general security guidance"
+    },
+    {
+      "id": "kb_2fa", "category": "security", "title": "Two-factor authentication", "title_ar": "التحقق بخطوتين",
+      "terms": ["2fa", "two factor", "two-factor", "mfa", "multi factor", "multi-factor", "authenticator", "two step", "otp", "التحقق بخطوتين", "المصادقة الثنائية", "التحقق الثنائي"],
+      "questions": ["what is 2fa", "what is two factor authentication", "should I enable two-factor", "شنو يعني التحقق بخطوتين"],
+      "answer": {
+        "en": "Two-factor authentication (2FA) asks for a second proof besides your password, such as a code from an authenticator app, a hardware security key or a text message. Even if someone learns your password, they still cannot sign in without the second factor. Authenticator apps and security keys are stronger than SMS codes. Never share a 2FA code with anyone who contacts you.",
+        "ar": "التحقق بخطوتين (2FA) يطلب إثباتاً ثانياً إضافة إلى كلمة المرور، مثل رمز من تطبيق مصادقة أو مفتاح أمان مادي أو رسالة نصية. حتى لو عرف شخص كلمة مرورك، لا يستطيع الدخول بدون العامل الثاني. تطبيقات المصادقة ومفاتيح الأمان أقوى من رموز الرسائل النصية. لا تشارك رمز التحقق مع أي شخص يتواصل معك."
+      },
+      "related": ["kb_password_strength", "kb_phishing"], "source": "NIST SP 800-63B"
+    },
+    {
+      "id": "kb_phishing", "category": "security", "title": "Phishing", "title_ar": "التصيد الاحتيالي",
+      "terms": ["phishing", "phish", "scam email", "fake email", "fake login", "تصيد", "التصيد", "احتيال", "رسالة احتيال", "fishing"],
+      "questions": ["what is phishing", "how do I avoid phishing", "how can I spot a phishing email", "شنو يعني تصيد احتيالي", "شلون اعرف الرسالة احتيال"],
+      "answer": {
+        "en": "Phishing is a scam where someone pretends to be a trusted company or person to trick you into giving passwords, codes or money, or into opening a harmful file. Warning signs: urgency or threats, a sender or link address that does not match the real company, requests for passwords or codes, and unexpected attachments. Open the official app or type the website address yourself instead of following the link, and turn on two-factor authentication. AuraCrypt never asks for your passwords outside its own windows.",
+        "ar": "التصيد الاحتيالي خدعة ينتحل فيها شخص صفة شركة أو شخص موثوق ليجعلك تعطيه كلمات مرور أو رموز أو أموالاً، أو تفتح ملفاً ضاراً. علامات التحذير: الاستعجال أو التهديد، وعنوان مرسل أو رابط لا يطابق الشركة الحقيقية، وطلب كلمات مرور أو رموز، ومرفقات غير متوقعة. افتح التطبيق الرسمي أو اكتب عنوان الموقع بنفسك بدل الضغط على الرابط، وفعّل التحقق بخطوتين. AuraCrypt لا يطلب كلمات مرورك خارج نوافذه الخاصة."
+      },
+      "related": ["kb_2fa", "kb_malware"], "source": "CISA phishing guidance"
+    },
+    {
+      "id": "kb_malware", "category": "security", "title": "Malware and ransomware", "title_ar": "البرامج الضارة وبرامج الفدية",
+      "terms": ["malware", "virus", "viruses", "ransomware", "trojan", "spyware", "worm", "دودة الكمبيوتر", "دودة", "ديدان", "antivirus", "فيروس", "فايروس", "فيروسات", "برامج ضارة", "برنامج ضار", "فدية", "برامج الفدية", "تروجان", "برنامج تجسس"],
+      "questions": ["what is malware", "what is ransomware", "how do I protect my pc from viruses", "what is a trojan", "شنو يعني فيروس", "شلون احمي جهازي من الفيروسات", "ما هي برامج الفدية"],
+      "answer": {
+        "en": "Malware is any software made to harm a computer or its user. Viruses and worms spread, trojans pretend to be useful programs, spyware watches what you do, and ransomware encrypts your files and demands payment. To protect yourself: keep Windows and apps updated, keep Microsoft Defender or another antivirus on, install software only from official sources, be careful with attachments, and keep offline or versioned backups. Backups are the best protection against ransomware.",
+        "ar": "البرامج الضارة هي أي برنامج مصمم لإيذاء الحاسوب أو مستخدمه. الفيروسات والديدان تنتشر، وأحصنة طروادة تتظاهر بأنها برامج مفيدة، وبرامج التجسس تراقب ما تفعله، وبرامج الفدية تشفّر ملفاتك وتطلب مالاً. لحماية نفسك: حدّث Windows والتطبيقات، وأبقِ Microsoft Defender أو برنامج حماية آخر يعمل، وثبّت البرامج من مصادرها الرسمية فقط، واحذر من المرفقات، واحتفظ بنسخ احتياطية غير متصلة أو بإصدارات متعددة. النسخ الاحتياطية أفضل حماية من برامج الفدية."
+      },
+      "related": ["kb_backup_rule", "kb_phishing"], "source": "CISA ransomware and malware guidance"
+    },
+    {
+      "id": "kb_brute_force", "category": "security", "title": "Brute-force attacks", "title_ar": "هجمات القوة الغاشمة",
+      "terms": ["brute force", "brute-force", "bruteforce", "dictionary attack", "password guessing", "القوة الغاشمة", "تخمين كلمات المرور", "هجوم التخمين"],
+      "questions": ["what is a brute force attack", "how do I protect against brute force", "can a long password stop brute force", "شنو يعني هجوم القوة الغاشمة"],
+      "answer": {
+        "en": "A brute-force attack tries huge numbers of possible passwords until one works; a dictionary attack tries common words and leaked passwords first. Defences: long, unique passwords or passphrases, slow password hashing such as Argon2id, limits on sign-in attempts, and two-factor authentication. Strong encryption keys themselves are far too large to brute-force, so attackers target weak passwords instead.",
+        "ar": "هجوم القوة الغاشمة يجرّب أعداداً هائلة من كلمات المرور حتى تنجح إحداها، وهجوم القاموس يجرّب الكلمات الشائعة وكلمات المرور المسربة أولاً. وسائل الحماية: كلمات مرور أو عبارات طويلة وفريدة، ودوال تجزئة بطيئة مثل Argon2id، وتحديد عدد محاولات الدخول، والتحقق بخطوتين. مفاتيح التشفير القوية نفسها أكبر بكثير من أن تُخمّن، لذلك يستهدف المهاجمون كلمات المرور الضعيفة."
+      },
+      "related": ["kb_password_strength", "kb_kdf"], "source": "NIST SP 800-63B; OWASP authentication guidance"
+    },
+    {
+      "id": "kb_https_tls", "category": "network", "title": "HTTPS and TLS", "title_ar": "HTTPS و TLS",
+      "terms": ["https", "tls", "ssl", "padlock", "certificate", "شهادة", "القفل"],
+      "questions": ["what is https", "what is tls", "what does the padlock in the browser mean", "شنو الفرق بين http و https"],
+      "answer": {
+        "en": "HTTPS is HTTP protected by TLS. It encrypts traffic between your browser and a website and checks the site's certificate, so others on the network cannot read or change what you send. The padlock means the connection is encrypted to that address; it does not prove the site itself is honest, so still check the address before entering a password.",
+        "ar": "HTTPS هو بروتوكول HTTP محمي بـ TLS. يشفّر الاتصال بين متصفحك والموقع ويتحقق من شهادة الموقع، فلا يستطيع الآخرون على الشبكة قراءة ما ترسله أو تغييره. القفل يعني أن الاتصال مشفر مع هذا العنوان، لكنه لا يثبت أن الموقع نفسه أمين، لذا تحقق من العنوان قبل إدخال كلمة مرور."
+      },
+      "related": ["kb_vpn", "kb_phishing"], "source": "RFC 8446 (TLS 1.3)"
+    },
+    {
+      "id": "kb_vpn", "category": "network", "title": "VPNs", "title_ar": "الشبكة الافتراضية الخاصة (VPN)",
+      "terms": ["vpn", "virtual private network", "في بي ان", "فيبيان", "الشبكة الافتراضية"],
+      "questions": ["what is a vpn", "do I need a vpn", "does a vpn make me anonymous", "شنو فايدة الـ VPN"],
+      "answer": {
+        "en": "A VPN (virtual private network) sends your internet traffic through an encrypted tunnel to a VPN server, so the local network and your internet provider cannot see what you access, and websites see the VPN server's address instead of yours. It does not make you anonymous: the VPN provider can see your traffic, and accounts and browser tracking still identify you. It is useful on public Wi-Fi and for reaching a work network.",
+        "ar": "الشبكة الافتراضية الخاصة (VPN) ترسل اتصالك بالإنترنت عبر نفق مشفر إلى خادم VPN، فلا ترى الشبكة المحلية ولا مزود الإنترنت ما تتصفحه، وترى المواقع عنوان خادم VPN بدل عنوانك. لكنها لا تجعلك مجهولاً: مزود VPN يرى اتصالك، والحسابات وتتبع المتصفح ما زالت تكشف هويتك. هي مفيدة على شبكات Wi-Fi العامة وللوصول إلى شبكة العمل."
+      },
+      "related": ["kb_https_tls", "kb_ip_address"], "source": "General networking reference"
+    },
+    {
+      "id": "kb_firewall", "category": "network", "title": "Firewalls", "title_ar": "الجدار الناري",
+      "terms": ["firewall", "جدار ناري", "الجدار الناري", "فايروول", "فايروال"],
+      "questions": ["what is a firewall", "should I keep windows firewall on", "شنو يعني جدار ناري"],
+      "answer": {
+        "en": "A firewall controls which network connections are allowed into or out of a device or network, based on rules. Windows includes Microsoft Defender Firewall, which blocks unsolicited incoming connections by default; keep it on. A firewall does not stop malware you run yourself or phishing, so it works alongside updates, antivirus and careful habits.",
+        "ar": "الجدار الناري يتحكم بالاتصالات الشبكية المسموح بدخولها أو خروجها من جهاز أو شبكة حسب قواعد محددة. يتضمن Windows جدار حماية Microsoft Defender الذي يمنع الاتصالات الواردة غير المطلوبة افتراضياً، فأبقه مفعلاً. الجدار الناري لا يوقف برنامجاً ضاراً شغّلته بنفسك ولا التصيد، لذلك يعمل مع التحديثات وبرامج الحماية والعادات الحذرة."
+      },
+      "related": ["kb_malware", "kb_ip_address"], "source": "Microsoft Defender Firewall documentation"
+    },
+    {
+      "id": "kb_ram", "category": "hardware", "title": "RAM", "title_ar": "الذاكرة العشوائية (RAM)",
+      "terms": ["ram", "memory", "ذاكرة عشوائية", "الرام", "رام", "الذاكرة العشوائية"],
+      "questions": ["what is ram", "how much ram do I need", "what is the difference between ram and storage", "شنو يعني رام", "شنو الفرق بين الرام والهارد"],
+      "answer": {
+        "en": "RAM (random-access memory) is the computer's fast working memory. It holds the programs and data in use right now and is cleared when the computer turns off. Storage (SSD or hard drive) keeps files permanently but is slower. More RAM lets you run more programs at once without slowing down; 8 GB is a minimum for everyday Windows use and 16 GB is comfortable.",
+        "ar": "الذاكرة العشوائية (RAM) هي ذاكرة العمل السريعة في الحاسوب. تحفظ البرامج والبيانات المستخدمة حالياً وتُمسح عند إطفاء الجهاز. أما وحدة التخزين (SSD أو القرص الصلب) فتحفظ الملفات بشكل دائم لكنها أبطأ. زيادة الرام تسمح بتشغيل برامج أكثر في نفس الوقت بدون بطء، و8 غيغابايت حد أدنى للاستخدام اليومي في Windows و16 غيغابايت مريحة."
+      },
+      "related": ["kb_cpu", "kb_storage"], "source": "General hardware reference"
+    },
+    {
+      "id": "kb_cpu", "category": "hardware", "title": "CPUs", "title_ar": "المعالج (CPU)",
+      "terms": ["cpu", "processor", "processors", "core", "cores", "معالج", "المعالج", "بروسيسور", "انوية"],
+      "questions": ["what is a cpu", "what does the processor do", "what are cpu cores", "شنو يعني معالج", "شنو شغلة المعالج"],
+      "answer": {
+        "en": "The CPU (central processing unit, or processor) runs program instructions and does most of a computer's general work. Modern CPUs have several cores, each able to work on a separate task, and their speed depends on the design, core count and clock speed (GHz). Many CPUs also have built-in AES instructions that make encryption fast.",
+        "ar": "المعالج (CPU) ينفّذ تعليمات البرامج ويقوم بمعظم العمل العام في الحاسوب. المعالجات الحديثة تحتوي على عدة أنوية، كل نواة تعمل على مهمة منفصلة، وتعتمد سرعتها على التصميم وعدد الأنوية وسرعة التردد (GHz). كثير من المعالجات تحتوي أيضاً على تعليمات AES مدمجة تجعل التشفير سريعاً."
+      },
+      "related": ["kb_gpu", "kb_ram"], "source": "General hardware reference"
+    },
+    {
+      "id": "kb_gpu", "category": "hardware", "title": "GPUs", "title_ar": "كرت الشاشة (GPU)",
+      "terms": ["gpu", "graphics card", "video card", "graphics", "كرت الشاشة", "كارت الشاشة", "معالج الرسوميات", "كرت شاشة"],
+      "questions": ["what is a gpu", "what does a graphics card do", "what is the difference between cpu and gpu", "شنو فايدة كرت الشاشة"],
+      "answer": {
+        "en": "A GPU (graphics processing unit) is a processor with thousands of small cores built to do many simple calculations in parallel. It draws images for the screen and games, and is also used for video editing and AI. A CPU is better at varied tasks one after another; a GPU is better at the same calculation on lots of data at once.",
+        "ar": "كرت الشاشة (GPU) معالج يحتوي على آلاف الأنوية الصغيرة المصممة لإجراء حسابات بسيطة كثيرة بالتوازي. يرسم الصور للشاشة والألعاب، ويُستخدم أيضاً في تحرير الفيديو والذكاء الاصطناعي. المعالج المركزي أفضل في المهام المتنوعة واحدة بعد الأخرى، وكرت الشاشة أفضل في تنفيذ نفس الحساب على بيانات كثيرة دفعة واحدة."
+      },
+      "related": ["kb_cpu", "kb_ram"], "source": "General hardware reference"
+    },
+    {
+      "id": "kb_storage", "category": "hardware", "title": "SSDs and hard drives", "title_ar": "أقراص SSD والأقراص الصلبة",
+      "terms": ["ssd", "hdd", "hard drive", "hard disk", "nvme", "solid state", "storage drive", "هارد", "الهارد", "قرص صلب", "القرص الصلب", "اس اس دي", "هاردسك"],
+      "questions": ["what is the difference between ssd and hdd", "what is an ssd", "is ssd faster than hdd", "شنو الفرق بين SSD و HDD", "what is nvme"],
+      "answer": {
+        "en": "An HDD (hard disk drive) stores data on spinning magnetic platters read by a moving head; it is cheaper per gigabyte but slower and more fragile. An SSD (solid-state drive) stores data on flash memory chips with no moving parts, so it is much faster, quieter and tougher. NVMe SSDs connect directly over PCIe and are faster still. Both can fail, so keep backups either way.",
+        "ar": "القرص الصلب (HDD) يخزن البيانات على أقراص مغناطيسية دوارة يقرؤها رأس متحرك، وهو أرخص لكل غيغابايت لكنه أبطأ وأكثر عرضة للتلف. أما SSD فيخزن البيانات على شرائح ذاكرة فلاش بدون أجزاء متحركة، لذا هو أسرع بكثير وأهدأ وأمتن. أقراص NVMe تتصل مباشرة عبر PCIe وهي أسرع أيضاً. كلاهما قد يتعطل، لذا احتفظ بنسخ احتياطية في كل الأحوال."
+      },
+      "related": ["kb_ssd_erasure", "kb_filesystems"], "source": "General hardware reference"
+    },
+    {
+      "id": "kb_filesystems", "category": "os", "title": "File systems (NTFS, FAT32, exFAT)", "title_ar": "أنظمة الملفات (NTFS و FAT32 و exFAT)",
+      "terms": ["filesystem", "file system", "ntfs", "fat32", "exfat", "fat", "format", "نظام الملفات", "انظمة الملفات", "فورمات"],
+      "questions": ["what is a file system", "what is the difference between ntfs fat32 and exfat", "which format should my usb be", "شنو الفرق بين NTFS و FAT32"],
+      "answer": {
+        "en": "A file system organises how files are stored on a drive. NTFS is Windows' standard: it supports large files, permissions and journaling. FAT32 works almost everywhere but cannot hold a single file larger than 4 GB. exFAT removes that limit and works on Windows and macOS, so it suits USB drives shared between computers. Formatting a drive to a new file system erases what is on it.",
+        "ar": "نظام الملفات ينظم طريقة حفظ الملفات على القرص. NTFS هو النظام القياسي في Windows ويدعم الملفات الكبيرة والصلاحيات والتسجيل. FAT32 يعمل تقريباً في كل مكان لكنه لا يقبل ملفاً واحداً أكبر من 4 غيغابايت. exFAT يزيل هذا الحد ويعمل على Windows و macOS، لذلك يناسب الفلاشات المشتركة بين الأجهزة. تهيئة القرص بنظام ملفات جديد تمسح ما عليه."
+      },
+      "related": ["kb_storage", "kb_operating_system"], "source": "Microsoft file system documentation"
+    },
+    {
+      "id": "kb_ssd_erasure", "category": "security", "title": "Deleting data on SSDs", "title_ar": "حذف البيانات من أقراص SSD",
+      "terms": ["recover deleted", "deleted files", "data recovery", "trim", "wear leveling", "secure erase", "overwrite ssd", "استرجاع الملفات المحذوفة", "الملفات المحذوفة", "استرجاع المحذوف"],
+      "questions": ["can deleted files be recovered", "does overwriting work on an ssd", "is shredding reliable on ssd", "هل اقدر ارجع الملفات المحذوفة", "can data on ssd be recovered after deleting"],
+      "answer": {
+        "en": "Deleting a file normally only removes its entry, so the data may stay on the drive until it is reused. On hard drives, overwriting a file usually replaces its data. SSDs and USB flash drives move data around internally (wear levelling), so overwriting a file cannot guarantee every old copy is gone, and backups, cloud sync or Windows snapshots may hold copies too. The reliable approach is to keep sensitive files encrypted from the start; AuraCrypt's shredding does not promise secure erasure on SSDs.",
+        "ar": "حذف الملف عادةً يزيل مدخله فقط، فقد تبقى البيانات على القرص حتى يُعاد استخدام مكانها. في الأقراص الصلبة، الكتابة فوق الملف تستبدل بياناته عادةً. أما أقراص SSD والفلاشات فتنقل البيانات داخلياً (موازنة التآكل)، لذلك لا تضمن الكتابة فوق الملف إزالة كل النسخ القديمة، وقد توجد نسخ أيضاً في النسخ الاحتياطية أو مزامنة السحابة أو لقطات Windows. الطريقة الموثوقة هي إبقاء الملفات الحساسة مشفرة من البداية، والتمزيق في AuraCrypt لا يَعِد بمسح آمن على أقراص SSD."
+      },
+      "related": ["kb_storage", "kb_recycle_bin"], "source": "NIST SP 800-88; AuraCrypt shredding limits (AGENTS.md security invariants)"
+    },
+    {
+      "id": "kb_backup_rule", "category": "security", "title": "The 3-2-1 backup rule", "title_ar": "قاعدة النسخ الاحتياطي 3-2-1",
+      "terms": ["3-2-1", "321", "backup rule", "backup strategy", "how to back up", "قاعدة النسخ", "النسخ الاحتياطي", "باكب", "باك اب"],
+      "questions": ["what is the 3-2-1 backup rule", "how should I back up my files", "how often should I back up", "شلون اسوي نسخ احتياطي صح"],
+      "answer": {
+        "en": "The 3-2-1 rule: keep 3 copies of important data, on 2 different kinds of storage, with 1 copy away from your home or office (another location or a cloud service). Keep at least one backup disconnected or versioned so ransomware or a mistake cannot change it, and test that you can restore it. For AuraCrypt, back up closed vault containers and your encrypted file-key backup, and keep their passwords safely.",
+        "ar": "قاعدة 3-2-1: احتفظ بثلاث نسخ من البيانات المهمة، على نوعين مختلفين من وسائط التخزين، مع نسخة واحدة خارج المنزل أو المكتب (مكان آخر أو خدمة سحابية). أبقِ نسخة واحدة على الأقل غير متصلة أو بإصدارات متعددة حتى لا تغيّرها برامج الفدية أو خطأ ما، وجرّب استرجاعها. في AuraCrypt انسخ الخزنات المغلقة ونسخة مفتاح الملفات المشفرة، واحفظ كلمات مرورها بأمان."
+      },
+      "related": ["kb_malware"], "source": "US-CERT backup guidance"
+    },
+    {
+      "id": "kb_ip_address", "category": "network", "title": "IP addresses", "title_ar": "عنوان IP",
+      "terms": ["ip", "ip address", "ipv4", "ipv6", "عنوان ip", "اي بي", "الاي بي"],
+      "questions": ["what is an ip address", "what is my ip address used for", "what is the difference between ipv4 and ipv6", "شنو يعني IP"],
+      "answer": {
+        "en": "An IP address is the number that identifies a device on a network so data can reach it, like a postal address. IPv4 addresses look like 192.168.1.10; IPv6 addresses are longer and were created because IPv4 addresses ran out. Your home devices usually have private addresses, and websites see the public address your internet provider gives your router.",
+        "ar": "عنوان IP رقم يعرّف الجهاز على الشبكة حتى تصل إليه البيانات، مثل العنوان البريدي. عناوين IPv4 تشبه 192.168.1.10، وعناوين IPv6 أطول وأُنشئت لأن عناوين IPv4 نفدت. أجهزة منزلك عادةً لها عناوين خاصة، والمواقع ترى العنوان العام الذي يعطيه مزود الإنترنت لجهاز الراوتر."
+      },
+      "related": ["kb_dns", "kb_vpn"], "source": "General networking reference"
+    },
+    {
+      "id": "kb_dns", "category": "network", "title": "DNS", "title_ar": "نظام أسماء النطاقات (DNS)",
+      "terms": ["dns", "domain name", "domain names", "nameserver", "دي ان اس"],
+      "questions": ["what is dns", "how does dns work", "شنو يعني DNS"],
+      "answer": {
+        "en": "DNS (Domain Name System) is the internet's address book. It turns names like example.com into the IP addresses computers use to connect. Your device asks a DNS server, usually your internet provider's or a public one, each time it needs an unknown name. If DNS fails, websites will not load by name even though the internet connection works.",
+        "ar": "نظام أسماء النطاقات (DNS) هو دليل عناوين الإنترنت. يحوّل الأسماء مثل example.com إلى عناوين IP التي تستخدمها الأجهزة للاتصال. يسأل جهازك خادم DNS، عادةً خادم مزود الإنترنت أو خادماً عاماً، كلما احتاج اسماً غير معروف. إذا تعطل DNS لن تفتح المواقع بأسمائها رغم أن الاتصال بالإنترنت يعمل."
+      },
+      "related": ["kb_ip_address"], "source": "RFC 1034"
+    },
+    {
+      "id": "kb_wifi_security", "category": "network", "title": "Wi-Fi security", "title_ar": "أمان شبكة الواي فاي",
+      "terms": ["wifi", "wi-fi", "wpa2", "wpa3", "wireless", "router", "public wifi", "واي فاي", "الواي فاي", "الوايفاي", "وايفاي", "راوتر", "الراوتر"],
+      "questions": ["how do I secure my wifi", "what is wpa3", "is public wifi safe", "شلون احمي الواي فاي مالتي", "هل الواي فاي العام آمن"],
+      "answer": {
+        "en": "To secure home Wi-Fi: use WPA3, or WPA2 if WPA3 is unavailable, with a long unique network password; change the router's default admin password; keep its firmware updated; and turn off WPS. On public Wi-Fi, stick to HTTPS sites or use a trusted VPN, and avoid sensitive tasks on unknown networks.",
+        "ar": "لحماية شبكة الواي فاي المنزلية: استخدم WPA3، أو WPA2 إن لم يتوفر WPA3، مع كلمة مرور طويلة وفريدة للشبكة، وغيّر كلمة مرور إدارة الراوتر الافتراضية، وحدّث برنامجه الثابت، وأوقف خاصية WPS. على شبكات الواي فاي العامة استخدم مواقع HTTPS أو VPN موثوقاً، وتجنب المهام الحساسة على الشبكات غير المعروفة."
+      },
+      "related": ["kb_vpn", "kb_https_tls"], "source": "Wi-Fi Alliance; CISA home network guidance"
+    },
+    {
+      "id": "kb_operating_system", "category": "os", "title": "Operating systems", "title_ar": "أنظمة التشغيل",
+      "terms": ["operating system", "os", "windows", "linux", "macos", "نظام تشغيل", "نظام التشغيل", "انظمة التشغيل", "ويندوز", "لينكس"],
+      "questions": ["what is an operating system", "what does windows do", "what is the difference between windows and linux", "شنو يعني نظام تشغيل"],
+      "answer": {
+        "en": "An operating system is the main software that runs a computer. It manages the CPU, memory, storage and devices, provides the desktop and file system, and lets other apps run. Windows, macOS and Linux are desktop operating systems; Android and iOS run on phones. AuraCrypt is a Windows application.",
+        "ar": "نظام التشغيل هو البرنامج الأساسي الذي يشغّل الحاسوب. يدير المعالج والذاكرة والتخزين والأجهزة، ويوفر سطح المكتب ونظام الملفات، ويسمح للتطبيقات الأخرى بالعمل. Windows و macOS و Linux أنظمة تشغيل للحواسيب، و Android و iOS للهواتف. AuraCrypt تطبيق يعمل على Windows."
+      },
+      "related": ["kb_filesystems"], "source": "General computing reference"
+    },
+    {
+      "id": "kb_file_extensions", "category": "os", "title": "File extensions", "title_ar": "امتدادات الملفات",
+      "terms": ["extension", "extensions", "file extension", "file type", ".exe", "امتداد", "امتدادات", "صيغة الملف", "نوع الملف"],
+      "questions": ["what is a file extension", "how do I show file extensions in windows", "what does .exe mean", "شنو يعني امتداد الملف"],
+      "answer": {
+        "en": "A file extension is the ending of a file name after the last dot, such as .pdf, .docx or .exe. Windows uses it to choose which app opens the file. To see extensions, open File Explorer, choose View and turn on File name extensions. Showing them helps spot tricks such as invoice.pdf.exe, which is a program and not a document. AuraCrypt's encrypted files use the .AuraCrypt extension.",
+        "ar": "امتداد الملف هو نهاية اسم الملف بعد آخر نقطة، مثل .pdf أو .docx أو .exe. يستخدمه Windows لاختيار التطبيق الذي يفتح الملف. لإظهار الامتدادات افتح مستكشف الملفات واختر عرض ثم فعّل ملحقات أسماء الملفات. إظهارها يساعد على كشف الخدع مثل invoice.pdf.exe وهو برنامج وليس مستنداً. الملفات المشفرة في AuraCrypt تحمل الامتداد .AuraCrypt."
+      },
+      "related": ["kb_malware"], "source": "Microsoft File Explorer documentation"
+    },
+    {
+      "id": "kb_recycle_bin", "category": "os", "title": "The Recycle Bin", "title_ar": "سلة المحذوفات",
+      "terms": ["recycle bin", "recycle", "trash", "سلة المحذوفات", "سله المحذوفات", "المهملات"],
+      "questions": ["how does the recycle bin work", "how do I restore something from the recycle bin", "شلون ارجع ملف من سلة المحذوفات"],
+      "answer": {
+        "en": "When you delete a file on a local drive, Windows usually moves it to the Recycle Bin instead of removing it. Open the Recycle Bin, right-click the item and choose Restore to put it back where it was. Files deleted from USB drives or network folders, or with Shift+Delete, often skip the Recycle Bin. AuraCrypt sends deleted vault containers to the Recycle Bin.",
+        "ar": "عند حذف ملف من قرص محلي، ينقله Windows عادةً إلى سلة المحذوفات بدل إزالته. افتح سلة المحذوفات، وانقر بزر الفأرة الأيمن على العنصر واختر استعادة لإرجاعه إلى مكانه. الملفات المحذوفة من الفلاشات أو مجلدات الشبكة أو باستخدام Shift+Delete غالباً لا تمر بسلة المحذوفات. يرسل AuraCrypt الخزنات المحذوفة إلى سلة المحذوفات."
+      },
+      "related": ["kb_ssd_erasure"], "source": "Windows documentation; AuraCrypt delete-vault behaviour"
+    },
+    {
+      "id": "kb_why_backup", "category": "auracrypt", "title": "Why back up", "title_ar": "لماذا النسخ الاحتياطي",
+      "terms": ["back it up", "back up the key", "backup the file key", "why back up", "why backup", "why should i back up", "why do i need a backup",
+        "ليش انسخ", "ليش لازم نسخه احتياطيه", "ليش النسخ الاحتياطي", "لماذا النسخ الاحتياطي", "ليش احتاج باك اب", "ليش احتاج نسخه احتياطيه"],
+      "questions": ["why should i back it up", "why do i need to back it up", "why do i need a backup", "why back up the file key", "ليش لازم اسوي نسخه احتياطيه", "لماذا النسخ الاحتياطي"],
+      "answer": {
+        "en": "Because a lost key or container can't be recovered. Your file key is tied to this Windows account and PC: if Windows is reinstalled, the PC changes or the key is replaced, files encrypted with it can only be decrypted by restoring the encrypted .acbackup with its backup password. For a vault, keep a copy of the closed .vault container on another drive, since a damaged or deleted container can't be repaired.",
+        "ar": "لأن المفتاح أو الحاوية الضائعة لا يمكن استرجاعها. مفتاح ملفاتك مرتبط بحساب Windows هذا وبالجهاز: إذا أُعيد تثبيت Windows أو تغيّر الجهاز أو استُبدل المفتاح، فلا يمكن فك تشفير الملفات التي شُفّرت به إلا باستعادة ملف ‎.acbackup‎ المشفر بكلمة مرور النسخة الاحتياطية. أما الخزنة فاحفظ نسخة من حاوية ‎.vault‎ وهي مغلقة على قرص آخر، لأن الحاوية التالفة أو المحذوفة لا يمكن إصلاحها."
+      },
+      "facets": {}, "related": [], "source": "encrypt_files guide; AuraCrypt file-key backup and vault-container behaviour (AGENTS.md)"
+    }
+  ]
+}

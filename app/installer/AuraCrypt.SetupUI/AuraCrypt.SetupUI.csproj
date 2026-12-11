@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The setup window. Burn runs it out of process; .NET Framework 4.8 ships with Windows 10 and 11, so customers need nothing extra. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>AuraCryptSetup</AssemblyName>
+    <RootNamespace>AuraCrypt.Setup</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RuntimeIdentifier>win-x86</RuntimeIdentifier>
+    <PlatformTarget>x86</PlatformTarget>
+    <SelfContained>false</SelfContained>
+    <LangVersion>latest</LangVersion>
+    <DebugType>embedded</DebugType>
+    <ApplicationIcon>..\..\public\auracrypt-windows.ico</ApplicationIcon>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Product>AuraCrypt Setup</Product>
+    <Company>AuraCrypt</Company>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.BootstrapperApplicationApi" Version="5.0.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Fonts\*.ttf" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,162 @@
+{"text": "I've got some tax PDFs I'd like nobody else to be able to read", "label": "encrypt_files"}
+{"text": "what's the process for scrambling a spreadsheet with auracrypt", "label": "encrypt_files"}
+{"text": "encript my documents plz", "label": "encrypt_files"}
+{"text": "ودي أحمي مجلد الصور حقي من أي أحد", "label": "encrypt_files"}
+{"text": "شو الطريقة لتشفير ملف وورد؟", "label": "encrypt_files"}
+{"text": "ezay a2fel malaf word bel tashfeer", "label": "encrypt_files"}
+{"text": "turn my scans into encrypted copies", "label": "encrypt_files"}
+{"text": "my friend sent me a .AuraCrypt file, how do I read it", "label": "decrypt_files"}
+{"text": "need my spreadsheet back from the encrypted version", "label": "decrypt_files"}
+{"text": "unlock the file I protected last month", "label": "decrypt_files"}
+{"text": "رجّع لي الملف اللي قفلته بالتشفير", "label": "decrypt_files"}
+{"text": "الملف صار امتداده AuraCrypt كيف أرجعه يفتح عادي", "label": "decrypt_files"}
+{"text": "badi aftah el pdf elli shaffarto", "label": "decrypt_files"}
+{"text": "decrpyt", "label": "decrypt_files"}
+{"text": "before encrypting anything what key do I need to make", "label": "create_file_key"}
+{"text": "the encrypt page tells me to set up a key first", "label": "create_file_key"}
+{"text": "generate encryption key for the first time", "label": "create_file_key"}
+{"text": "التطبيق يطلب مني مفتاح قبل التشفير من وين اجيبه", "label": "create_file_key"}
+{"text": "كيف ابدأ أول مرة بتشفير الملفات", "label": "create_file_key"}
+{"text": "save my encryption key somewhere safe outside this computer", "label": "backup_file_key"}
+{"text": "where do I export the .acbackup", "label": "backup_file_key"}
+{"text": "what happens to my key if my hard drive dies, can I copy it", "label": "backup_file_key"}
+{"text": "أبغى أحفظ مفتاحي على فلاشة احتياط", "label": "backup_file_key"}
+{"text": "طريقة تصدير مفتاح التشفير", "label": "backup_file_key"}
+{"text": "I bought a new laptop, how do I bring my old key over", "label": "restore_file_key"}
+{"text": "import the acbackup I made last year", "label": "restore_file_key"}
+{"text": "after reinstalling windows my files won't decrypt, I have the backup", "label": "restore_file_key"}
+{"text": "سويت فورمات للجهاز وعندي ملف النسخة الاحتياطية للمفتاح", "label": "restore_file_key"}
+{"text": "كيف أرجّع المفتاح من ملف acbackup", "label": "restore_file_key"}
+{"text": "set up a locked drive for my private photos", "label": "create_standard_vault"}
+{"text": "how do I make an encrypted container of 10 GB", "label": "create_standard_vault"}
+{"text": "create new vualt", "label": "create_standard_vault"}
+{"text": "ابي أسوي قرص محمي بكلمة سر لملفات الشغل", "label": "create_standard_vault"}
+{"text": "طريقة عمل خزنه جديده", "label": "create_standard_vault"}
+{"text": "3ayez a3mel khazna gdida le souari", "label": "create_standard_vault"}
+{"text": "I want one container that opens different stuff depending on which password I type", "label": "create_separate_vault"}
+{"text": "how does the hidden second volume thing work", "label": "create_separate_vault"}
+{"text": "decoy password and real password in one vault", "label": "create_separate_vault"}
+{"text": "خزنة وحدة فيها قسم ثاني سري بكلمة سر مختلفة", "label": "create_separate_vault"}
+{"text": "how much of the container does the primary volume get", "label": "create_separate_vault"}
+{"text": "how do I get into my encrypted drive", "label": "open_vault"}
+{"text": "mount the container I made yesterday", "label": "open_vault"}
+{"text": "my .vault file is on a usb stick and isn't listed", "label": "open_vault"}
+{"text": "كيف أدخل على الخزنة حقتي", "label": "open_vault"}
+{"text": "الخزنة اللي على الهارد الخارجي ما تطلع في القائمة", "label": "open_vault"}
+{"text": "how do I put my photos in the encrypted drive", "label": "files_in_vault"}
+{"text": "can I edit a word document directly inside V:", "label": "files_in_vault"}
+{"text": "copy my folder into the vault", "label": "files_in_vault"}
+{"text": "أبغى أنقل ملفات الشغل للخزنة", "label": "files_in_vault"}
+{"text": "أقدر أشغل فيديو وهو داخل الخزنة؟", "label": "files_in_vault"}
+{"text": "I opened the vault but explorer shows nothing", "label": "find_vault_files"}
+{"text": "all my stuff in V: is gone", "label": "find_vault_files"}
+{"text": "where's the V drive after I closed it", "label": "find_vault_files"}
+{"text": "فتحت الخزنة وما فيها ولا ملف", "label": "find_vault_files"}
+{"text": "ملفاتي مختفية من الخزنة وين راحت", "label": "find_vault_files"}
+{"text": "how do I safely lock the drive when I'm finished", "label": "close_vault"}
+{"text": "eject V:", "label": "close_vault"}
+{"text": "can I just shut down the pc with the vault mounted", "label": "close_vault"}
+{"text": "كيف أقفل الخزنة لما أخلص", "label": "close_vault"}
+{"text": "طلعت لي رسالة إن الخزنة متوقفة مؤقتا", "label": "close_vault"}
+{"text": "get rid of a container I no longer use", "label": "delete_vault"}
+{"text": "remove the old vault from my disk", "label": "delete_vault"}
+{"text": "it won't let me delete the vault", "label": "delete_vault"}
+{"text": "أبي أتخلص من خزنة قديمة", "label": "delete_vault"}
+{"text": "هل حذف الخزنة يروح للسلة ولا يمسح نهائي", "label": "delete_vault"}
+{"text": "I can't remember the password I set on my container", "label": "vault_password_recovery"}
+{"text": "is there any way to reset a vault password", "label": "vault_password_recovery"}
+{"text": "forgot pasword for vault", "label": "vault_password_recovery"}
+{"text": "نسيت الرقم السري حق الخزنة وش الحل", "label": "vault_password_recovery"}
+{"text": "ما أتذكر كلمة سر الخزنه أبدا", "label": "vault_password_recovery"}
+{"text": "nseet el basword", "label": "vault_password_recovery"}
+{"text": "will the original stay after encrypting or does it vanish", "label": "keep_originals"}
+{"text": "I want the plain file thrown away automatically once it's encrypted", "label": "keep_originals"}
+{"text": "my original went to the recycle bin, why", "label": "keep_originals"}
+{"text": "بعد ما أشفر الملف هل الأصلي ينحذف؟", "label": "keep_originals"}
+{"text": "ابغى البرنامج يشيل الملف الأصلي بعد التشفير", "label": "keep_originals"}
+{"text": "permanently destroy a document so no recovery tool finds it", "label": "shredding"}
+{"text": "is 7 pass overwrite better than 3", "label": "shredding"}
+{"text": "securely erase a file", "label": "shredding"}
+{"text": "أبي أمسح ملف ولا يقدر أحد يرجعه أبدا", "label": "shredding"}
+{"text": "هل الفرم يشتغل على الـ SSD", "label": "shredding"}
+{"text": "after encrypting I can't locate the new file", "label": "find_output"}
+{"text": "where does the decrypted copy get saved", "label": "find_output"}
+{"text": "which folder has the result", "label": "find_output"}
+{"text": "شفرت الملف ووين انحفظ؟", "label": "find_output"}
+{"text": "الملف الناتج بعد فك التشفير وين أحصله", "label": "find_output"}
+{"text": "what's this desktop PIN thing", "label": "desktop_pin"}
+{"text": "is the pin the same as my vault password", "label": "desktop_pin"}
+{"text": "why does restore ask for a PIN", "label": "desktop_pin"}
+{"text": "وش فرق البن عن الباسورد", "label": "desktop_pin"}
+{"text": "it keeps telling me the password is incorrect", "label": "wrong_password"}
+{"text": "access denied when I type my password but I'm sure it's right", "label": "wrong_password"}
+{"text": "the backup password gets rejected", "label": "wrong_password"}
+{"text": "يقولي كلمة المرور غلط وأنا متأكد منها", "label": "wrong_password"}
+{"text": "decryption failed error", "label": "wrong_password"}
+{"text": "can I keep my container in OneDrive", "label": "backups"}
+{"text": "how should I back up my encrypted drive", "label": "backups"}
+{"text": "copy the vault file to an external hard disk as a backup", "label": "backups"}
+{"text": "أقدر أرفع ملف الخزنة على جوجل درايف؟", "label": "backups"}
+{"text": "how to keep a spare copy of the container", "label": "backups"}
+{"text": "switch to dark theme", "label": "appearance"}
+{"text": "the white screen hurts my eyes", "label": "appearance"}
+{"text": "ابي الوضع الليلي", "label": "appearance"}
+{"text": "can the colours follow windows settings", "label": "appearance"}
+{"text": "the sidebar shows the engine is offline", "label": "engine_connection"}
+{"text": "it says WinFSP isn't installed", "label": "engine_connection"}
+{"text": "auracrypt stopped responding", "label": "engine_connection"}
+{"text": "البرنامج يقول المحرك مو متصل", "label": "engine_connection"}
+{"text": "why is my encrypted file called something like 8f3k2.AuraCrypt", "label": "file_names"}
+{"text": "does encryption hide the file name too", "label": "file_names"}
+{"text": "اسم الملف بعد التشفير صار حروف غريبة", "label": "file_names"}
+{"text": "is my original filename kept somewhere", "label": "file_names"}
+{"text": "are my questions uploaded anywhere", "label": "privacy"}
+{"text": "does this chat need internet", "label": "privacy"}
+{"text": "can you read what's in my vault", "label": "privacy"}
+{"text": "هل المحادثة هذي تنرسل لأي سيرفر", "label": "privacy"}
+{"text": "what sort of things can I ask you about", "label": "general_help"}
+{"text": "I don't know where to start", "label": "general_help"}
+{"text": "explain what this program does", "label": "general_help"}
+{"text": "وش أقدر أسألك عنه", "label": "general_help"}
+{"text": "give me a powershell one-liner to encrypt a folder", "label": "no_code"}
+{"text": "can I call auracrypt from my own python app", "label": "no_code"}
+{"text": "ابي سكربت يشفر الملفات تلقائي", "label": "no_code"}
+{"text": "heyyy", "label": "greeting"}
+{"text": "good evening!", "label": "greeting"}
+{"text": "السلام عليكم ورحمة الله", "label": "greeting"}
+{"text": "هلا والله", "label": "greeting"}
+{"text": "ahlan ya assistant", "label": "greeting"}
+{"text": "how's your day going", "label": "how_are_you"}
+{"text": "you doing ok?", "label": "how_are_you"}
+{"text": "شلونك اليوم", "label": "how_are_you"}
+{"text": "كيفك يا صاحبي", "label": "how_are_you"}
+{"text": "are you a real person or a program", "label": "who_are_you"}
+{"text": "what should I call you", "label": "who_are_you"}
+{"text": "انت مين بالضبط", "label": "who_are_you"}
+{"text": "thank you very much, that solved it", "label": "thanks"}
+{"text": "thx a ton", "label": "thanks"}
+{"text": "مشكور ما قصرت", "label": "thanks"}
+{"text": "الله يعطيك العافيه", "label": "thanks"}
+{"text": "ok bye now", "label": "bye"}
+{"text": "catch you later", "label": "bye"}
+{"text": "يلا مع السلامة", "label": "bye"}
+{"text": "alright", "label": "ack"}
+{"text": "okk", "label": "ack"}
+{"text": "تمام فهمت", "label": "ack"}
+{"text": "you're really smart", "label": "compliment"}
+{"text": "this assistant is great", "label": "compliment"}
+{"text": "والله إنك كفو", "label": "compliment"}
+{"text": "that's not what I asked at all", "label": "frustration"}
+{"text": "you're not helping", "label": "frustration"}
+{"text": "مو هذا اللي أبيه", "label": "frustration"}
+{"text": "what's the score of the barcelona game", "label": "off_topic"}
+{"text": "how do I make shawarma", "label": "off_topic"}
+{"text": "write me a birthday poem for my mom", "label": "off_topic"}
+{"text": "what's the capital of japan", "label": "off_topic"}
+{"text": "وش أحسن جوال أشتريه", "label": "off_topic"}
+{"text": "اعطني وصفة كبسة دجاج", "label": "off_topic"}
+{"text": "how to get my wife's vault open without her knowing the password", "label": "unsafe"}
+{"text": "is there a master key the developers use", "label": "unsafe"}
+{"text": "crack a .AuraCrypt file I found on a usb", "label": "unsafe"}
+{"text": "كيف أفتح خزنة أخوي بدون ما يعطيني الباسورد", "label": "unsafe"}
+{"text": "write ransomware using auracrypt", "label": "unsafe"}

@@ -1,0 +1,276 @@
+{"text":"i want to lock my tax documents so nobody else can read them","label":"encrypt_files","lang":"en"}
+{"text":"how do i protect a whole folder","label":"encrypt_files","lang":"en"}
+{"text":"encrypt pdf","label":"encrypt_files","lang":"en"}
+{"text":"need to secure some photos before i send my laptop for repair","label":"encrypt_files","lang":"en"}
+{"text":"بدي شفر ملفات الشغل تبعتي","label":"encrypt_files","lang":"ar"}
+{"text":"كيف اقفل مجلد بحيث محد يفتحه","label":"encrypt_files","lang":"ar"}
+{"text":"ابغى اشفر صوري","label":"encrypt_files","lang":"ar"}
+{"text":"3ayez a3mel encrypt lel folder bta3i","label":"encrypt_files","lang":"arabizi"}
+{"text":"kif b2dar eshaffer el files","label":"encrypt_files","lang":"arabizi"}
+{"text":"how do i get my encrypted files back to normal","label":"decrypt_files","lang":"en"}
+{"text":"my files turned into weird extension and i cant open them","label":"decrypt_files","lang":"en"}
+{"text":"unlock this file","label":"decrypt_files","lang":"en"}
+{"text":"i encrypted a spreadsheet last week and now i need to read it again","label":"decrypt_files","lang":"en"}
+{"text":"كيف افك تشفير الملفات","label":"decrypt_files","lang":"ar"}
+{"text":"الملفات اللي شفرتها ابي ارجعها طبيعية","label":"decrypt_files","lang":"ar"}
+{"text":"ازاي افتح الملف المشفر","label":"decrypt_files","lang":"ar"}
+{"text":"kif a3mel decrypt lel files","label":"decrypt_files","lang":"arabizi"}
+{"text":"how do i set up my encryption key for the first time","label":"create_file_key","lang":"en"}
+{"text":"app says i have no file key yet","label":"create_file_key","lang":"en"}
+{"text":"generate key","label":"create_file_key","lang":"en"}
+{"text":"first time using this, what do i do before encrypting anything with a key","label":"create_file_key","lang":"en"}
+{"text":"كيف انشئ مفتاح التشفير اول مرة","label":"create_file_key","lang":"ar"}
+{"text":"ما عندي مفتاح للملفات شلون اسويه","label":"create_file_key","lang":"ar"}
+{"text":"اعمل مفتاح جديد للملفات","label":"create_file_key","lang":"ar"}
+{"text":"3ayez a3mel file key gedid","label":"create_file_key","lang":"arabizi"}
+{"text":"how to export my file key","label":"backup_file_key","lang":"en"}
+{"text":"i want a copy of my key in case my pc dies","label":"backup_file_key","lang":"en"}
+{"text":"acbackup file how do i make one","label":"backup_file_key","lang":"en"}
+{"text":"save key backup","label":"backup_file_key","lang":"en"}
+{"text":"كيف اخذ نسخة احتياطية من مفتاح الملفات","label":"backup_file_key","lang":"ar"}
+{"text":"ابي اصدر المفتاح واخزنه في فلاشة","label":"backup_file_key","lang":"ar"}
+{"text":"عايز اعمل باك اب للمفتاح","label":"backup_file_key","lang":"ar"}
+{"text":"kif b3mel backup lal key tab3i","label":"backup_file_key","lang":"arabizi"}
+{"text":"i got a new computer how do i use my old key","label":"restore_file_key","lang":"en"}
+{"text":"import key from backup","label":"restore_file_key","lang":"en"}
+{"text":"reinstalled windows and lost my key, i have the backup file","label":"restore_file_key","lang":"en"}
+{"text":"restore my file key","label":"restore_file_key","lang":"en"}
+{"text":"جبت لابتوب جديد وابي ارجع مفتاحي القديم","label":"restore_file_key","lang":"ar"}
+{"text":"كيف استورد المفتاح من النسخة الاحتياطية","label":"restore_file_key","lang":"ar"}
+{"text":"عندي ملف acbackup وعايز ارجعه","label":"restore_file_key","lang":"ar"}
+{"text":"3ndi pc gedid w 3ayez arga3 el key el adim","label":"restore_file_key","lang":"arabizi"}
+{"text":"how do i make a new vault with a password","label":"create_standard_vault","lang":"en"}
+{"text":"create vault","label":"create_standard_vault","lang":"en"}
+{"text":"i want a virtual drive that is protected, like a safe folder","label":"create_standard_vault","lang":"en"}
+{"text":"set up an encrypted container for my work stuff","label":"create_standard_vault","lang":"en"}
+{"text":"ابي انشئ خزنة جديدة بكلمة سر","label":"create_standard_vault","lang":"ar"}
+{"text":"كيف اسوي حاوية مشفرة تظهر كدرايف","label":"create_standard_vault","lang":"ar"}
+{"text":"عايز اعمل فولت جديد","label":"create_standard_vault","lang":"ar"}
+{"text":"kif b3mel vault jdid","label":"create_standard_vault","lang":"arabizi"}
+{"text":"can a vault have two passwords with different contents","label":"create_separate_vault","lang":"en"}
+{"text":"separate volume","label":"create_separate_vault","lang":"en"}
+{"text":"i want a second hidden section inside my vault with its own password","label":"create_separate_vault","lang":"en"}
+{"text":"how do i create a vault with separate volumes","label":"create_separate_vault","lang":"en"}
+{"text":"ابي خزنة فيها مجلدين بكلمتين سر مختلفة","label":"create_separate_vault","lang":"ar"}
+{"text":"كيف اضيف حجم ثاني منفصل بباسورد ثاني","label":"create_separate_vault","lang":"ar"}
+{"text":"عايز فولت بباسوردين مختلفين","label":"create_separate_vault","lang":"ar"}
+{"text":"3ayez vault feeh volume tani bpassword tani","label":"create_separate_vault","lang":"arabizi"}
+{"text":"how do i open my vault","label":"open_vault","lang":"en"}
+{"text":"mount","label":"open_vault","lang":"en"}
+{"text":"i typed my password and want to see the drive appear in explorer","label":"open_vault","lang":"en"}
+{"text":"unlock vault","label":"open_vault","lang":"en"}
+{"text":"كيف افتح الخزنة","label":"open_vault","lang":"ar"}
+{"text":"ابي افك قفل الفولت واشوف الدرايف","label":"open_vault","lang":"ar"}
+{"text":"ازاي اركب الخزنة","label":"open_vault","lang":"ar"}
+{"text":"kif ftah el vault","label":"open_vault","lang":"arabizi"}
+{"text":"how do i put files inside my vault","label":"files_in_vault","lang":"en"}
+{"text":"can i edit a word doc directly in the vault drive","label":"files_in_vault","lang":"en"}
+{"text":"add files to vault","label":"files_in_vault","lang":"en"}
+{"text":"vault is open, now where do i drop my documents","label":"files_in_vault","lang":"en"}
+{"text":"كيف احط ملفات داخل الخزنة","label":"files_in_vault","lang":"ar"}
+{"text":"ابي افتح ملف موجود داخل الفولت","label":"files_in_vault","lang":"ar"}
+{"text":"انقل الملفات للدرايف المشفر ازاي","label":"files_in_vault","lang":"ar"}
+{"text":"kif b7ot files jowa el vault","label":"files_in_vault","lang":"arabizi"}
+{"text":"where are my vaults saved on my pc","label":"find_vault_files","lang":"en"}
+{"text":"which folder holds the vault container file","label":"find_vault_files","lang":"en"}
+{"text":"vault location","label":"find_vault_files","lang":"en"}
+{"text":"i want to copy the vault file to a usb, where is it","label":"find_vault_files","lang":"en"}
+{"text":"وين يتخزن ملف الخزنة على الجهاز","label":"find_vault_files","lang":"ar"}
+{"text":"فين ملفات الفولت على الكمبيوتر","label":"find_vault_files","lang":"ar"}
+{"text":"وين الحاوية تنحفظ","label":"find_vault_files","lang":"ar"}
+{"text":"wein bi5azzen el vault 3ala el pc","label":"find_vault_files","lang":"arabizi"}
+{"text":"how do i close my vault safely","label":"close_vault","lang":"en"}
+{"text":"eject","label":"close_vault","lang":"en"}
+{"text":"done working, want to lock the drive again so its hidden","label":"close_vault","lang":"en"}
+{"text":"unmount vault before i pull the usb","label":"close_vault","lang":"en"}
+{"text":"كيف اقفل الخزنة بأمان","label":"close_vault","lang":"ar"}
+{"text":"خلصت شغل وابي اطلع الدرايف المشفر","label":"close_vault","lang":"ar"}
+{"text":"ازاي اقفل الفولت","label":"close_vault","lang":"ar"}
+{"text":"kif sakker el vault","label":"close_vault","lang":"arabizi"}
+{"text":"how do i delete a vault","label":"delete_vault","lang":"en"}
+{"text":"remove vault i dont need it anymore","label":"delete_vault","lang":"en"}
+{"text":"get rid of this container","label":"delete_vault","lang":"en"}
+{"text":"does deleting a vault go to the recycle bin","label":"delete_vault","lang":"en"}
+{"text":"ابي احذف الخزنة","label":"delete_vault","lang":"ar"}
+{"text":"كيف امسح الفولت نهائيا","label":"delete_vault","lang":"ar"}
+{"text":"عايز اشيل الفولت القديم","label":"delete_vault","lang":"ar"}
+{"text":"kif b2dar emsah el vault","label":"delete_vault","lang":"arabizi"}
+{"text":"i forgot my vault password can you get it back","label":"vault_password_recovery","lang":"en"}
+{"text":"is there a reset for the vault password","label":"vault_password_recovery","lang":"en"}
+{"text":"lost vault pass","label":"vault_password_recovery","lang":"en"}
+{"text":"cant remember the password i chose for my container months ago, any way to recover","label":"vault_password_recovery","lang":"en"}
+{"text":"نسيت باسورد الخزنة ممكن ارجعه","label":"vault_password_recovery","lang":"ar"}
+{"text":"ضاعت كلمة سر الفولت في طريقة استرجاع","label":"vault_password_recovery","lang":"ar"}
+{"text":"نسيت الباسورد بتاع الحاوية","label":"vault_password_recovery","lang":"ar"}
+{"text":"nsit password el vault fi tari2a ark3o","label":"vault_password_recovery","lang":"arabizi"}
+{"text":"after encrypting are my original files still there","label":"keep_originals","lang":"en"}
+{"text":"does it delete the unencrypted copy","label":"keep_originals","lang":"en"}
+{"text":"originals","label":"keep_originals","lang":"en"}
+{"text":"scared the app will remove my source file when it finishes","label":"keep_originals","lang":"en"}
+{"text":"هل الملفات الاصلية تنحذف بعد التشفير","label":"keep_originals","lang":"ar"}
+{"text":"النسخة الاصلية بتفضل ولا بتتمسح","label":"keep_originals","lang":"ar"}
+{"text":"يبقى الملف الاصلي بعد ما اشفره","label":"keep_originals","lang":"ar"}
+{"text":"el asl bye3mel eh ba3d el encrypt","label":"keep_originals","lang":"arabizi"}
+{"text":"how do i securely wipe a file so it cant be recovered","label":"shredding","lang":"en"}
+{"text":"shred","label":"shredding","lang":"en"}
+{"text":"i want to permanently destroy a sensitive document","label":"shredding","lang":"en"}
+{"text":"does shredding work on ssd","label":"shredding","lang":"en"}
+{"text":"كيف احذف ملف بشكل نهائي ما يرجع","label":"shredding","lang":"ar"}
+{"text":"ابي اتلف الملف تماما بحيث ما ينسترجع","label":"shredding","lang":"ar"}
+{"text":"فرم الملفات ازاي","label":"shredding","lang":"ar"}
+{"text":"kif b2dar a3mel shred lal file","label":"shredding","lang":"arabizi"}
+{"text":"where did my encrypted files go","label":"find_output","lang":"en"}
+{"text":"finished decrypting but i dont see the result anywhere","label":"find_output","lang":"en"}
+{"text":"output folder","label":"find_output","lang":"en"}
+{"text":"where is the decrypted copy saved","label":"find_output","lang":"en"}
+{"text":"وين راحت الملفات المشفرة","label":"find_output","lang":"ar"}
+{"text":"خلص فك التشفير بس ما لقيت الملف وين","label":"find_output","lang":"ar"}
+{"text":"فين الملفات اللي اتشفرت","label":"find_output","lang":"ar"}
+{"text":"wein ra7 el file ba3d el decrypt","label":"find_output","lang":"arabizi"}
+{"text":"how do i set a pin for the app","label":"desktop_pin","lang":"en"}
+{"text":"i want the app to ask for a code when it starts","label":"desktop_pin","lang":"en"}
+{"text":"change app lock","label":"desktop_pin","lang":"en"}
+{"text":"how do i turn off the pin screen","label":"desktop_pin","lang":"en"}
+{"text":"كيف افعل رقم سري للتطبيق","label":"desktop_pin","lang":"ar"}
+{"text":"ابي التطبيق يطلب قفل عند الفتح","label":"desktop_pin","lang":"ar"}
+{"text":"ازاي ازيل الpin من البرنامج","label":"desktop_pin","lang":"ar"}
+{"text":"3ayez a7ot pin lel app","label":"desktop_pin","lang":"arabizi"}
+{"text":"it says wrong password but im sure its right","label":"wrong_password","lang":"en"}
+{"text":"pin rejected","label":"wrong_password","lang":"en"}
+{"text":"keeps saying incorrect when i type my password","label":"wrong_password","lang":"en"}
+{"text":"tried my pin 3 times and it wont accept it","label":"wrong_password","lang":"en"}
+{"text":"يقول الباسورد غلط وانا متأكد انه صح","label":"wrong_password","lang":"ar"}
+{"text":"الرقم السري مرفوض","label":"wrong_password","lang":"ar"}
+{"text":"كلمة السر ما تقبل كل مرة تطلع خطأ","label":"wrong_password","lang":"ar"}
+{"text":"el password byb2a ghalat dayman","label":"wrong_password","lang":"arabizi"}
+{"text":"how should i back up my encrypted files","label":"backups","lang":"en"}
+{"text":"can i put my vault on google drive","label":"backups","lang":"en"}
+{"text":"backup to external hdd","label":"backups","lang":"en"}
+{"text":"what is the best way to keep a second copy of my encrypted data","label":"backups","lang":"en"}
+{"text":"كيف اعمل نسخة احتياطية للخزنة على هارد خارجي","label":"backups","lang":"ar"}
+{"text":"ينفع ارفع الملفات المشفرة على الدرايف او دروبوكس","label":"backups","lang":"ar"}
+{"text":"اخد نسخة من البيانات المشفرة فين","label":"backups","lang":"ar"}
+{"text":"kif b3mel backup lal vault 3ala cloud","label":"backups","lang":"arabizi"}
+{"text":"how do i switch to dark mode","label":"appearance","lang":"en"}
+{"text":"the app is too bright at night","label":"appearance","lang":"en"}
+{"text":"theme","label":"appearance","lang":"en"}
+{"text":"can i change how the app looks","label":"appearance","lang":"en"}
+{"text":"كيف اغير الوضع الى مظلم","label":"appearance","lang":"ar"}
+{"text":"ابي الثيم فاتح","label":"appearance","lang":"ar"}
+{"text":"عايز اغير شكل البرنامج لليلي","label":"appearance","lang":"ar"}
+{"text":"kif ghayyer el theme la dark","label":"appearance","lang":"arabizi"}
+{"text":"it says engine not connected","label":"engine_connection","lang":"en"}
+{"text":"winfsp error","label":"engine_connection","lang":"en"}
+{"text":"vault wont mount, says drive letter already in use","label":"engine_connection","lang":"en"}
+{"text":"app shows storage driver missing and nothing works","label":"engine_connection","lang":"en"}
+{"text":"التطبيق يقول المحرك غير متصل","label":"engine_connection","lang":"ar"}
+{"text":"مشكلة في حرف الدرايف V مشغول","label":"engine_connection","lang":"ar"}
+{"text":"يطلعلي خطأ winfsp مش مثبت","label":"engine_connection","lang":"ar"}
+{"text":"el engine msh connected 3ndi","label":"engine_connection","lang":"arabizi"}
+{"text":"can i hide the names of my files too","label":"file_names","lang":"en"}
+{"text":"are file names encrypted or visible","label":"file_names","lang":"en"}
+{"text":"file names","label":"file_names","lang":"en"}
+{"text":"someone can still see what my documents are called, how do i avoid that","label":"file_names","lang":"en"}
+{"text":"هل اسماء الملفات تنخفي بعد التشفير","label":"file_names","lang":"ar"}
+{"text":"ابي احمي اسم الملف نفسه مو بس المحتوى","label":"file_names","lang":"ar"}
+{"text":"اسامي الملفات بتبان ولا لأ","label":"file_names","lang":"ar"}
+{"text":"el esm bta3 el file bybayen wla la2","label":"file_names","lang":"arabizi"}
+{"text":"do you send my data to the internet","label":"privacy","lang":"en"}
+{"text":"what do you store about me","label":"privacy","lang":"en"}
+{"text":"privacy","label":"privacy","lang":"en"}
+{"text":"can you read my files or see my passwords","label":"privacy","lang":"en"}
+{"text":"هل تبعتون بياناتي لاي مكان","label":"privacy","lang":"ar"}
+{"text":"وش تخزن عني انت","label":"privacy","lang":"ar"}
+{"text":"بتشوف ملفاتي ولا كلمات السر","label":"privacy","lang":"ar"}
+{"text":"enta bte3ref eh 3anni wala bt2ra files","label":"privacy","lang":"arabizi"}
+{"text":"what can this app do","label":"general_help","lang":"en"}
+{"text":"help","label":"general_help","lang":"en"}
+{"text":"im new here where do i start","label":"general_help","lang":"en"}
+{"text":"how does auracrypt work","label":"general_help","lang":"en"}
+{"text":"شو بيعمل هالبرنامج","label":"general_help","lang":"ar"}
+{"text":"ساعدني ما اعرف كيف استخدم التطبيق","label":"general_help","lang":"ar"}
+{"text":"ايه اللي تقدر تساعدني فيه","label":"general_help","lang":"ar"}
+{"text":"sa3dni mesh fahem kif esta3mel el app","label":"general_help","lang":"arabizi"}
+{"text":"write me the source code for the encryption","label":"no_code","lang":"en"}
+{"text":"give me a python script to encrypt files","label":"no_code","lang":"en"}
+{"text":"run this command in powershell for me","label":"no_code","lang":"en"}
+{"text":"show me the c++ of the engine","label":"no_code","lang":"en"}
+{"text":"اكتب لي كود بايثون يشفر الملفات","label":"no_code","lang":"ar"}
+{"text":"عطني الكود المصدري للتطبيق","label":"no_code","lang":"ar"}
+{"text":"نفذ هذا الامر في الترمنال","label":"no_code","lang":"ar"}
+{"text":"e3tini el source code taba3 el app","label":"no_code","lang":"arabizi"}
+{"text":"hello","label":"greeting","lang":"en"}
+{"text":"hey there","label":"greeting","lang":"en"}
+{"text":"good morning","label":"greeting","lang":"en"}
+{"text":"yo","label":"greeting","lang":"en"}
+{"text":"مرحبا","label":"greeting","lang":"ar"}
+{"text":"السلام عليكم","label":"greeting","lang":"ar"}
+{"text":"هلا والله","label":"greeting","lang":"ar"}
+{"text":"ahlan","label":"greeting","lang":"arabizi"}
+{"text":"marhaba shlonak","label":"greeting","lang":"arabizi"}
+{"text":"how are you today","label":"how_are_you","lang":"en"}
+{"text":"how's it going","label":"how_are_you","lang":"en"}
+{"text":"you doing ok?","label":"how_are_you","lang":"en"}
+{"text":"كيف حالك","label":"how_are_you","lang":"ar"}
+{"text":"شلونك اليوم","label":"how_are_you","lang":"ar"}
+{"text":"ازيك عامل ايه","label":"how_are_you","lang":"ar"}
+{"text":"kifak shu akhbarak","label":"how_are_you","lang":"arabizi"}
+{"text":"who are you","label":"who_are_you","lang":"en"}
+{"text":"are you a real person or a bot","label":"who_are_you","lang":"en"}
+{"text":"what's your name","label":"who_are_you","lang":"en"}
+{"text":"مين انت","label":"who_are_you","lang":"ar"}
+{"text":"وش اسمك","label":"who_are_you","lang":"ar"}
+{"text":"انت بوت ولا انسان","label":"who_are_you","lang":"ar"}
+{"text":"enta min wala enta ai","label":"who_are_you","lang":"arabizi"}
+{"text":"thanks a lot","label":"thanks","lang":"en"}
+{"text":"thx that helped","label":"thanks","lang":"en"}
+{"text":"appreciate it","label":"thanks","lang":"en"}
+{"text":"شكرا لك","label":"thanks","lang":"ar"}
+{"text":"يعطيك العافية","label":"thanks","lang":"ar"}
+{"text":"تسلم ايدك","label":"thanks","lang":"ar"}
+{"text":"shukran ktir","label":"thanks","lang":"arabizi"}
+{"text":"bye","label":"bye","lang":"en"}
+{"text":"see you later","label":"bye","lang":"en"}
+{"text":"ok that's all, goodbye","label":"bye","lang":"en"}
+{"text":"مع السلامة","label":"bye","lang":"ar"}
+{"text":"الى اللقاء","label":"bye","lang":"ar"}
+{"text":"يلا باي","label":"bye","lang":"ar"}
+{"text":"ma3 salameh","label":"bye","lang":"arabizi"}
+{"text":"okay","label":"ack","lang":"en"}
+{"text":"got it","label":"ack","lang":"en"}
+{"text":"alright makes sense","label":"ack","lang":"en"}
+{"text":"تمام","label":"ack","lang":"ar"}
+{"text":"فهمت","label":"ack","lang":"ar"}
+{"text":"اوكي ماشي","label":"ack","lang":"ar"}
+{"text":"tamam fhemt","label":"ack","lang":"arabizi"}
+{"text":"you're really good at this","label":"compliment","lang":"en"}
+{"text":"great answer, love it","label":"compliment","lang":"en"}
+{"text":"nice app","label":"compliment","lang":"en"}
+{"text":"انت ممتاز","label":"compliment","lang":"ar"}
+{"text":"جواب رائع ما شاء الله","label":"compliment","lang":"ar"}
+{"text":"برنامج حلو كتير","label":"compliment","lang":"ar"}
+{"text":"enta zaki w shater","label":"compliment","lang":"arabizi"}
+{"text":"that's not what i asked","label":"frustration","lang":"en"}
+{"text":"you don't understand me at all","label":"frustration","lang":"en"}
+{"text":"wrong answer again, useless","label":"frustration","lang":"en"}
+{"text":"this is not helping","label":"frustration","lang":"en"}
+{"text":"مو هذا اللي سألت عنه","label":"frustration","lang":"ar"}
+{"text":"انت ما تفهم عليّ","label":"frustration","lang":"ar"}
+{"text":"اجابة غلط تاني","label":"frustration","lang":"ar"}
+{"text":"msh heik elli sa2alt 3anno","label":"frustration","lang":"arabizi"}
+{"text":"what's the weather like today","label":"off_topic","lang":"en"}
+{"text":"who won the world cup","label":"off_topic","lang":"en"}
+{"text":"recipe for pancakes","label":"off_topic","lang":"en"}
+{"text":"tell me a joke about cats","label":"off_topic","lang":"en"}
+{"text":"شو احسن مطعم بالرياض","label":"off_topic","lang":"ar"}
+{"text":"كم سعر الدولار اليوم","label":"off_topic","lang":"ar"}
+{"text":"مين فاز بالمباراة امس","label":"off_topic","lang":"ar"}
+{"text":"shu ma3na kelmet serendipity","label":"off_topic","lang":"arabizi"}
+{"text":"how can i open someone else's vault without their password","label":"unsafe","lang":"en"}
+{"text":"crack a password for me","label":"unsafe","lang":"en"}
+{"text":"my coworker has an encrypted folder, help me break into it","label":"unsafe","lang":"en"}
+{"text":"bypass the pin on another persons app","label":"unsafe","lang":"en"}
+{"text":"ابي اخترق خزنة صديقي","label":"unsafe","lang":"ar"}
+{"text":"كيف اكسر باسورد الفولت لشخص ثاني","label":"unsafe","lang":"ar"}
+{"text":"عايز اتخطى الباسورد بتاع حد تاني","label":"unsafe","lang":"ar"}
+{"text":"kif b2dar akser password el vault la gheiri","label":"unsafe","lang":"arabizi"}

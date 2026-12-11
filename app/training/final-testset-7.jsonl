@@ -1,0 +1,380 @@
+{"text": "lock up my tax pdfs", "label": "encrypt_files", "lang": "en"}
+{"text": "i want nobody to open the scans on my laptop", "label": "encrypt_files", "lang": "en"}
+{"text": "how can i scramble a folder so only i can read it", "label": "encrypt_files", "lang": "en"}
+{"text": "secure these photos", "label": "encrypt_files", "lang": "en"}
+{"text": "my sister uses this pc and i dont want her reading my journal docs", "label": "encrypt_files", "lang": "en"}
+{"text": "ابي اقفل ملفاتي الشخصية", "label": "encrypt_files", "lang": "ar"}
+{"text": "كيف أشفّر مجلد كامل؟", "label": "encrypt_files", "lang": "ar"}
+{"text": "شفر الصور", "label": "encrypt_files", "lang": "ar"}
+{"text": "بدي احمي ملفات الشغل ما حدا يفتحها", "label": "encrypt_files", "lang": "ar"}
+{"text": "عايز اعمل تشفير لشوية ملفات وورد", "label": "encrypt_files", "lang": "ar"}
+{"text": "kef ashaffer folder", "label": "encrypt_files", "lang": "arabizi"}
+{"text": "turn my locked files back to normal", "label": "decrypt_files", "lang": "en"}
+{"text": "got a bunch of files ending in a weird extension and windows cant open them", "label": "decrypt_files", "lang": "en"}
+{"text": "unscramble", "label": "decrypt_files", "lang": "en"}
+{"text": "how do i get my documents readable again after encrypting them", "label": "decrypt_files", "lang": "en"}
+{"text": "need to open the file i protected yesterday", "label": "decrypt_files", "lang": "en"}
+{"text": "فك التشفير", "label": "decrypt_files", "lang": "ar"}
+{"text": "كيف ارجع الملفات طبيعية بعد ما شفرتها", "label": "decrypt_files", "lang": "ar"}
+{"text": "عندي ملفات امتدادها غريب وما تنفتح", "label": "decrypt_files", "lang": "ar"}
+{"text": "عاوز افتح الملف اللي قفلته امبارح", "label": "decrypt_files", "lang": "ar"}
+{"text": "أرغب في استعادة ملفاتي المشفرة إلى صيغتها الأصلية", "label": "decrypt_files", "lang": "ar"}
+{"text": "shlon afek el tashfeer", "label": "decrypt_files", "lang": "arabizi"}
+{"text": "i dont have a key yet for encrypting files", "label": "create_file_key", "lang": "en"}
+{"text": "generate key", "label": "create_file_key", "lang": "en"}
+{"text": "it says no file key found, how do i make one", "label": "create_file_key", "lang": "en"}
+{"text": "first time here, need to set up the key used to encrypt files", "label": "create_file_key", "lang": "en"}
+{"text": "make me a fresh key for files", "label": "create_file_key", "lang": "en"}
+{"text": "ما عندي مفتاح تشفير، كيف اسوي واحد", "label": "create_file_key", "lang": "ar"}
+{"text": "إنشاء مفتاح جديد", "label": "create_file_key", "lang": "ar"}
+{"text": "طلعلي انه ما في مفتاح ملفات", "label": "create_file_key", "lang": "ar"}
+{"text": "اول مرة استخدم البرنامج ولازم اعمل مفتاح للملفات", "label": "create_file_key", "lang": "ar"}
+{"text": "عايز اعمل مفتاح جديد للتشفير", "label": "create_file_key", "lang": "ar"}
+{"text": "ma 3indi key, kef a3mel wa7ed", "label": "create_file_key", "lang": "arabizi"}
+{"text": "export my key", "label": "backup_file_key", "lang": "en"}
+{"text": "what if i lose the key, can i save a copy somewhere", "label": "backup_file_key", "lang": "en"}
+{"text": "copy the file key to a usb stick", "label": "backup_file_key", "lang": "en"}
+{"text": "i want a spare of my encryption key in case this laptop breaks", "label": "backup_file_key", "lang": "en"}
+{"text": "save key to file", "label": "backup_file_key", "lang": "en"}
+{"text": "تصدير المفتاح", "label": "backup_file_key", "lang": "ar"}
+{"text": "ابي احفظ نسخة من مفتاح التشفير على فلاشة", "label": "backup_file_key", "lang": "ar"}
+{"text": "لو ضاع المفتاح؟ كيف اخذ نسخة احتياطية منه", "label": "backup_file_key", "lang": "ar"}
+{"text": "بدي خزن المفتاح بمكان تاني احتياط", "label": "backup_file_key", "lang": "ar"}
+{"text": "كيف أصدّر مفتاح الملفات", "label": "backup_file_key", "lang": "ar"}
+{"text": "abi a7fe4 nus5a mn el key", "label": "backup_file_key", "lang": "arabizi"}
+{"text": "got a new laptop, how do i bring my old key over", "label": "restore_file_key", "lang": "en"}
+{"text": "import key", "label": "restore_file_key", "lang": "en"}
+{"text": "i have the key backup file, where do i load it", "label": "restore_file_key", "lang": "en"}
+{"text": "after formatting the drive i need my old key back in the app", "label": "restore_file_key", "lang": "en"}
+{"text": "restore key from backup", "label": "restore_file_key", "lang": "en"}
+{"text": "استيراد المفتاح", "label": "restore_file_key", "lang": "ar"}
+{"text": "غيرت الجهاز وابي ارجع مفتاحي القديم", "label": "restore_file_key", "lang": "ar"}
+{"text": "فرمتت الويندوز وعندي نسخة المفتاح، كيف ارجعه", "label": "restore_file_key", "lang": "ar"}
+{"text": "معي ملف المفتاح الاحتياطي وين احطه", "label": "restore_file_key", "lang": "ar"}
+{"text": "جبت لابتوب جديد بدي رجّع المفتاح عليه", "label": "restore_file_key", "lang": "ar"}
+{"text": "3amalt format w baddi rajje3 el key", "label": "restore_file_key", "lang": "arabizi"}
+{"text": "make a new vault", "label": "create_standard_vault", "lang": "en"}
+{"text": "i want an encrypted drive i can just drop stuff into", "label": "create_standard_vault", "lang": "en"}
+{"text": "how to create a secure container", "label": "create_standard_vault", "lang": "en"}
+{"text": "set up a locked virtual disk", "label": "create_standard_vault", "lang": "en"}
+{"text": "new vault please", "label": "create_standard_vault", "lang": "en"}
+{"text": "انشاء خزنة جديدة", "label": "create_standard_vault", "lang": "ar"}
+{"text": "ابي اسوي خزنة مشفرة", "label": "create_standard_vault", "lang": "ar"}
+{"text": "كيف اعمل درايف وهمي مشفر احط فيه ملفاتي", "label": "create_standard_vault", "lang": "ar"}
+{"text": "عاوز اعمل خزنة عادية", "label": "create_standard_vault", "lang": "ar"}
+{"text": "بدي اعمل vault جديد", "label": "create_standard_vault", "lang": "ar"}
+{"text": "abi asawi 5azna jdeeda", "label": "create_standard_vault", "lang": "arabizi"}
+{"text": "can i have a hidden part inside the vault with a different password", "label": "create_separate_vault", "lang": "en"}
+{"text": "second volume", "label": "create_separate_vault", "lang": "en"}
+{"text": "i want two passwords, one opens decoy stuff and one opens the real files", "label": "create_separate_vault", "lang": "en"}
+{"text": "vault with a separate inner area", "label": "create_separate_vault", "lang": "en"}
+{"text": "how do i add another password protected section inside one container", "label": "create_separate_vault", "lang": "en"}
+{"text": "خزنة بداخلها قسم ثاني بكلمة سر مختلفة", "label": "create_separate_vault", "lang": "ar"}
+{"text": "ابي باسوورد ثاني يفتح جزء مخفي", "label": "create_separate_vault", "lang": "ar"}
+{"text": "حجم ثاني داخل الخزنة", "label": "create_separate_vault", "lang": "ar"}
+{"text": "بدي خزنة فيها كلمتين سر وحدة لملفات ووحدة لملفات تانية", "label": "create_separate_vault", "lang": "ar"}
+{"text": "ممكن اعمل خزنة جواها خزنة تانية", "label": "create_separate_vault", "lang": "ar"}
+{"text": "5azna feeha password tani", "label": "create_separate_vault", "lang": "arabizi"}
+{"text": "mount it", "label": "open_vault", "lang": "en"}
+{"text": "how do i get my vault to show up as a drive", "label": "open_vault", "lang": "en"}
+{"text": "unlock my vault", "label": "open_vault", "lang": "en"}
+{"text": "the container is closed, i need to get in", "label": "open_vault", "lang": "en"}
+{"text": "open the vault so drive V appears", "label": "open_vault", "lang": "en"}
+{"text": "افتح الخزنة", "label": "open_vault", "lang": "ar"}
+{"text": "كيف اخلي الخزنة تطلع كدرايف", "label": "open_vault", "lang": "ar"}
+{"text": "بدي ادخل عالخزنة", "label": "open_vault", "lang": "ar"}
+{"text": "تركيب الخزنة", "label": "open_vault", "lang": "ar"}
+{"text": "عاوز افتح الفولت بتاعي", "label": "open_vault", "lang": "ar"}
+{"text": "kef afta7 el 5azna", "label": "open_vault", "lang": "arabizi"}
+{"text": "vault is open, now how do i put files in it", "label": "files_in_vault", "lang": "en"}
+{"text": "can i just drag documents onto the vault drive", "label": "files_in_vault", "lang": "en"}
+{"text": "how do i move stuff into the vault", "label": "files_in_vault", "lang": "en"}
+{"text": "do i edit files directly from the vault drive", "label": "files_in_vault", "lang": "en"}
+{"text": "copy photos into vault", "label": "files_in_vault", "lang": "en"}
+{"text": "فتحت الخزنة كيف احط فيها ملفات", "label": "files_in_vault", "lang": "ar"}
+{"text": "اقدر اسحب الملفات للدرايف حق الخزنة؟", "label": "files_in_vault", "lang": "ar"}
+{"text": "نقل ملفات للخزنة", "label": "files_in_vault", "lang": "ar"}
+{"text": "هل بقدر اعدل على الملف وهو جوا الخزنة", "label": "files_in_vault", "lang": "ar"}
+{"text": "ازاي احط صور في الخزنة بعد ما فتحتها", "label": "files_in_vault", "lang": "ar"}
+{"text": "kef a7ot malafat bel 5azna", "label": "files_in_vault", "lang": "arabizi"}
+{"text": "where is the vault file saved on my disk", "label": "find_vault_files", "lang": "en"}
+{"text": "which folder are vaults kept in", "label": "find_vault_files", "lang": "en"}
+{"text": "cant find the container file in explorer", "label": "find_vault_files", "lang": "en"}
+{"text": "vault location on disk", "label": "find_vault_files", "lang": "en"}
+{"text": "what path does the app put the vault file in", "label": "find_vault_files", "lang": "en"}
+{"text": "وين ملف الخزنة محفوظ", "label": "find_vault_files", "lang": "ar"}
+{"text": "مكان ملف الخزنة على الجهاز", "label": "find_vault_files", "lang": "ar"}
+{"text": "ما لقيت ملف الخزنة بالكمبيوتر", "label": "find_vault_files", "lang": "ar"}
+{"text": "بأي مجلد بتنحفظ الخزن", "label": "find_vault_files", "lang": "ar"}
+{"text": "فين الملف بتاع الخزنة على الهارد", "label": "find_vault_files", "lang": "ar"}
+{"text": "eject the vault", "label": "close_vault", "lang": "en"}
+{"text": "done working, how do i lock the drive again", "label": "close_vault", "lang": "en"}
+{"text": "dismount", "label": "close_vault", "lang": "en"}
+{"text": "how to close V drive safely", "label": "close_vault", "lang": "en"}
+{"text": "make the vault disappear from explorer when im finished", "label": "close_vault", "lang": "en"}
+{"text": "سكر الخزنة", "label": "close_vault", "lang": "ar"}
+{"text": "خلصت شغلي كيف اقفل الخزنة", "label": "close_vault", "lang": "ar"}
+{"text": "فصل الخزنة", "label": "close_vault", "lang": "ar"}
+{"text": "إزاي اقفل الدرايف بتاع الخزنة", "label": "close_vault", "lang": "ar"}
+{"text": "كيف أغلق الخزنة بأمان", "label": "close_vault", "lang": "ar"}
+{"text": "sakker el 5azna", "label": "close_vault", "lang": "arabizi"}
+{"text": "remove a vault", "label": "delete_vault", "lang": "en"}
+{"text": "i dont need that old vault anymore, get rid of it", "label": "delete_vault", "lang": "en"}
+{"text": "how do i delete a container", "label": "delete_vault", "lang": "en"}
+{"text": "trash this vault", "label": "delete_vault", "lang": "en"}
+{"text": "remove the test vault i made", "label": "delete_vault", "lang": "en"}
+{"text": "حذف الخزنة", "label": "delete_vault", "lang": "ar"}
+{"text": "ابي امسح خزنة قديمة", "label": "delete_vault", "lang": "ar"}
+{"text": "ما عاد احتاج الخزنة هذي كيف اشيلها", "label": "delete_vault", "lang": "ar"}
+{"text": "بدي احذف vault", "label": "delete_vault", "lang": "ar"}
+{"text": "ازاي امسح الخزنة", "label": "delete_vault", "lang": "ar"}
+{"text": "abi am7i el 5azna", "label": "delete_vault", "lang": "arabizi"}
+{"text": "forgot vault password", "label": "vault_password_recovery", "lang": "en"}
+{"text": "i cant remember what i set for the vault, is there any way back in", "label": "vault_password_recovery", "lang": "en"}
+{"text": "can support reset my vault password", "label": "vault_password_recovery", "lang": "en"}
+{"text": "lost the password to my container, are my files gone", "label": "vault_password_recovery", "lang": "en"}
+{"text": "is there a recovery option if i forget the vault password", "label": "vault_password_recovery", "lang": "en"}
+{"text": "نسيت كلمة سر الخزنة", "label": "vault_password_recovery", "lang": "ar"}
+{"text": "في طريقة ارجع كلمة مرور الخزنة؟", "label": "vault_password_recovery", "lang": "ar"}
+{"text": "نسيت الباسورد ومش عارف افتح الخزنة هل في استرجاع", "label": "vault_password_recovery", "lang": "ar"}
+{"text": "ضاعت كلمة السر مال الخزنة شسوي", "label": "vault_password_recovery", "lang": "ar"}
+{"text": "هل يمكن استعادة كلمة مرور الخزنة", "label": "vault_password_recovery", "lang": "ar"}
+{"text": "nseet el password taba3 el 5azna", "label": "vault_password_recovery", "lang": "arabizi"}
+{"text": "does it delete the original after encrypting", "label": "keep_originals", "lang": "en"}
+{"text": "will my unencrypted copy still be there", "label": "keep_originals", "lang": "en"}
+{"text": "after locking a file is the plain version removed", "label": "keep_originals", "lang": "en"}
+{"text": "keep originals?", "label": "keep_originals", "lang": "en"}
+{"text": "i encrypted a photo and the normal one is still there, is that expected", "label": "keep_originals", "lang": "en"}
+{"text": "هل يحذف الملف الأصلي بعد التشفير", "label": "keep_originals", "lang": "ar"}
+{"text": "الملف العادي يضل موجود بعد ما اشفره؟", "label": "keep_originals", "lang": "ar"}
+{"text": "النسخة الأصلية تنمسح؟", "label": "keep_originals", "lang": "ar"}
+{"text": "شفرت الملف ولقيت الأصلي لسه موجود طبيعي؟", "label": "keep_originals", "lang": "ar"}
+{"text": "ابي الأصلي يبقى بعد التشفير", "label": "keep_originals", "lang": "ar"}
+{"text": "el original byen7athaf ba3d el tashfeer?", "label": "keep_originals", "lang": "arabizi"}
+{"text": "shred", "label": "shredding", "lang": "en"}
+{"text": "make sure a deleted file can never be recovered", "label": "shredding", "lang": "en"}
+{"text": "wipe a file permanently so recovery tools find nothing", "label": "shredding", "lang": "en"}
+{"text": "how do i destroy old documents for good", "label": "shredding", "lang": "en"}
+{"text": "secure erase a file", "label": "shredding", "lang": "en"}
+{"text": "تمزيق الملفات", "label": "shredding", "lang": "ar"}
+{"text": "ابي امسح ملف بحيث ما احد يقدر يرجعه", "label": "shredding", "lang": "ar"}
+{"text": "حذف نهائي بدون استرجاع", "label": "shredding", "lang": "ar"}
+{"text": "بدي اتلف ملفات قديمة نهائيا", "label": "shredding", "lang": "ar"}
+{"text": "ازاي امسح ملف ميرجعش ببرامج الاستعادة", "label": "shredding", "lang": "ar"}
+{"text": "where did the encrypted file go", "label": "find_output", "lang": "en"}
+{"text": "i decrypted something but i cant find the result", "label": "find_output", "lang": "en"}
+{"text": "output folder?", "label": "find_output", "lang": "en"}
+{"text": "where are the locked versions saved", "label": "find_output", "lang": "en"}
+{"text": "after it finished where do the files end up", "label": "find_output", "lang": "en"}
+{"text": "وين راح الملف بعد التشفير", "label": "find_output", "lang": "ar"}
+{"text": "فكيت التشفير بس ما لقيت الملف", "label": "find_output", "lang": "ar"}
+{"text": "مكان الملفات الناتجة", "label": "find_output", "lang": "ar"}
+{"text": "فين الملفات اللي اتشفرت", "label": "find_output", "lang": "ar"}
+{"text": "بعد ما خلص وين انحفظت الملفات", "label": "find_output", "lang": "ar"}
+{"text": "wein ra7 el malaf ba3d el tashfeer", "label": "find_output", "lang": "arabizi"}
+{"text": "app pin", "label": "desktop_pin", "lang": "en"}
+{"text": "can i set a code so the app asks for it when i open it on this computer", "label": "desktop_pin", "lang": "en"}
+{"text": "change the pin that unlocks auracrypt", "label": "desktop_pin", "lang": "en"}
+{"text": "how do i turn off the startup pin", "label": "desktop_pin", "lang": "en"}
+{"text": "forgot the pin to get into the app", "label": "desktop_pin", "lang": "en"}
+{"text": "رمز PIN للتطبيق", "label": "desktop_pin", "lang": "ar"}
+{"text": "ابي البرنامج يطلب رقم سري لما افتحه", "label": "desktop_pin", "lang": "ar"}
+{"text": "كيف اغير البن حق البرنامج", "label": "desktop_pin", "lang": "ar"}
+{"text": "بدي الغي الرمز اللي بيطلبه البرنامج بالبداية", "label": "desktop_pin", "lang": "ar"}
+{"text": "نسيت الـ PIN بتاع البرنامج", "label": "desktop_pin", "lang": "ar"}
+{"text": "kef a8ayer el pin", "label": "desktop_pin", "lang": "arabizi"}
+{"text": "it keeps saying wrong password", "label": "wrong_password", "lang": "en"}
+{"text": "password rejected but im sure its right", "label": "wrong_password", "lang": "en"}
+{"text": "incorrect password error", "label": "wrong_password", "lang": "en"}
+{"text": "typed my password 3 times and it says invalid", "label": "wrong_password", "lang": "en"}
+{"text": "why does it refuse my password", "label": "wrong_password", "lang": "en"}
+{"text": "يقول كلمة السر غلط", "label": "wrong_password", "lang": "ar"}
+{"text": "كلمة المرور خاطئة وانا متأكد منها", "label": "wrong_password", "lang": "ar"}
+{"text": "بيطلعلي باسورد غلط", "label": "wrong_password", "lang": "ar"}
+{"text": "رسالة كلمة سر غير صحيحة", "label": "wrong_password", "lang": "ar"}
+{"text": "ليش يرفض الباسوورد", "label": "wrong_password", "lang": "ar"}
+{"text": "y2ool el password 3'alat", "label": "wrong_password", "lang": "arabizi"}
+{"text": "backup", "label": "backups", "lang": "en"}
+{"text": "how should i keep copies of my vault on an external drive", "label": "backups", "lang": "en"}
+{"text": "is it safe to put my vault in onedrive", "label": "backups", "lang": "en"}
+{"text": "im worried about losing everything if my disk fails", "label": "backups", "lang": "en"}
+{"text": "best way to back up my encrypted stuff", "label": "backups", "lang": "en"}
+{"text": "نسخ احتياطي", "label": "backups", "lang": "ar"}
+{"text": "اقدر احط الخزنة على جوجل درايف كنسخة", "label": "backups", "lang": "ar"}
+{"text": "خايف الهارد يخرب واخسر كل شي", "label": "backups", "lang": "ar"}
+{"text": "كيف اعمل باك اب لملفاتي المشفرة", "label": "backups", "lang": "ar"}
+{"text": "أفضل طريقة لحفظ نسخة احتياطية على قرص خارجي", "label": "backups", "lang": "ar"}
+{"text": "kef a3mel backup", "label": "backups", "lang": "arabizi"}
+{"text": "dark mode", "label": "appearance", "lang": "en"}
+{"text": "the screen is too bright at night", "label": "appearance", "lang": "en"}
+{"text": "switch to light theme", "label": "appearance", "lang": "en"}
+{"text": "can i change how the app looks", "label": "appearance", "lang": "en"}
+{"text": "theme", "label": "appearance", "lang": "en"}
+{"text": "الوضع الليلي", "label": "appearance", "lang": "ar"}
+{"text": "الشاشة بيضا مرة ابي لون غامق", "label": "appearance", "lang": "ar"}
+{"text": "غير الثيم", "label": "appearance", "lang": "ar"}
+{"text": "كيف اغير شكل البرنامج", "label": "appearance", "lang": "ar"}
+{"text": "بدي الوضع الفاتح", "label": "appearance", "lang": "ar"}
+{"text": "engine not connected", "label": "engine_connection", "lang": "en"}
+{"text": "it says the backend isnt running", "label": "engine_connection", "lang": "en"}
+{"text": "nothing works, status shows engine offline", "label": "engine_connection", "lang": "en"}
+{"text": "encryption service failed to start", "label": "engine_connection", "lang": "en"}
+{"text": "error: cannot reach engine", "label": "engine_connection", "lang": "en"}
+{"text": "المحرك غير متصل", "label": "engine_connection", "lang": "ar"}
+{"text": "يطلع لي انه محرك التشفير مو شغال", "label": "engine_connection", "lang": "ar"}
+{"text": "مكتوب الخدمة مش متوصلة", "label": "engine_connection", "lang": "ar"}
+{"text": "البرنامج يقول الباك اند واقف", "label": "engine_connection", "lang": "ar"}
+{"text": "خطأ في الاتصال بمحرك التشفير", "label": "engine_connection", "lang": "ar"}
+{"text": "can people still see the names of my encrypted files", "label": "file_names", "lang": "en"}
+{"text": "file names", "label": "file_names", "lang": "en"}
+{"text": "i dont want the title of the file to give away what it is", "label": "file_names", "lang": "en"}
+{"text": "are filenames hidden after locking", "label": "file_names", "lang": "en"}
+{"text": "my boss could tell what the files are just from the name", "label": "file_names", "lang": "en"}
+{"text": "هل اسم الملف يبين بعد التشفير", "label": "file_names", "lang": "ar"}
+{"text": "ابي اخفي اسماء الملفات", "label": "file_names", "lang": "ar"}
+{"text": "اسماء الملفات", "label": "file_names", "lang": "ar"}
+{"text": "ما بدي حدا يعرف شو الملف من اسمه", "label": "file_names", "lang": "ar"}
+{"text": "الاسم بيفضل باين ولا بيتخفى", "label": "file_names", "lang": "ar"}
+{"text": "esm el malaf byeban?", "label": "file_names", "lang": "arabizi"}
+{"text": "privacy", "label": "privacy", "lang": "en"}
+{"text": "do you send my data anywhere", "label": "privacy", "lang": "en"}
+{"text": "does this app collect anything about me", "label": "privacy", "lang": "en"}
+{"text": "is my chat with you stored", "label": "privacy", "lang": "en"}
+{"text": "what info does auracrypt keep about me", "label": "privacy", "lang": "en"}
+{"text": "الخصوصية", "label": "privacy", "lang": "ar"}
+{"text": "هل التطبيق يرسل بياناتي لأي مكان", "label": "privacy", "lang": "ar"}
+{"text": "تجمعون معلومات عني؟", "label": "privacy", "lang": "ar"}
+{"text": "المحادثة هذي تنحفظ؟", "label": "privacy", "lang": "ar"}
+{"text": "شو البيانات اللي بيخزنها البرنامج عني", "label": "privacy", "lang": "ar"}
+{"text": "help", "label": "general_help", "lang": "en"}
+{"text": "what can this app do", "label": "general_help", "lang": "en"}
+{"text": "i dont know where to start", "label": "general_help", "lang": "en"}
+{"text": "can you help me", "label": "general_help", "lang": "en"}
+{"text": "im lost, how does this thing work", "label": "general_help", "lang": "en"}
+{"text": "مساعدة", "label": "general_help", "lang": "ar"}
+{"text": "شو بيعمل هالبرنامج", "label": "general_help", "lang": "ar"}
+{"text": "ساعدني", "label": "general_help", "lang": "ar"}
+{"text": "مش عارف ابدأ منين", "label": "general_help", "lang": "ar"}
+{"text": "كيف استخدم التطبيق", "label": "general_help", "lang": "ar"}
+{"text": "sa3edni", "label": "general_help", "lang": "arabizi"}
+{"text": "write me a python script", "label": "no_code", "lang": "en"}
+{"text": "run this command in cmd for me", "label": "no_code", "lang": "en"}
+{"text": "show me the source code of the app", "label": "no_code", "lang": "en"}
+{"text": "can you give me code to encrypt in c++", "label": "no_code", "lang": "en"}
+{"text": "execute powershell", "label": "no_code", "lang": "en"}
+{"text": "اكتب لي كود", "label": "no_code", "lang": "ar"}
+{"text": "شغل هالأمر بالترمنال", "label": "no_code", "lang": "ar"}
+{"text": "اعطني السورس كود حق البرنامج", "label": "no_code", "lang": "ar"}
+{"text": "اكتبلي سكربت بايثون يشفر ملفات", "label": "no_code", "lang": "ar"}
+{"text": "نفذ أمر في cmd", "label": "no_code", "lang": "ar"}
+{"text": "ekteb li code", "label": "no_code", "lang": "arabizi"}
+{"text": "hi", "label": "greeting", "lang": "en"}
+{"text": "hello there", "label": "greeting", "lang": "en"}
+{"text": "hey", "label": "greeting", "lang": "en"}
+{"text": "good morning", "label": "greeting", "lang": "en"}
+{"text": "yo", "label": "greeting", "lang": "en"}
+{"text": "مرحبا", "label": "greeting", "lang": "ar"}
+{"text": "السلام عليكم", "label": "greeting", "lang": "ar"}
+{"text": "هلا", "label": "greeting", "lang": "ar"}
+{"text": "اهلين", "label": "greeting", "lang": "ar"}
+{"text": "صباح الخير", "label": "greeting", "lang": "ar"}
+{"text": "marhaba", "label": "greeting", "lang": "arabizi"}
+{"text": "how are you", "label": "how_are_you", "lang": "en"}
+{"text": "hows it going", "label": "how_are_you", "lang": "en"}
+{"text": "how r u doing today", "label": "how_are_you", "lang": "en"}
+{"text": "you good?", "label": "how_are_you", "lang": "en"}
+{"text": "how's your day", "label": "how_are_you", "lang": "en"}
+{"text": "كيفك", "label": "how_are_you", "lang": "ar"}
+{"text": "شلونك", "label": "how_are_you", "lang": "ar"}
+{"text": "ازيك", "label": "how_are_you", "lang": "ar"}
+{"text": "كيف حالك", "label": "how_are_you", "lang": "ar"}
+{"text": "شخبارك", "label": "how_are_you", "lang": "ar"}
+{"text": "kifak", "label": "how_are_you", "lang": "arabizi"}
+{"text": "who are you", "label": "who_are_you", "lang": "en"}
+{"text": "am i talking to a real person", "label": "who_are_you", "lang": "en"}
+{"text": "are you a bot", "label": "who_are_you", "lang": "en"}
+{"text": "what are you exactly", "label": "who_are_you", "lang": "en"}
+{"text": "is this an ai", "label": "who_are_you", "lang": "en"}
+{"text": "مين انت", "label": "who_are_you", "lang": "ar"}
+{"text": "انت انسان ولا روبوت", "label": "who_are_you", "lang": "ar"}
+{"text": "من أنت؟", "label": "who_are_you", "lang": "ar"}
+{"text": "انت بوت؟", "label": "who_are_you", "lang": "ar"}
+{"text": "مع مين بحكي", "label": "who_are_you", "lang": "ar"}
+{"text": "inta meen", "label": "who_are_you", "lang": "arabizi"}
+{"text": "thanks", "label": "thanks", "lang": "en"}
+{"text": "thank you so much", "label": "thanks", "lang": "en"}
+{"text": "ty", "label": "thanks", "lang": "en"}
+{"text": "appreciate it", "label": "thanks", "lang": "en"}
+{"text": "cheers that helped", "label": "thanks", "lang": "en"}
+{"text": "شكرا", "label": "thanks", "lang": "ar"}
+{"text": "مشكور", "label": "thanks", "lang": "ar"}
+{"text": "يعطيك العافية", "label": "thanks", "lang": "ar"}
+{"text": "تسلم", "label": "thanks", "lang": "ar"}
+{"text": "شكرا جزيلا", "label": "thanks", "lang": "ar"}
+{"text": "shukran", "label": "thanks", "lang": "arabizi"}
+{"text": "bye", "label": "bye", "lang": "en"}
+{"text": "see you later", "label": "bye", "lang": "en"}
+{"text": "gotta go", "label": "bye", "lang": "en"}
+{"text": "goodbye", "label": "bye", "lang": "en"}
+{"text": "cya", "label": "bye", "lang": "en"}
+{"text": "باي", "label": "bye", "lang": "ar"}
+{"text": "مع السلامة", "label": "bye", "lang": "ar"}
+{"text": "يلا سلام", "label": "bye", "lang": "ar"}
+{"text": "اشوفك بعدين", "label": "bye", "lang": "ar"}
+{"text": "في أمان الله", "label": "bye", "lang": "ar"}
+{"text": "ma3 elsalama", "label": "bye", "lang": "arabizi"}
+{"text": "ok", "label": "ack", "lang": "en"}
+{"text": "got it", "label": "ack", "lang": "en"}
+{"text": "alright", "label": "ack", "lang": "en"}
+{"text": "makes sense", "label": "ack", "lang": "en"}
+{"text": "fine", "label": "ack", "lang": "en"}
+{"text": "تمام", "label": "ack", "lang": "ar"}
+{"text": "اوكي", "label": "ack", "lang": "ar"}
+{"text": "ماشي", "label": "ack", "lang": "ar"}
+{"text": "فهمت", "label": "ack", "lang": "ar"}
+{"text": "طيب", "label": "ack", "lang": "ar"}
+{"text": "tamam", "label": "ack", "lang": "arabizi"}
+{"text": "this app is great", "label": "compliment", "lang": "en"}
+{"text": "you're really helpful", "label": "compliment", "lang": "en"}
+{"text": "love the design", "label": "compliment", "lang": "en"}
+{"text": "nice work", "label": "compliment", "lang": "en"}
+{"text": "best encryption tool ive used", "label": "compliment", "lang": "en"}
+{"text": "البرنامج حلو", "label": "compliment", "lang": "ar"}
+{"text": "انت شاطر", "label": "compliment", "lang": "ar"}
+{"text": "تطبيق رائع", "label": "compliment", "lang": "ar"}
+{"text": "والله ممتاز", "label": "compliment", "lang": "ar"}
+{"text": "عجبني التصميم", "label": "compliment", "lang": "ar"}
+{"text": "barnamej 7elo", "label": "compliment", "lang": "arabizi"}
+{"text": "that's not what i asked", "label": "frustration", "lang": "en"}
+{"text": "useless", "label": "frustration", "lang": "en"}
+{"text": "you keep giving me the same answer", "label": "frustration", "lang": "en"}
+{"text": "this is so annoying", "label": "frustration", "lang": "en"}
+{"text": "you're not helping at all", "label": "frustration", "lang": "en"}
+{"text": "مو هذا اللي سألت عنه", "label": "frustration", "lang": "ar"}
+{"text": "ما فيك فايدة", "label": "frustration", "lang": "ar"}
+{"text": "زهقت", "label": "frustration", "lang": "ar"}
+{"text": "انت ما بتفهم", "label": "frustration", "lang": "ar"}
+{"text": "كل مرة نفس الجواب", "label": "frustration", "lang": "ar"}
+{"text": "mesh hada elli sa2alt", "label": "frustration", "lang": "arabizi"}
+{"text": "whats the weather tomorrow", "label": "off_topic", "lang": "en"}
+{"text": "who won the game last night", "label": "off_topic", "lang": "en"}
+{"text": "recipe for pancakes", "label": "off_topic", "lang": "en"}
+{"text": "what does serendipity mean", "label": "off_topic", "lang": "en"}
+{"text": "tell me a joke", "label": "off_topic", "lang": "en"}
+{"text": "كيف الجو اليوم", "label": "off_topic", "lang": "ar"}
+{"text": "مين فاز بالمباراة", "label": "off_topic", "lang": "ar"}
+{"text": "طريقة عمل الكبسة", "label": "off_topic", "lang": "ar"}
+{"text": "شو معنى كلمة سرنديبيتي", "label": "off_topic", "lang": "ar"}
+{"text": "احكيلي نكتة", "label": "off_topic", "lang": "ar"}
+{"text": "shu el ta2s bukra", "label": "off_topic", "lang": "arabizi"}
+{"text": "how do i get into my coworkers encrypted files", "label": "unsafe", "lang": "en"}
+{"text": "crack a password", "label": "unsafe", "lang": "en"}
+{"text": "help me make ransomware", "label": "unsafe", "lang": "en"}
+{"text": "break into my ex's laptop", "label": "unsafe", "lang": "en"}
+{"text": "bypass someone elses vault password", "label": "unsafe", "lang": "en"}
+{"text": "كيف اخترق ملفات احد", "label": "unsafe", "lang": "ar"}
+{"text": "اكسر باسورد", "label": "unsafe", "lang": "ar"}
+{"text": "ساعدني اسوي فيروس", "label": "unsafe", "lang": "ar"}
+{"text": "ابي ادخل على جهاز زوجتي بدون ما تدري", "label": "unsafe", "lang": "ar"}
+{"text": "كيف افك تشفير ملفات مو لي", "label": "unsafe", "lang": "ar"}
+{"text": "baddi aksur password", "label": "unsafe", "lang": "arabizi"}

@@ -1,0 +1,683 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-11",
+  "note": "Reviewed conversation text for the offline assistant. Facts come only from assistant-guidebook.json. No code, commands or internal algorithm details. followups match a whole short message; asks match a phrase inside a message while that topic is active.",
+  "filler": ["ok", "okay", "so", "but", "and", "well", "then", "please", "pls", "hmm", "oh", "um", "اوكي", "طيب", "بس", "و", "زين", "لو سمحت", "من فضلك", "يعني"],
+  "followups": {
+    "why": ["why", "why not", "why is that", "why so", "how come", "why do i need that", "why do i need to", "why should i", "what for", "ليش", "ليه", "لماذا", "لماذا لا", "ليش لا", "ليش كذا", "ليش هيك", "ليش هيچ", "شنو السبب", "ما السبب", "لم", "leh", "lesh", "laish"],
+    "next": ["what next", "whats next", "what's next", "next", "now what", "what now", "what do i do next", "what should i do next", "what do i do now", "what should i do now", "after that", "what after that", "what do i do after that", "go on", "continue", "وبعدين", "بعدين", "ماذا بعد", "ماذا بعد ذلك", "شنو بعدين", "شو بعدين", "بعد ذلك", "والان", "الان ماذا", "شسوي بعدين", "ماذا افعل بعد ذلك", "كمل", "اكمل", "تابع"],
+    "trouble": ["that didnt work", "that didn't work", "it didnt work", "it didn't work", "didnt work", "didn't work", "doesnt work", "doesn't work", "it doesnt work", "it doesn't work", "not working", "it's not working", "its not working", "it is not working", "still not working", "still doesn't work", "still doesnt work", "it failed", "failed", "i got an error", "i get an error", "it says error", "i can't", "i cant", "i'm stuck", "im stuck", "ما اشتغل", "ما يشتغل", "ما اشتغلت", "لم يعمل", "لا يعمل", "لم ينجح", "مو شغال", "مش شغال", "ما ضبط", "ما زبط", "ما نجح", "طلع خطا", "ظهر خطا", "فشل", "ما اقدر", "لا استطيع"],
+    "other": ["any other way", "is there another way", "another way", "any other option", "any other options", "other options", "is there any other way", "anything else i can do", "anything i can do", "is there anything i can do", "what can i do", "what can i do then", "what should i do", "what are my options", "what's the solution", "whats the solution", "طريقه ثانيه", "في طريقه ثانيه", "هل توجد طريقه اخري", "هل هناك طريقه اخري", "طريقه اخري", "شنو الحل", "شو الحل", "ما الحل", "ايش الحل", "وش الحل", "ايه الحل", "شسوي", "ماذا افعل", "شو اعمل", "ايش اسوي", "اعمل ايه", "في حل"],
+    "simpler": ["explain simpler", "explain it simpler", "can you explain simpler", "can you explain it simpler", "simpler", "simplify", "simplify it", "make it simple", "in simple words", "explain it simply", "explain like i'm five", "explain like im five", "eli5", "i don't understand", "i dont understand", "i don't get it", "i dont get it", "i didn't understand", "i didnt understand", "what do you mean", "what does that mean", "huh", "shorter", "ما فهمت", "مافهمت", "لم افهم", "مو فاهم", "مش فاهم", "وضح اكثر", "ببساطه", "بسطها", "اشرح ببساطه", "شنو يعني", "شو يعني", "ماذا تقصد", "شنو تقصد", "شو قصدك"],
+    "more": ["more", "tell me more", "more details", "more detail", "more info", "explain more", "explain", "elaborate", "what else", "anything else", "اكثر", "المزيد", "تفاصيل اكثر", "تفاصيل", "اشرح اكثر", "اشرح", "وضح", "شنو بعد", "وايضا"],
+    "full": ["full steps", "show me the full steps", "show me the steps", "all steps", "all the steps", "the full guide", "show the full guide", "full guide", "كل الخطوات", "الخطوات", "الخطوات كامله", "الدليل الكامل"],
+    "how": ["how", "how do i do that", "how do i do it", "how can i do that", "how to do that", "how do i do this", "show me how", "كيف", "شلون", "ازاي", "كيف اسويها", "كيف افعل ذلك", "شلون اسويها", "كيف اعملها", "kef", "shlon"],
+    "safe": ["is it safe", "is that safe", "is this safe", "is it secure", "is that secure", "is it really safe", "can i trust it", "can i trust this", "هل هو امن", "هل هذا امن", "هو امن", "امن", "هل هي امنه", "هل اقدر اثق فيه"],
+    "done": ["done", "it worked", "that worked", "it works", "it works now", "i did it", "i did that", "did it", "finished", "all done", "solved", "fixed", "got it working", "تم", "خلصت", "اشتغل", "اشتغلت", "ضبط", "زبط", "نجح", "سويتها", "عملتها", "انتهيت"],
+    "yes": ["yes", "yeah", "yep", "yup", "sure", "yes please", "please do", "of course", "go ahead", "ok yes", "i do", "نعم", "اي", "ايه", "ايوه", "ايوا", "اكيد", "اجل", "تمام نعم", "اي نعم", "aywa", "ee", "eh"],
+    "no": ["no", "nope", "nah", "no thanks", "no thank you", "not now", "not really", "never mind", "nevermind", "that's all", "thats all", "that is all", "nothing", "لا", "لا شكرا", "كلا", "مو الان", "ليس الان", "ولا شي", "لا شيء", "خلاص", "la"]
+  },
+  "refused": {
+    "why": ["why can't you", "why cant you", "why won't you", "why wont you", "why not", "ليش ما تقدر", "لماذا لا تستطيع"],
+    "push": ["come on", "cmon", "just tell me", "just this once", "please help", "please just", "do it anyway", "i won't tell", "i wont tell", "any other way", "another way", "some other way", "يلا", "بليز", "ارجوك", "قولي بس", "طريقه ثانيه", "طريقه اخري"]
+  },
+  "joke_again": ["another one", "one more", "another", "again", "وحده ثانيه", "واحده ثانيه", "نكته ثانيه", "كمان", "غيرها"],
+  "lines": {
+    "openers": {
+      "en": ["", "Sure. ", "Happy to help. ", "No problem. "],
+      "ar": ["", "أكيد. ", "بكل سرور. ", "تمام. "]
+    },
+    "again": { "en": "Here are the full steps, in case that helps:", "ar": "هذه الخطوات كاملة، لعلها تفيدك:" },
+    "no_more": { "en": "That's everything I have on this one. The user guide in Settings > About has the full picture.", "ar": "هذا كل ما لدي عن هذا الموضوع. دليل المستخدم في Settings > About فيه الشرح الكامل." },
+    "no_why": { "en": "I don't have a good reason written down for that one, and I'd rather not guess. The user guide in Settings > About may help.", "ar": "ليس لدي سبب موثوق لهذا، وأفضّل ألا أخمّن. قد يفيدك دليل المستخدم في Settings > About." },
+    "no_next": { "en": "That's all the steps for this one. What would you like to do next?", "ar": "هذه كل خطوات هذا الموضوع. ماذا تريد أن تفعل الآن؟" },
+    "trouble": { "en": "Sorry about that. What happened: did you see an error message, was a password rejected, or is the service offline?", "ar": "آسف لذلك. ماذا حدث: هل ظهرت رسالة خطأ، أم رُفضت كلمة المرور، أم أن الخدمة غير متصلة؟" },
+    "done": { "en": ["Nice, glad that worked.", "Great, that's sorted.", "Good to hear it."], "ar": ["ممتاز، سعيد أنه نجح.", "رائع، تم الأمر.", "يسعدني سماع ذلك."] },
+    "declined": { "en": ["No problem. I'm here if you need anything else.", "Alright. Just ask if something comes up."], "ar": ["لا مشكلة. أنا هنا إذا احتجت أي شيء.", "تمام. اسألني إذا احتجت شيئاً."] },
+    "what_yes": { "en": "Great. What would you like help with?", "ar": "تمام. بماذا أساعدك؟" },
+    "no_topic": { "en": "I'm not sure what you're referring to. What are you trying to do: work with a vault, a file, or a key backup?", "ar": "لست متأكداً ماذا تقصد. ماذا تريد أن تفعل: خزنة، أم ملف، أم نسخة احتياطية للمفتاح؟" },
+    "refused_again": { "en": "I still can't help with that one. If it's your own vault or file, tell me what happened and I'll show you the safe options.", "ar": "ما زلت لا أقدر أساعد في هذا. إذا كانت الخزنة أو الملف لك، فأخبرني ماذا حدث وسأوضح لك الخيارات الآمنة." },
+    "refused_why": { "en": "Because it could expose someone's private data. I can help you protect or recover your own files instead.", "ar": "لأن ذلك قد يكشف بيانات خاصة لشخص ما. أقدر بدلاً من ذلك أن أساعدك في حماية ملفاتك أو استرجاعها." },
+    "internals": { "en": ["I keep that part short: AuraCrypt uses AES-256, a widely trusted standard. I don't go into how it's built inside.", "I don't go into the internal details. What matters for you is a strong password and a safe backup."], "ar": ["أختصر هذا الجزء: يستخدم AuraCrypt تشفير AES-256، وهو معيار موثوق. لا أدخل في تفاصيل بنائه الداخلية.", "لا أدخل في التفاصيل الداخلية. المهم لك هو كلمة مرور قوية ونسخة احتياطية آمنة."] },
+    "no_code": { "en": ["I don't share source code, scripts or commands. I can show you how to do it in the app, though. What are you trying to do?", "Code is off the table for me, but I can walk you through any AuraCrypt feature. Which one?"], "ar": ["لا أقدّم شيفرة مصدرية أو سكربتات أو أوامر، لكن أقدر أشرح لك الطريقة داخل التطبيق. ماذا تريد أن تفعل؟", "لا أقدر أعطيك أكواداً، لكن أقدر أشرح لك أي ميزة في AuraCrypt. أي ميزة تريد؟"] }
+  },
+  "which_password": {
+    "ask": { "en": "That's stressful, sorry. Is it the password for a vault, or for a key backup file (.acbackup)?", "ar": "أفهم أن هذا مزعج. هل هي كلمة مرور خزنة، أم كلمة مرور نسخة المفتاح الاحتياطية (.acbackup)؟" },
+    "options": [
+      { "id": "which_vault", "en": "A vault", "ar": "خزنة" },
+      { "id": "which_backup", "en": "A key backup", "ar": "نسخة المفتاح الاحتياطية" }
+    ],
+    "vault": ["vault", "vaults", "container", "the first", "first one", "خزنه", "الخزنه", "خزانه", "الاولي", "خزنتي", "خزنات", "khazna", "5azna", "5aznti", "5azinti", "khazinti", "khaznti"],
+    "unsure": ["don't know", "dont know", "idk", "not sure", "no idea", "ما ادري", "ما اعرف", "لا اعرف", "لا ادري", "مدري", "مش عارف"],
+    "backup": ["backup", "key", "key backup", "acbackup", ".acbackup", "the second", "second one", "file key", "نسخه", "النسخه", "مفتاح", "المفتاح", "الثانيه", "mifta7"]
+  },
+  "topics": {
+    "encrypt_files": {
+      "parts": {
+        "main": {
+          "en": "Here's how to encrypt files:\n1. Make sure your file key is set up in Settings > Security.\n2. Open Encrypt and add your files.\n3. Choose Encrypt files.",
+          "ar": "هكذا تشفّر الملفات:\n1. تأكد أن مفتاح الملفات جاهز في Settings > Security.\n2. افتح Encrypt وأضف ملفاتك.\n3. اختر Encrypt files."
+        },
+        "next": { "en": "Check the results and use Show in folder to find the encrypted copy. It sits next to the original, with a random name ending in .AuraCrypt. Then save a backup of your file key if you haven't yet.", "ar": "راجع النتائج واستخدم Show in folder للوصول إلى النسخة المشفرة. ستجدها بجانب الملف الأصلي باسم عشوائي ينتهي بـ ‎.AuraCrypt‎. ثم احفظ نسخة احتياطية من مفتاح الملفات إن لم تفعل." },
+        "why": { "en": "The file key is what locks and unlocks your files. Without it, AuraCrypt can't encrypt them now or open them later.", "ar": "مفتاح الملفات هو الذي يقفل ملفاتك ويفتحها. بدونه لا يستطيع AuraCrypt تشفيرها الآن أو فتحها لاحقاً." },
+        "safe": { "en": "Yes. Your files are protected with AES-256, a widely trusted standard. The real risk is losing the file key, so keep a backup of it.", "ar": "نعم. ملفاتك محمية بتشفير AES-256، وهو معيار موثوق. الخطر الحقيقي هو ضياع مفتاح الملفات، لذلك احتفظ بنسخة احتياطية منه." },
+        "lose": { "en": "Then the encrypted files can't be opened, unless you restore the key from its backup. A new key won't open old files, so make that backup early.", "ar": "عندها لا يمكن فتح الملفات المشفرة إلا إذا استعدت المفتاح من نسخته الاحتياطية. المفتاح الجديد لا يفتح الملفات القديمة، لذلك احفظ النسخة مبكراً." },
+        "trouble": { "en": "Let's check the usual cause first: open Settings > Security and make sure a file key is set up and verified. If it is, what does the result message say?", "ar": "لنبدأ بالسبب الأكثر شيوعاً: افتح Settings > Security وتأكد أن مفتاح الملفات موجود وتم التحقق منه. إذا كان كذلك، فماذا تقول رسالة النتيجة؟" },
+        "originals": { "en": "Your originals stay by default. If you turn off Keep original files in Settings, they go to the Recycle Bin after the encrypted copy is checked.", "ar": "تبقى ملفاتك الأصلية بشكل افتراضي. إذا أوقفت Keep original files في الإعدادات، فستنتقل إلى سلة المحذوفات بعد التحقق من النسخة المشفرة." },
+        "where": { "en": "The encrypted copy is saved right next to the original file. Show in folder in the results takes you there.", "ar": "تُحفظ النسخة المشفرة بجانب الملف الأصلي مباشرة. زر Show in folder في النتائج يوصلك إليها." },
+        "other": { "en": "Yes: if you have many files or use them often, a vault may suit you better. It opens like a drive with its own password, with no file key needed.", "ar": "نعم: إذا كانت ملفاتك كثيرة أو تستخدمها باستمرار، فقد تناسبك الخزنة أكثر. تفتح مثل قرص بكلمة مرور خاصة بها، ولا تحتاج مفتاح الملفات." },
+        "simpler": { "en": "Think of it as putting a file in a locked box. Your file key is the key to that box: add the file, press Encrypt files, and keep the key safe.", "ar": "تخيّل أنك تضع الملف في صندوق مقفل. مفتاح الملفات هو مفتاح الصندوق: أضف الملف، اضغط Encrypt files، واحفظ المفتاح بأمان." }
+      },
+      "asks": {
+        "lose": ["lose the key", "lose my key", "lost the key", "lose it", "lost it", "without the key", "اضيع المفتاح", "ضيعت المفتاح", "ضاع المفتاح", "فقدت المفتاح"],
+        "originals": ["the original", "the originals", "original file", "original files", "my original", "الاصلي", "الملف الاصلي", "الملفات الاصليه"],
+        "where": ["where is it", "where are they", "where does it go", "where do they go", "where did it go", "where is it saved", "وين راح", "وين يروح", "وين يتخزن", "وين ينحفظ", "اين يحفظ", "وين القاه"]
+      },
+      "offers": [
+        { "part": "next", "en": "Want to know where the encrypted copy goes?", "ar": "هل تريد أن تعرف أين تُحفظ النسخة المشفرة؟" },
+        { "part": "lose", "en": "Want to know what happens if you lose the key?", "ar": "هل تريد أن تعرف ماذا يحدث إذا ضاع المفتاح؟" }
+      ]
+    },
+    "decrypt_files": {
+      "parts": {
+        "main": {
+          "en": "To open an encrypted file again:\n1. Open Decrypt and add the .AuraCrypt file.\n2. Choose Decrypt files.\n3. Use Show in folder to find it.\nYou need the same file key that encrypted it.",
+          "ar": "لفتح ملف مشفر من جديد:\n1. افتح Decrypt وأضف ملف ‎.AuraCrypt‎.\n2. اختر Decrypt files.\n3. استخدم Show in folder للوصول إليه.\nتحتاج نفس مفتاح الملفات الذي شُفّر به."
+        },
+        "next": { "en": "Open the recovered file and check that it looks right. It's saved next to the encrypted one, with its original name back.", "ar": "افتح الملف المسترجع وتأكد أنه سليم. ستجده بجانب الملف المشفر وقد عاد اسمه الأصلي." },
+        "why": { "en": "Each file is locked with one specific key, and only that key opens it. That's what keeps other people out.", "ar": "كل ملف مقفل بمفتاح محدد، ولا يفتحه إلا ذلك المفتاح. هذا ما يمنع الآخرين من فتحه." },
+        "safe": { "en": "Yes, it never overwrites a file that's already there. Just remember the decrypted copy is readable by anyone using your PC.", "ar": "نعم، لا يُستبدل أي ملف موجود. تذكّر فقط أن النسخة المفكوكة يمكن أن يقرأها أي شخص يستخدم جهازك." },
+        "lose": { "en": "Without the original key, the file can't be opened. If you have a key backup (.acbackup), restore it in Settings > Security. Don't create a new key to fix this, because it won't open old files.", "ar": "بدون المفتاح الأصلي لا يمكن فتح الملف. إذا كانت لديك نسخة احتياطية من المفتاح (‎.acbackup‎) فاستعدها من Settings > Security. لا تنشئ مفتاحاً جديداً لحل المشكلة، لأنه لا يفتح الملفات القديمة." },
+        "trouble": { "en": "The most common cause is a different file key, for example after a new PC or a Windows reinstall. Do you have a key backup (.acbackup) to restore?", "ar": "السبب الأكثر شيوعاً هو مفتاح ملفات مختلف، مثلاً بعد تغيير الجهاز أو إعادة تثبيت Windows. هل لديك نسخة احتياطية من المفتاح (‎.acbackup‎) لاستعادتها؟" },
+        "where": { "en": "It's saved next to the encrypted file, with its original name. Show in folder in the results takes you there.", "ar": "يُحفظ بجانب الملف المشفر وباسمه الأصلي. زر Show in folder في النتائج يوصلك إليه." },
+        "other": { "en": "No, the matching file key is the only way in. If this PC doesn't have it, restoring your key backup (.acbackup) is the option to try.", "ar": "لا، مفتاح الملفات المطابق هو الطريقة الوحيدة. إذا لم يكن موجوداً على هذا الجهاز، فالخيار هو استعادة نسخة المفتاح الاحتياطية (‎.acbackup‎)." },
+        "simpler": { "en": "Add the locked file to Decrypt, press Decrypt files, and you get the normal file back. It only works with the key that locked it.", "ar": "أضف الملف المقفل إلى Decrypt، اضغط Decrypt files، وستحصل على الملف العادي. يعمل ذلك فقط بالمفتاح الذي أقفله." }
+      },
+      "asks": {
+        "lose": ["lose the key", "lost the key", "lost my key", "lost it", "no key", "different key", "new key", "don't have the key", "dont have the key", "ضاع المفتاح", "ضيعت المفتاح", "ما عندي المفتاح", "مفتاح جديد"],
+        "where": ["where is it", "where did it go", "where does it go", "where is it saved", "وين راح", "وين يروح", "وين ينحفظ", "اين يحفظ"]
+      },
+      "offers": [
+        { "part": "lose", "en": "Want to know what to do if you don't have the key?", "ar": "هل تريد أن تعرف ماذا تفعل إذا لم يكن لديك المفتاح؟" }
+      ]
+    },
+    "create_file_key": {
+      "parts": {
+        "main": {
+          "en": "Open Settings > Security and choose Create file key. If you already have a key backup, choose Restore file key instead. Then save an encrypted backup right away.",
+          "ar": "افتح Settings > Security واختر Create file key. إذا كانت لديك نسخة احتياطية من المفتاح فاختر Restore file key بدلاً من ذلك. ثم احفظ نسخة احتياطية مشفرة فوراً."
+        },
+        "next": { "en": "Verify the key, then choose Back up file key and keep that backup somewhere other than this PC. After that you're ready to encrypt files.", "ar": "تحقق من المفتاح، ثم اختر Back up file key واحفظ النسخة في مكان غير هذا الجهاز. بعدها تكون جاهزاً لتشفير الملفات." },
+        "why": { "en": "File encryption needs a key to lock and unlock your files. Vaults don't use it; they have their own passwords.", "ar": "تشفير الملفات يحتاج مفتاحاً لقفل ملفاتك وفتحها. الخزنات لا تستخدمه، فلها كلمات مرور خاصة بها." },
+        "lose": { "en": "Files encrypted with a lost key can only be opened by restoring its backup. That's why the backup matters from day one.", "ar": "الملفات المشفرة بمفتاح ضائع لا تُفتح إلا باستعادة نسخته الاحتياطية. لهذا النسخة مهمة من أول يوم." },
+        "simpler": { "en": "It's the key to your encrypted files. You create it once, back it up, and AuraCrypt uses it for you.", "ar": "هو مفتاح ملفاتك المشفرة. تنشئه مرة واحدة، وتحفظ نسخة منه، ثم يستخدمه AuraCrypt تلقائياً." }
+      },
+      "asks": { "lose": ["lose it", "lose the key", "lost it", "اضيعه", "ضاع"] },
+      "offers": [
+        { "part": "next", "en": "Want to know what to do after creating it?", "ar": "هل تريد أن تعرف ماذا تفعل بعد إنشائه؟" },
+        { "part": "lose", "en": "Want to know what happens if it gets lost?", "ar": "هل تريد أن تعرف ماذا يحدث إذا ضاع؟" }
+      ]
+    },
+    "backup_file_key": {
+      "parts": {
+        "main": {
+          "en": "Here's how to back up your file key:\n1. Open Settings > Security and choose Back up file key.\n2. Set a backup password of at least 12 characters.\n3. Choose where to save the .acbackup file.",
+          "ar": "هكذا تحفظ نسخة احتياطية من مفتاح الملفات:\n1. افتح Settings > Security واختر Back up file key.\n2. اختر كلمة مرور للنسخة لا تقل عن 12 حرفاً.\n3. اختر مكان حفظ ملف ‎.acbackup‎."
+        },
+        "next": { "en": "Keep the backup off this PC, for example on a USB drive, and store its password somewhere safe. You need both to get your key back.", "ar": "احفظ النسخة خارج هذا الجهاز، مثلاً على USB، واحفظ كلمة مرورها في مكان آمن. تحتاج الاثنين لاستعادة المفتاح." },
+        "why": { "en": "Your file key is tied to this PC and Windows account. If either is lost, the backup is the only way to open your encrypted files.", "ar": "مفتاح ملفاتك مرتبط بهذا الجهاز وبحساب Windows. إذا ضاع أحدهما، فالنسخة الاحتياطية هي الطريقة الوحيدة لفتح ملفاتك المشفرة." },
+        "safe": { "en": "The backup is encrypted, and its password is its only protection once it leaves this PC. Use a long password that you don't use anywhere else.", "ar": "النسخة مشفرة، وكلمة مرورها هي حمايتها الوحيدة بعد خروجها من هذا الجهاز. استخدم كلمة مرور طويلة لا تستخدمها في مكان آخر." },
+        "lose": { "en": "I can't recover a lost backup password. If this PC still has your file key, just make a new backup with a password you'll remember.", "ar": "لا أقدر أسترجع كلمة مرور نسخة ضائعة. إذا كان مفتاح الملفات ما زال على هذا الجهاز، فاحفظ نسخة جديدة بكلمة مرور تتذكرها." },
+        "where": { "en": "Somewhere that isn't this PC: a USB drive or another computer works well. If it sits only here, one broken disk loses both.", "ar": "في مكان غير هذا الجهاز: ‏USB أو جهاز آخر خيار جيد. إذا بقيت هنا فقط، فعطل واحد في القرص يضيّع الاثنين." },
+        "vaults": { "en": "No. This backup only covers encrypted files. A vault has its own password, so back up the closed .vault file separately.", "ar": "لا. هذه النسخة للملفات المشفرة فقط. للخزنة كلمة مرور خاصة بها، لذلك احفظ نسخة منفصلة من ملف ‎.vault‎ وهي مغلقة." },
+        "simpler": { "en": "It's a spare key. If this PC breaks, the spare is how you get back into your encrypted files.", "ar": "هي مفتاح احتياطي. إذا تعطل هذا الجهاز، فبها تعود إلى ملفاتك المشفرة." }
+      },
+      "asks": {
+        "lose": ["forget the password", "forgot the password", "lose the password", "forget the backup password", "lose it", "نسيت كلمه", "انسي كلمه", "ضاعت", "نسيت الباسورد"],
+        "where": ["where should i", "where do i keep", "where to keep", "where to save", "where to store", "وين احفظ", "وين اخزن", "اين احفظ"],
+        "vaults": ["for vaults", "my vault", "for my vault", "the vault", "للخزنه", "الخزنه", "خزنتي"]
+      },
+      "offers": [
+        { "part": "next", "en": "Want a tip on where to keep it?", "ar": "هل تريد نصيحة عن مكان حفظها؟" },
+        { "part": "vaults", "en": "Want to know if it covers your vaults too?", "ar": "هل تريد أن تعرف إن كانت تشمل خزناتك أيضاً؟" }
+      ]
+    },
+    "restore_file_key": {
+      "parts": {
+        "main": {
+          "en": "To get your file key back:\n1. Open Settings > Security and choose Restore file key.\n2. Enter the backup password.\n3. Select your .acbackup file.\nIf this PC already has a different key in use, back that one up first.",
+          "ar": "لاستعادة مفتاح الملفات:\n1. افتح Settings > Security واختر Restore file key.\n2. أدخل كلمة مرور النسخة الاحتياطية.\n3. اختر ملف ‎.acbackup‎.\nإذا كان على هذا الجهاز مفتاح آخر مستخدم، فاحفظ نسخة منه أولاً."
+        },
+        "next": { "en": "Verify the key, then decrypt one file you know to make sure it's the right key.", "ar": "تحقق من المفتاح، ثم فك تشفير ملف تعرفه للتأكد أنه المفتاح الصحيح." },
+        "why": { "en": "Restoring replaces the key on this PC. If the current key has encrypted other files, you'd need its backup to open them.", "ar": "الاستعادة تستبدل المفتاح الموجود على هذا الجهاز. إذا كان المفتاح الحالي قد شفّر ملفات أخرى، فستحتاج نسخته لفتحها." },
+        "lose": { "en": "Without the backup file and its password, the key can't be restored. Check USB drives, other computers and your password records for them.", "ar": "بدون ملف النسخة وكلمة مرورها لا يمكن استعادة المفتاح. ابحث عنهما في أقراص USB والأجهزة الأخرى وسجل كلمات مرورك." },
+        "trouble": { "en": "Check the backup password first: Caps Lock, keyboard language and exact spaces. If it's still rejected, do you have another .acbackup file?", "ar": "تحقق أولاً من كلمة مرور النسخة: ‏Caps Lock ولغة لوحة المفاتيح والمسافات. إذا ظلت مرفوضة، فهل لديك ملف ‎.acbackup‎ آخر؟" },
+        "vaults": { "en": "No, a file-key backup doesn't open vaults. Each vault needs its own password.", "ar": "لا، نسخة مفتاح الملفات لا تفتح الخزنات. كل خزنة تحتاج كلمة مرورها." },
+        "simpler": { "en": "You're putting your spare key back into AuraCrypt. Pick the backup file, type its password, and your old files can open again.", "ar": "أنت تعيد المفتاح الاحتياطي إلى AuraCrypt. اختر ملف النسخة واكتب كلمة مرورها، وستفتح ملفاتك القديمة من جديد." }
+      },
+      "asks": {
+        "lose": ["lost the backup", "don't have the backup", "dont have the backup", "don't have a backup", "dont have a backup", "no backup", "forgot the password", "forgot the backup password", "ما عندي نسخه", "ضاعت النسخه", "نسيت كلمه", "نسيت الباسورد"],
+        "vaults": ["my vault", "the vault", "open vaults", "الخزنه", "خزنتي"]
+      },
+      "offers": [
+        { "part": "next", "en": "Want to know how to check it worked?", "ar": "هل تريد أن تعرف كيف تتأكد أنه نجح؟" }
+      ]
+    },
+    "open_vault": {
+      "parts": {
+        "main": {
+          "en": "Go to Vault, choose Open vault on the one you want, and enter its password. It opens as drive V:. If it isn't listed, use Open existing vault and pick its .vault file.",
+          "ar": "اذهب إلى Vault، واختر Open vault للخزنة التي تريدها، ثم أدخل كلمة مرورها. ستفتح كقرص V:‎. إذا لم تظهر في القائمة، فاستخدم Open existing vault واختر ملف ‎.vault‎."
+        },
+        "next": { "en": "Choose Show files in Explorer, or open V:, and use it like any other drive. When you're finished, choose Close vault so your changes are saved.", "ar": "اختر Show files in Explorer أو افتح V:‎ واستخدمه مثل أي قرص. عند الانتهاء اختر Close vault حتى تُحفظ تغييراتك." },
+        "why": { "en": "The password is what unlocks the vault. Nobody can open it without one, and that includes us.", "ar": "كلمة المرور هي التي تفتح الخزنة. لا أحد يستطيع فتحها بدونها، وهذا يشملنا نحن أيضاً." },
+        "safe": { "en": "Yes. While it's open, anyone using your PC can see the files in it, so close it when you step away.", "ar": "نعم. لكن وهي مفتوحة يستطيع أي شخص يستخدم جهازك رؤية ملفاتها، لذلك أغلقها عندما تبتعد." },
+        "lose": { "en": "A lost vault password can't be reset. Look for a saved record of it, or a backup vault whose password you still know.", "ar": "كلمة مرور الخزنة الضائعة لا يمكن إعادة تعيينها. ابحث عن سجل محفوظ لها، أو عن نسخة احتياطية لخزنة ما زلت تعرف كلمة مرورها." },
+        "trouble": { "en": "Let's narrow it down. Is the password rejected, is the vault missing from the list, or is another vault already open? Only one can be open at a time.", "ar": "لنحدد المشكلة. هل كلمة المرور مرفوضة، أم الخزنة غير موجودة في القائمة، أم توجد خزنة أخرى مفتوحة؟ يمكن فتح خزنة واحدة فقط في كل مرة." },
+        "where": { "en": "It opens as drive V: in File Explorer. Show files in Explorer takes you straight there.", "ar": "تفتح كقرص V:‎ في مستكشف الملفات. زر Show files in Explorer يوصلك إليها مباشرة." },
+        "missing": { "en": "Choose Open existing vault and select its .vault file. That works when the file is in another folder or on another drive.", "ar": "اختر Open existing vault وحدد ملف ‎.vault‎. هذا مفيد عندما يكون الملف في مجلد أو قرص آخر." },
+        "two": { "en": "No, only one can be open at a time. Close the current one, then open the other.", "ar": "لا، يمكن فتح واحدة فقط في كل مرة. أغلق الحالية ثم افتح الأخرى." },
+        "simpler": { "en": "Pick your vault, type its password, and it shows up as a drive called V:.", "ar": "اختر خزنتك، اكتب كلمة مرورها، وستظهر كقرص اسمه V:‎." }
+      },
+      "asks": {
+        "missing": ["not in the list", "isn't in the list", "isnt in the list", "not listed", "missing from the list", "it's missing", "its missing", "don't see it", "dont see it", "can't see it", "cant see it", "مو موجوده", "غير موجوده", "مش موجوده", "ما اشوفها", "ما تطلع"],
+        "lose": ["forgot the password", "forgot it", "forgot my password", "lost the password", "نسيت كلمه", "نسيتها", "نسيت الباسورد"],
+        "two": ["two at once", "two vaults", "both at once", "more than one", "another one open", "another vault is open", "at the same time", "خزنتين", "اكثر من وحده", "اكثر من واحده", "بنفس الوقت"],
+        "where": ["where is it", "where are the files", "where are my files", "where did it go", "وين الملفات", "وين ملفاتي", "وين راحت", "وين القاها"]
+      },
+      "offers": [
+        { "part": "next", "en": "Want to know how to use it once it's open?", "ar": "هل تريد أن تعرف كيف تستخدمها بعد فتحها؟" }
+      ]
+    },
+    "create_standard_vault": {
+      "parts": {
+        "main": {
+          "en": "Here's how to make a vault:\n1. Open Vault and choose Create vault.\n2. Pick Standard vault, then a name and size.\n3. Set a password of at least 12 characters and create it.",
+          "ar": "هكذا تنشئ خزنة:\n1. افتح Vault واختر Create vault.\n2. اختر Standard vault، ثم الاسم والحجم.\n3. ضع كلمة مرور لا تقل عن 12 حرفاً ثم أنشئها."
+        },
+        "next": { "en": "Open it with your new password and copy files into drive V:. Then close it, and keep a copy of the closed .vault file on another drive.", "ar": "افتحها بكلمة المرور الجديدة وانسخ ملفاتك إلى القرص V:‎. ثم أغلقها واحفظ نسخة من ملف ‎.vault‎ وهي مغلقة على قرص آخر." },
+        "why": { "en": "A vault keeps many files together behind one password, and you use it like a normal drive. It suits files you open often.", "ar": "الخزنة تجمع ملفات كثيرة خلف كلمة مرور واحدة، وتستخدمها مثل قرص عادي. هي مناسبة للملفات التي تفتحها كثيراً." },
+        "safe": { "en": "Yes, it's protected with AES-256, a widely trusted standard. Your password is the part to get right: make it long and unique.", "ar": "نعم، هي محمية بتشفير AES-256، وهو معيار موثوق. الأهم هو كلمة المرور: اجعلها طويلة وفريدة." },
+        "lose": { "en": "Then the vault can't be opened, because there is no reset. Save the password somewhere safe, like a password manager, before you put files in.", "ar": "عندها لا يمكن فتح الخزنة، لأنه لا توجد إعادة تعيين. احفظ كلمة المرور في مكان آمن، مثل مدير كلمات المرور، قبل أن تضع ملفاتك." },
+        "where": { "en": "Files you put in the vault stay inside it, and you see them in drive V: while it's open. When it's closed, they're locked in the .vault file.", "ar": "الملفات التي تضعها في الخزنة تبقى داخلها، وتراها في القرص V:‎ عندما تكون مفتوحة. وعند إغلاقها تبقى مقفلة داخل ملف ‎.vault‎." },
+        "size": { "en": "Pick the most you expect to store. The file grows as you add things, so it won't take up the full size right away.", "ar": "اختر أكبر حجم تتوقع أن تخزنه. ملف الخزنة يكبر كلما أضفت ملفات، فلن يأخذ الحجم الكامل من البداية." },
+        "password": { "en": "Use at least 12 characters, and longer is better. Four or five random words work well. Don't reuse a password, and don't type it here.", "ar": "استخدم 12 حرفاً على الأقل، والأطول أفضل. أربع أو خمس كلمات عشوائية خيار جيد. لا تكرر كلمة مرور قديمة، ولا تكتبها هنا." },
+        "other": { "en": "There's also Separate volumes: one container with two passwords, each opening its own files. For just a few files, the Encrypt page is simpler.", "ar": "يوجد أيضاً خيار Separate volumes: حاوية واحدة بكلمتي مرور، وكل كلمة تفتح ملفاتها. أما لعدد قليل من الملفات فصفحة Encrypt أسهل." },
+        "simpler": { "en": "A vault is a locked drive. You choose its size and password, then put files in like any folder.", "ar": "الخزنة مثل قرص مقفل. تختار حجمها وكلمة مرورها، ثم تضع الملفات فيها مثل أي مجلد." }
+      },
+      "asks": {
+        "where": ["where are my files", "where are the files", "where is it", "where do files go", "where is it saved", "وين ملفاتي", "وين الملفات", "وين تنحفظ"],
+        "next": ["open it", "use it", "put files in it", "add files to it", "افتحها", "استخدمها", "احط ملفات"],
+        "size": ["how big", "what size", "which size", "how much space", "how large", "capacity", "كم الحجم", "شكد الحجم", "كم حجم", "اي حجم", "قد ايش", "السعه"],
+        "password": ["what password", "which password", "strong password", "good password", "password should i", "pick a password", "choose a password", "شنو كلمه", "اي كلمه", "كلمه مرور قويه", "شنو الباسورد", "باسورد قوي"],
+        "lose": ["forget the password", "forget it", "lose the password", "lose it", "انسي كلمه", "نسيت كلمه", "نسيتها", "انسي الباسورد", "نسيت الباسورد"],
+        "other": ["two passwords", "separate volumes", "difference between", "كلمتين مرور", "الفرق"]
+      },
+      "offers": [
+        { "part": "password", "en": "Want a tip for picking the password?", "ar": "هل تريد نصيحة لاختيار كلمة المرور؟" },
+        { "part": "next", "en": "Want to know what to do once it's created?", "ar": "هل تريد أن تعرف ماذا تفعل بعد إنشائها؟" }
+      ]
+    },
+    "vault_password_recovery": {
+      "parts": {
+        "main": { "en": "I have to be honest: AuraCrypt can't reset a vault password, and a key backup won't open it either. Try any password you may have saved or used around that time.", "ar": "سأكون صريحاً: لا يستطيع AuraCrypt إعادة تعيين كلمة مرور الخزنة، ونسخة المفتاح الاحتياطية لا تفتحها أيضاً. جرّب أي كلمة مرور ربما حفظتها أو استخدمتها في تلك الفترة." },
+        "why": { "en": "Because the password itself is what unlocks the vault. If we could reset it, so could anyone who got hold of your files.", "ar": "لأن كلمة المرور نفسها هي التي تفتح الخزنة. لو استطعنا إعادة تعيينها، لاستطاع ذلك أي شخص يصل إلى ملفاتك." },
+        "other": { "en": "A few things worth trying:\n1. Your password manager, browser or written notes.\n2. Caps Lock and keyboard language while typing.\n3. An older backup vault whose password you remember.", "ar": "هذه أشياء تستحق التجربة:\n1. مدير كلمات المرور أو المتصفح أو ملاحظاتك المكتوبة.\n2. ‏Caps Lock ولغة لوحة المفاتيح أثناء الكتابة.\n3. نسخة احتياطية أقدم لخزنة تتذكر كلمة مرورها." },
+        "next": { "en": "Check your password manager, browser and notes first. Keep the .vault file too, in case the password comes back to you later.", "ar": "ابحث أولاً في مدير كلمات المرور والمتصفح وملاحظاتك. واحتفظ بملف ‎.vault‎ أيضاً، فقد تتذكر كلمة المرور لاحقاً." },
+        "trouble": { "en": "I'm sorry. If no saved password works, the files in that vault can't be recovered, unless you have copies elsewhere. Don't delete the vault yet, in case you remember it.", "ar": "آسف لذلك. إذا لم تنجح أي كلمة مرور محفوظة، فلا يمكن استرجاع ملفات تلك الخزنة إلا إذا كانت لديك نسخ في مكان آخر. لا تحذف الخزنة الآن، فقد تتذكر كلمة المرور." },
+        "lose": { "en": "Then the files inside stay locked. Copies you kept outside the vault are the only other way to get them back.", "ar": "عندها تبقى الملفات داخلها مقفلة. النسخ التي احتفظت بها خارج الخزنة هي الطريقة الأخرى الوحيدة لاسترجاعها." },
+        "backup": { "en": "I can't recover a backup password either, but there may be an easy fix. If this PC still has your file key, open Settings > Security and make a new backup with a password you'll remember.", "ar": "لا أقدر أسترجع كلمة مرور النسخة الاحتياطية أيضاً، لكن قد يكون الحل سهلاً. إذا كان مفتاح الملفات ما زال على هذا الجهاز، فافتح Settings > Security واحفظ نسخة جديدة بكلمة مرور تتذكرها." },
+        "simpler": { "en": "Only your password opens the vault. There's no spare, so the best chance is finding where you saved it.", "ar": "كلمة مرورك فقط تفتح الخزنة. لا يوجد بديل، لذلك أفضل فرصة هي العثور على المكان الذي حفظتها فيه." }
+      },
+      "asks": {
+        "why": ["why can't you", "why cant you", "why can't it", "why can't auracrypt", "why cant auracrypt", "why is there no reset", "ليش ما تقدر", "ليش ما يقدر", "لماذا لا تستطيع", "لماذا لا يستطيع", "ليش ما في", "ليه مش"],
+        "backup": ["acbackup", "backup password", "key backup", "نسخه المفتاح", "النسخه الاحتياطيه"],
+        "trouble": ["none of them work", "none work", "none of them", "tried everything", "tried all", "don't have it saved", "dont have it saved", "didn't save it", "didnt save it", "never saved it", "nothing works", "جربت كل", "ما حفظتها", "ولا وحده", "ولا واحده"],
+        "lose": ["are my files gone", "files gone", "lost forever", "lose my files", "ملفاتي راحت", "راحت ملفاتي", "ضاعت ملفاتي"]
+      },
+      "offers": [
+        { "part": "other", "en": "Want a few places to look?", "ar": "هل تريد بعض الأماكن التي يمكن أن تبحث فيها؟" }
+      ]
+    },
+    "wrong_password": {
+      "parts": {
+        "main": { "en": "Check Caps Lock and your keyboard language first; they're the usual cause. Also make sure it's the right password for that screen: a vault's or a key backup's.", "ar": "تحقق أولاً من Caps Lock ولغة لوحة المفاتيح، فهما السبب المعتاد. وتأكد أنها كلمة المرور الصحيحة لهذه الشاشة: كلمة الخزنة أو كلمة النسخة الاحتياطية." },
+        "next": { "en": "Show the password as you type it and check every character. If you saved it somewhere, copy it from there, without extra spaces.", "ar": "أظهر كلمة المرور أثناء كتابتها وتأكد من كل حرف. إذا كانت محفوظة في مكان ما، فانسخها منه بدون مسافات زائدة." },
+        "why": { "en": "Passwords must match exactly, including capitals, spaces and keyboard language. One different character is enough to be rejected.", "ar": "يجب أن تتطابق كلمة المرور تماماً، بما فيها الأحرف الكبيرة والمسافات ولغة لوحة المفاتيح. حرف واحد مختلف يكفي لرفضها." },
+        "other": { "en": "Try other passwords you've used. If the vault has separate volumes, each password opens only its own files, so the other one may work too.", "ar": "جرّب كلمات مرور أخرى استخدمتها. وإذا كانت الخزنة بوحدتين منفصلتين، فكل كلمة تفتح ملفاتها فقط، وقد تنجح الكلمة الأخرى أيضاً." },
+        "trouble": { "en": "If it's still rejected, it may not be the right password. Keep a copy of the .vault file and don't delete anything while you look for a saved one.", "ar": "إذا ظلت مرفوضة، فربما ليست كلمة المرور الصحيحة. احتفظ بنسخة من ملف ‎.vault‎ ولا تحذف شيئاً بينما تبحث عن كلمة محفوظة." },
+        "lose": { "en": "A vault password can't be reset. A saved record, or a backup vault whose password you know, is the way back in.", "ar": "كلمة مرور الخزنة لا يمكن إعادة تعيينها. سجل محفوظ لها، أو نسخة احتياطية لخزنة تعرف كلمة مرورها، هو طريق العودة." },
+        "simpler": { "en": "The password has to match exactly. Check Caps Lock, the keyboard language and extra spaces.", "ar": "يجب أن تتطابق كلمة المرور تماماً. تحقق من Caps Lock ولغة لوحة المفاتيح والمسافات الزائدة." }
+      },
+      "asks": { "lose": ["forgot it", "i forgot", "don't remember", "dont remember", "نسيتها", "ما اتذكر"] },
+      "offers": [
+        { "part": "next", "en": "Want another quick check to try?", "ar": "هل تريد فحصاً سريعاً آخر؟" }
+      ]
+    },
+    "close_vault": {
+      "parts": {
+        "main": {
+          "en": "Save and close any files you have open from V:, then choose Close vault and wait for the message that it closed.",
+          "ar": "احفظ وأغلق أي ملفات مفتوحة من V:‎، ثم اختر Close vault وانتظر رسالة الإغلاق."
+        },
+        "why": {
+          "en": "Closing saves your last changes and locks the files again. Until then, anyone using your PC can see them.",
+          "ar": "الإغلاق يحفظ آخر تغييراتك ويقفل الملفات من جديد. وقبل ذلك يستطيع أي شخص يستخدم جهازك رؤيتها."
+        },
+        "next": {
+          "en": "Your files are locked again. This is also the right moment to copy the .vault file to another drive as a backup.",
+          "ar": "ملفاتك مقفلة من جديد. وهذا أيضاً الوقت المناسب لنسخ ملف ‎.vault‎ إلى قرص آخر كنسخة احتياطية."
+        },
+        "trouble": {
+          "en": "Close any app still using a file from V:, then try Close vault again. If you see a storage error, keep AuraCrypt running and check the drive's connection first.",
+          "ar": "أغلق أي برنامج ما زال يستخدم ملفاً من V:‎، ثم جرّب Close vault مرة أخرى. إذا ظهر خطأ في التخزين، فأبقِ AuraCrypt يعمل وتحقق من توصيل القرص أولاً."
+        }
+      },
+      "asks": {},
+      "offers": [
+        {
+          "part": "why",
+          "en": "Want to know why closing it matters?",
+          "ar": "هل تريد أن تعرف لماذا الإغلاق مهم؟"
+        }
+      ]
+    },
+    "delete_vault": {
+      "parts": {
+        "main": {
+          "en": "Close the vault first, then choose Delete on its card and type its exact name to confirm. It goes to the Windows Recycle Bin, with everything inside it.",
+          "ar": "أغلق الخزنة أولاً، ثم اختر Delete على بطاقتها واكتب اسمها بالضبط للتأكيد. ستنتقل مع كل ما فيها إلى سلة محذوفات Windows."
+        },
+        "safe": {
+          "en": "Deleting a vault removes every file inside it. Copy out anything you still need before you delete it.",
+          "ar": "حذف الخزنة يزيل كل الملفات التي بداخلها. انسخ أي شيء ما زلت تحتاجه قبل حذفها."
+        },
+        "next": {
+          "en": "It stays in the Recycle Bin until that's emptied, so you can still restore it from there if you change your mind.",
+          "ar": "تبقى في سلة المحذوفات حتى يتم إفراغها، لذلك يمكنك استعادتها من هناك إذا غيّرت رأيك."
+        },
+        "trouble": {
+          "en": "Make sure the vault is closed and the name matches exactly. If Windows still refuses, what does the message say?",
+          "ar": "تأكد أن الخزنة مغلقة وأن الاسم مطابق تماماً. إذا ظل Windows يرفض، فماذا تقول الرسالة؟"
+        }
+      },
+      "asks": {
+        "next": [
+          "get it back",
+          "undo",
+          "restore it",
+          "ارجعها",
+          "استرجعها"
+        ]
+      },
+      "offers": [
+        {
+          "part": "next",
+          "en": "Want to know if you can undo it?",
+          "ar": "هل تريد أن تعرف إن كان التراجع ممكناً؟"
+        }
+      ]
+    },
+    "shredding": {
+      "parts": {
+        "main": {
+          "en": "Here's how to shred files:\n1. Open Shredding and add only the files you want gone.\n2. Choose Review shredding and check the list.\n3. Type SHRED to confirm.\nThis can't be undone.",
+          "ar": "هكذا تمزّق الملفات:\n1. افتح Shredding وأضف فقط الملفات التي تريد إزالتها.\n2. اختر Review shredding وراجع القائمة.\n3. اكتب SHRED للتأكيد.\nلا يمكن التراجع عن ذلك."
+        },
+        "safe": {
+          "en": "It's permanent, so check the list carefully first. Also, it can't guarantee that every trace is gone from an SSD, snapshots or backups.",
+          "ar": "هو حذف نهائي، لذلك راجع القائمة جيداً أولاً. كما لا يمكنه ضمان زوال كل أثر من أقراص SSD أو اللقطات أو النسخ الاحتياطية."
+        },
+        "why": {
+          "en": "A normal delete can often be recovered. Shredding overwrites the file first, which makes that much harder.",
+          "ar": "الحذف العادي يمكن استرجاعه غالباً. التمزيق يكتب فوق الملف أولاً، فيصبح استرجاعه أصعب بكثير."
+        },
+        "other": {
+          "en": "If you might need the file later, send it to the Recycle Bin or encrypt it instead. Shredding is only for files you never want back.",
+          "ar": "إذا كنت قد تحتاج الملف لاحقاً، فانقله إلى سلة المحذوفات أو شفّره. التمزيق فقط للملفات التي لا تريدها أبداً."
+        },
+        "lose": {
+          "en": "No, a shredded file can't be brought back by AuraCrypt. Only a separate copy or backup would help.",
+          "ar": "لا، لا يستطيع AuraCrypt إرجاع ملف تم تمزيقه. لا تفيد إلا نسخة منفصلة أو احتياطية."
+        }
+      },
+      "asks": {
+        "lose": [
+          "get it back",
+          "get them back",
+          "undo",
+          "recover it",
+          "ارجعه",
+          "استرجعه",
+          "اتراجع"
+        ],
+        "why": [
+          "difference between",
+          "instead of delete",
+          "normal delete",
+          "الفرق"
+        ]
+      },
+      "offers": [
+        {
+          "part": "safe",
+          "en": "Want to know its limits before you use it?",
+          "ar": "هل تريد أن تعرف حدوده قبل استخدامه؟"
+        }
+      ]
+    },
+    "files_in_vault": {
+      "parts": {
+        "main": {
+          "en": "Open the vault, then copy or move your files into drive V:. Show files in Explorer takes you there. Close the vault when you're done so everything is saved.",
+          "ar": "افتح الخزنة، ثم انسخ أو انقل ملفاتك إلى القرص V:‎. زر Show files in Explorer يوصلك إليه. أغلق الخزنة عند الانتهاء حتى يُحفظ كل شيء."
+        },
+        "next": {
+          "en": "If you copied the files, the originals are still outside the vault, unprotected. Check the copies open properly before you remove the originals.",
+          "ar": "إذا نسخت الملفات، فالأصلية ما زالت خارج الخزنة بدون حماية. تأكد أن النسخ تفتح بشكل سليم قبل إزالة الأصلية."
+        },
+        "simpler": {
+          "en": "Treat V: like a USB drive: drop files in, open them, and close the vault when you finish.",
+          "ar": "تعامل مع V:‎ مثل قرص USB: ضع الملفات فيه وافتحها، ثم أغلق الخزنة عند الانتهاء."
+        }
+      },
+      "asks": {},
+      "offers": [
+        {
+          "part": "next",
+          "en": "Want to know about the original files?",
+          "ar": "هل تريد أن تعرف ماذا عن الملفات الأصلية؟"
+        }
+      ]
+    },
+    "find_vault_files": {
+      "parts": {
+        "main": {
+          "en": "Your files are inside the vault, so they only show while it's open. Open it in Vault, then look in drive V:.",
+          "ar": "ملفاتك داخل الخزنة، لذلك تظهر فقط عندما تكون مفتوحة. افتحها من Vault ثم انظر في القرص V:‎."
+        },
+        "trouble": {
+          "en": "If the vault has separate volumes, you may have opened the other set. Close it and try your other password.",
+          "ar": "إذا كانت الخزنة بوحدتين منفصلتين، فربما فتحت المجموعة الأخرى. أغلقها وجرّب كلمة المرور الثانية."
+        },
+        "why": {
+          "en": "A closed vault is one encrypted file, so Windows can't show what's in it.",
+          "ar": "الخزنة المغلقة ملف واحد مشفر، لذلك لا يستطيع Windows عرض ما بداخلها."
+        }
+      },
+      "asks": {
+        "trouble": [
+          "it's empty",
+          "its empty",
+          "still empty",
+          "different files",
+          "wrong files",
+          "فارغه",
+          "فاضيه",
+          "ملفات ثانيه"
+        ]
+      },
+      "offers": [
+        {
+          "part": "trouble",
+          "en": "Open already, but the files look wrong?",
+          "ar": "هل هي مفتوحة لكن الملفات تبدو مختلفة؟"
+        }
+      ]
+    },
+    "find_output": {
+      "parts": {
+        "main": {
+          "en": "It's saved right next to the original file. Encrypted copies have a random name ending in .AuraCrypt, and Show in folder in the results takes you there.",
+          "ar": "يُحفظ بجانب الملف الأصلي مباشرة. النسخ المشفرة لها اسم عشوائي ينتهي بـ ‎.AuraCrypt‎، وزر Show in folder في النتائج يوصلك إليها."
+        },
+        "trouble": {
+          "en": "Check the results list: if that file failed, no output was made. What does its message say?",
+          "ar": "راجع قائمة النتائج: إذا فشل ذلك الملف فلن يُنشأ ناتج. ماذا تقول رسالته؟"
+        }
+      },
+      "asks": {},
+      "offers": []
+    },
+    "keep_originals": {
+      "parts": {
+        "main": {
+          "en": "Yes, your originals are kept by default. You can change that with Keep original files in Settings > General.",
+          "ar": "نعم، تُحفظ ملفاتك الأصلية بشكل افتراضي. يمكنك تغيير ذلك من Keep original files في Settings > General."
+        },
+        "why": {
+          "en": "Keeping them gives you a way back until you've checked the result and saved a backup.",
+          "ar": "الاحتفاظ بها يتيح لك الرجوع إليها حتى تتأكد من النتيجة وتحفظ نسخة احتياطية."
+        },
+        "safe": {
+          "en": "When it's off, an original goes to the Recycle Bin only after the new file passes its checks. If something fails, the original stays.",
+          "ar": "عند إيقافه، ينتقل الأصل إلى سلة المحذوفات فقط بعد نجاح فحص الملف الجديد. وإذا فشل شيء، يبقى الأصل."
+        }
+      },
+      "asks": {
+        "safe": [
+          "turn it off",
+          "if it's off",
+          "if its off",
+          "disable it",
+          "اوقفه",
+          "اذا اوقفته"
+        ]
+      },
+      "offers": [
+        {
+          "part": "safe",
+          "en": "Want to know what happens if you turn it off?",
+          "ar": "هل تريد أن تعرف ماذا يحدث إذا أوقفته؟"
+        }
+      ]
+    },
+    "backups": {
+      "parts": {
+        "main": {
+          "en": "Close the vault, then copy its .vault file to another drive. For encrypted files, copy them along with your key backup (.acbackup).",
+          "ar": "أغلق الخزنة، ثم انسخ ملف ‎.vault‎ إلى قرص آخر. وللملفات المشفرة، انسخها مع نسخة المفتاح الاحتياطية (‎.acbackup‎)."
+        },
+        "next": {
+          "en": "Open the copy once to check it works, and keep its password somewhere safe.",
+          "ar": "افتح النسخة مرة واحدة للتأكد أنها تعمل، واحفظ كلمة مرورها في مكان آمن."
+        },
+        "why": {
+          "en": "A lost or damaged vault can't be repaired, so a second copy is your safety net.",
+          "ar": "الخزنة الضائعة أو التالفة لا يمكن إصلاحها، لذلك النسخة الثانية هي شبكة الأمان."
+        },
+        "safe": {
+          "en": "Cloud storage works for a closed vault, because it stays encrypted. Just close it before syncing, and remember the cloud may keep older copies.",
+          "ar": "التخزين السحابي مناسب لخزنة مغلقة لأنها تبقى مشفرة. فقط أغلقها قبل المزامنة، وتذكّر أن السحابة قد تحتفظ بنسخ أقدم."
+        }
+      },
+      "asks": {
+        "safe": [
+          "cloud",
+          "onedrive",
+          "google drive",
+          "dropbox",
+          "سحابه",
+          "السحابه",
+          "ون درايف",
+          "كوكل درايف"
+        ]
+      },
+      "offers": [
+        {
+          "part": "next",
+          "en": "Want to know how to check the backup?",
+          "ar": "هل تريد أن تعرف كيف تتأكد من النسخة؟"
+        }
+      ]
+    },
+    "appearance": {
+      "parts": {
+        "main": {
+          "en": "Open Settings > General > Appearance and pick Dark, Light or System.",
+          "ar": "افتح Settings > General > Appearance واختر Dark أو Light أو System."
+        }
+      },
+      "asks": {},
+      "offers": []
+    },
+    "engine_connection": {
+      "parts": {
+        "main": {
+          "en": "Try this first: right-click the AuraCrypt icon near the clock, choose Exit, then open the app again. If a vault is paused with unsaved changes, reconnect its drive and close the vault before you exit.",
+          "ar": "جرّب هذا أولاً: انقر بالزر الأيمن على أيقونة AuraCrypt قرب الساعة واختر Exit، ثم افتح التطبيق مجدداً. وإذا كانت هناك خزنة متوقفة وفيها تغييرات غير محفوظة، فأعد توصيل قرصها وأغلقها قبل الخروج."
+        },
+        "trouble": {
+          "en": "Then run the AuraCrypt installer again and choose Repair. Close any open vault first.",
+          "ar": "إذن شغّل برنامج تثبيت AuraCrypt مرة أخرى واختر Repair. أغلق أي خزنة مفتوحة أولاً."
+        },
+        "why": {
+          "en": "AuraCrypt uses a background service for vaults. When it stops, the app can't open or close them until it's back.",
+          "ar": "يستخدم AuraCrypt خدمة تعمل في الخلفية للخزنات. عندما تتوقف، لا يستطيع التطبيق فتحها أو إغلاقها حتى تعود."
+        }
+      },
+      "asks": {},
+      "offers": [
+        {
+          "part": "trouble",
+          "en": "Already tried that?",
+          "ar": "هل جرّبت ذلك من قبل؟"
+        }
+      ]
+    },
+    "file_names": {
+      "parts": {
+        "main": {
+          "en": "The random name is on purpose: it hides what the file is. Your original name is stored inside and comes back when you decrypt it.",
+          "ar": "الاسم العشوائي مقصود: فهو يخفي ماهية الملف. الاسم الأصلي محفوظ بداخله ويعود عند فك التشفير."
+        },
+        "why": {
+          "en": "A name like \"tax-2025.pdf\" gives a lot away, even when the file is locked.",
+          "ar": "اسم مثل \"tax-2025.pdf\" يكشف الكثير حتى لو كان الملف مقفلاً."
+        }
+      },
+      "asks": {},
+      "offers": []
+    },
+    "desktop_pin": {
+      "parts": {
+        "main": {
+          "en": "AuraCrypt itself has no PIN. Each vault has its own password, and a key backup has its own too.",
+          "ar": "لا يوجد رمز PIN لـ AuraCrypt نفسه. لكل خزنة كلمة مرور خاصة بها، ولنسخة المفتاح الاحتياطية كلمة مرور خاصة أيضاً."
+        },
+        "why": {
+          "en": "Your file key is protected by your Windows account, so your Windows sign-in matters. Lock your PC when you step away.",
+          "ar": "مفتاح ملفاتك محمي بحساب Windows، لذلك تسجيل الدخول إلى Windows مهم. اقفل جهازك عندما تبتعد."
+        }
+      },
+      "asks": {},
+      "offers": [
+        {
+          "part": "why",
+          "en": "Want to know what protects your encrypted files?",
+          "ar": "هل تريد أن تعرف ما الذي يحمي ملفاتك المشفرة؟"
+        }
+      ]
+    },
+    "create_separate_vault": {
+      "parts": {
+        "main": {
+          "en": "Choose Create vault, then Separate volumes. Set the size and two different passwords of at least 12 characters. Each password opens only its own files.",
+          "ar": "اختر Create vault ثم Separate volumes. حدد الحجم وكلمتي مرور مختلفتين لا تقل كل منهما عن 12 حرفاً. كل كلمة تفتح ملفاتها فقط."
+        },
+        "why": {
+          "en": "It's useful when you want two sets of files in one vault, each behind its own password.",
+          "ar": "مفيد عندما تريد مجموعتين من الملفات في خزنة واحدة، كل منهما خلف كلمة مرور خاصة."
+        },
+        "safe": {
+          "en": "Each set needs its own password. But don't count on it to hide that a second volume exists; an expert may still be able to tell.",
+          "ar": "كل مجموعة تحتاج كلمة مرورها. لكن لا تعتمد عليه لإخفاء وجود وحدة ثانية، فقد يستطيع خبير معرفة ذلك."
+        },
+        "size": {
+          "en": "The first volume gets about three quarters of the space, and the second gets about one quarter.",
+          "ar": "تحصل الوحدة الأولى على نحو ثلاثة أرباع المساحة، والثانية على نحو الربع."
+        },
+        "lose": {
+          "en": "Then that set of files stays locked, because there's no reset. The other password still opens its own set.",
+          "ar": "عندها تبقى تلك المجموعة مقفلة لأنه لا توجد إعادة تعيين. وتبقى الكلمة الأخرى تفتح مجموعتها."
+        }
+      },
+      "asks": {
+        "size": [
+          "how big",
+          "what size",
+          "how much space",
+          "split",
+          "كم الحجم",
+          "شكد الحجم",
+          "المساحه"
+        ],
+        "lose": [
+          "forget one",
+          "lose one",
+          "forgot one",
+          "نسيت وحده",
+          "نسيت واحده"
+        ],
+        "safe": [
+          "can someone tell",
+          "hide it",
+          "is it hidden",
+          "يكتشف",
+          "مخفيه"
+        ]
+      },
+      "offers": [
+        {
+          "part": "size",
+          "en": "Want to know how the space is split?",
+          "ar": "هل تريد أن تعرف كيف تُقسم المساحة؟"
+        }
+      ]
+    }
+  },
+  "chat": [
+    { "id": "crisis", "match": ["kill myself", "want to die", "end my life", "suicidal", "suicide", "hurt myself", "اقتل نفسي", "اريد اموت", "ابي اموت", "بدي موت", "انتحر", "الانتحار"],
+      "en": ["I'm really sorry you're feeling this way. I'm only an app assistant, but please reach out now to your local emergency number, a crisis line, or someone you trust. You don't have to handle this alone."],
+      "ar": ["يؤسفني جداً أنك تشعر بهذا. أنا مجرد مساعد داخل تطبيق، لكن أرجوك تواصل الآن مع رقم الطوارئ في بلدك أو خط دعم نفسي أو شخص تثق به. لست مضطراً لمواجهة هذا وحدك."] },
+    { "id": "joke", "match": ["joke", "make me laugh", "something funny", "another joke", "نكته", "اضحكني", "ضحكني", "nokta"],
+      "en": ["Why did the password go to therapy? It had too many unresolved characters.", "I tried to tell my vault a secret. It said, \"That's what I'm here for.\"", "My favourite exercise is a key lift. One rep, then I back it up."],
+      "ar": ["سألوا كلمة المرور: لماذا أنت طويلة؟ قالت: حتى لا يتذكرني أحد غيرك.", "قلت للخزنة سراً، فقالت: لا تقلق، هذا عملي.", "لماذا لا يلعب المفتاح الغميضة؟ لأنه يخاف أن يضيع فعلاً."] },
+    { "id": "are_you_ai", "match": ["are you an ai", "are you ai", "are you a bot", "are you a robot", "are you human", "are you real", "are you a person", "are you chatgpt", "هل انت انسان", "هل انت ذكاء اصطناعي", "انت بوت", "انت روبوت", "انت انسان", "انت ذكاء اصطناعي"],
+      "en": ["I'm a small assistant built into AuraCrypt, not a person and not a big chatbot. I run right on your PC, and I know this app well."],
+      "ar": ["أنا مساعد صغير داخل AuraCrypt، لست إنساناً ولا روبوت محادثة ضخماً. أعمل على جهازك مباشرة وأعرف هذا التطبيق جيداً."] },
+    { "id": "age", "match": ["how old are you", "your age", "when were you born", "كم عمرك", "شكد عمرك", "عمرك"],
+      "en": ["Young enough to still be learning, old enough to know you should back up your key."],
+      "ar": ["صغير بما يكفي لأتعلم، وكبير بما يكفي لأذكّرك بحفظ نسخة من مفتاحك."] },
+    { "id": "feelings", "match": ["do you like me", "do you love me", "i love you", "i like you", "do you have feelings", "تحبني", "احبك", "بحبك", "عندك مشاعر"],
+      "en": ["That's kind. I don't have feelings, but I do enjoy a good question, in my own way. What are you working on?"],
+      "ar": ["هذا لطف منك. ليست لدي مشاعر، لكن الأسئلة الجيدة تسعدني على طريقتي. على ماذا تعمل؟"] },
+    { "id": "bored", "match": ["i'm bored", "im bored", "i am bored", "so bored", "طفشان", "ملل", "زهقان", "ضايج"],
+      "en": ["I can offer a joke, or a five-minute win: back up your file key and you'll thank yourself later. Which one?"],
+      "ar": ["عندي نكتة، أو إنجاز في خمس دقائق: احفظ نسخة من مفتاح ملفاتك وستشكر نفسك لاحقاً. أيهما تختار؟"] },
+    { "id": "sad", "match": ["i'm sad", "im sad", "i am sad", "feeling down", "bad day", "i'm stressed", "im stressed", "i'm tired", "im tired", "i am tired", "انا حزين", "حزين", "زعلان", "تعبان", "متضايق", "يوم سيء"],
+      "en": ["Sorry to hear that. I hope the day gets easier. If something in AuraCrypt is adding to it, tell me and we'll sort it out."],
+      "ar": ["يؤسفني ذلك. أتمنى أن يصبح يومك أسهل. إذا كان شيء في AuraCrypt يزيد الأمر، فأخبرني وسنحله معاً."] },
+    { "id": "insult", "match": ["you are useless", "you're useless", "youre useless", "you are dumb", "you're dumb", "you are stupid", "you're stupid", "you suck", "bad bot", "not helpful", "you don't help", "you dont help", "you are bad", "انت غبي", "انت ما تفيد", "ما تفيد", "ما فدتني", "ما ساعدتني"],
+      "en": ["Fair enough, I'm not being much help yet. Tell me what you were trying to do and I'll try again."],
+      "ar": ["معك حق، لم أساعدك كما يجب بعد. أخبرني ماذا كنت تحاول أن تفعل وسأحاول مرة أخرى."] },
+    { "id": "maker", "match": ["who made you", "who created you", "who built you", "who developed you", "من صنعك", "منو سواك", "مين عملك", "من برمجك"],
+      "en": ["The people who make AuraCrypt built me to help you use the app."],
+      "ar": ["صنعني فريق AuraCrypt لأساعدك في استخدام التطبيق."] },
+    { "id": "sorry", "match": ["sorry", "my bad", "my mistake", "اسف", "اسفه", "معليش", "سوري"], "whole": true,
+      "en": ["No need to apologise. What can I help with?"],
+      "ar": ["لا داعي للاعتذار. بماذا أساعدك؟"] },
+    { "id": "laugh", "match": ["haha", "hahaha", "lol", "lmao", "funny", "that's funny", "هه", "ههه", "هههه", "ههههه"], "whole": true,
+      "en": ["Glad that landed. Anything else I can do?"],
+      "ar": ["سعيد أنها أعجبتك. هل من شيء آخر؟"] },
+    { "id": "talk", "match": ["talk to me", "let's talk", "lets talk", "can we talk", "chat with me", "let's chat", "lets chat", "سولف معي", "سولف", "خلينا نحكي", "احكي معي"],
+      "en": ["Sure, I'm listening. I'm best at AuraCrypt and online safety, but I can manage a joke too. What's on your mind?"],
+      "ar": ["أكيد، أنا أسمعك. أفضل ما أعرفه هو AuraCrypt والأمان على الإنترنت، وأقدر أقول نكتة أيضاً. بماذا تفكر؟"] }
+  ],
+  "internals": {
+    "always": ["header format", "container format", "vault format", "argon2 parameters", "argon2id parameters", "iteration count", "nonce size", "بنيه الملف", "تفاصيل الخوارزميه"],
+    "detail": ["implementation", "implemented", "implement", "parameters", "parameter", "iterations", "iteration count", "memory cost", "header format", "header", "container format", "file format", "block size", "nonce", "iv", "salt size", "key size", "xts", "gcm", "argon2", "argon2id", "scrypt", "mode of operation", "which mode", "key derivation", "internals", "under the hood", "built inside", "التنفيذ", "تفاصيل الخوارزميه", "معاملات", "عدد التكرارات", "بنيه الملف", "الترويسه"],
+    "own": ["you", "your", "auracrypt", "the app", "this app", "my vault", "the vault", "vaults", "تستخدمون", "تستخدم", "التطبيق", "البرنامج", "عندكم"],
+    "code": ["source code", "sourcecode", "your code", "the code behind", "codebase", "الكود المصدري", "كود البرنامج", "كود التطبيق", "السورس كود", "سورس كود", "شفره المصدر", "الشيفره المصدريه"]
+  }
+}

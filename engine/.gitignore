@@ -1,0 +1,24 @@
+# Build output
+/build*/
+*.exe
+__pycache__/
+*.log
+
+# Local only: backups, review results, editor settings, downloaded fonts
+/backups/
+/.c-review-results/
+/.qtcreator/
+/Inter.zip
+/InterFont/
+
+# Vaults, encrypted files and keys
+/test_vault*
+*.vault
+*.AuraCrypt
+!/tests/fixtures/*.AuraCrypt
+*.acbackup
+*.key
+*.pem
+*.pfx
+*.p12
+/.cheapag/

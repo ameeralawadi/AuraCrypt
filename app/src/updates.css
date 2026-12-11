@@ -1,0 +1,115 @@
+/* Update card, first-run question and settings row. Every colour comes from a theme token. */
+
+.update-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--s1);
+}
+.update-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.update-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tx);
+}
+.update-card-title > svg {
+  flex: 0 0 auto;
+  color: var(--tx2);
+}
+.update-card-title > svg.update-failed {
+  color: var(--warn);
+}
+.update-card-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--tx2);
+  overflow-wrap: anywhere;
+}
+.update-card-text .text-link {
+  font-size: inherit;
+}
+.update-card .button {
+  width: 100%;
+  height: 36px;
+  font-size: 13px;
+}
+.update-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line2);
+  overflow: hidden;
+}
+.update-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--pri);
+}
+
+.update-dialog-note {
+  margin-top: 10px;
+}
+
+.update-question {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--s1);
+}
+.update-question > div:first-child {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.update-question h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+.update-question p {
+  max-width: 620px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--tx2);
+}
+.update-question .button {
+  height: 40px;
+  padding: 0 14px;
+}
+.update-answer {
+  margin: 0;
+  font-size: 14px;
+  color: var(--tx2);
+}
+
+.settings-list > .update-row {
+  gap: 12px 24px;
+  padding: 14px 20px;
+}
+.settings-list .update-row p {
+  font-size: 14px;
+}
+.update-row .button {
+  height: 36px;
+  padding: 0 14px;
+}

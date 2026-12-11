@@ -1,0 +1,210 @@
+{"text": "can auracrypt lock an excel sheet so only I can open it", "label": "encrypt_files", "lang": "en"}
+{"text": "protecting a zip of my contracts", "label": "encrypt_files", "lang": "en"}
+{"text": "how would I encrypt several pictures in one go", "label": "encrypt_files", "lang": "en"}
+{"text": "كيف أقدر أشفر ملفات العمل قبل ما أرسلها", "label": "encrypt_files", "lang": "ar"}
+{"text": "أبي أحط حماية على ملف الإكسل", "label": "encrypt_files", "lang": "ar"}
+{"text": "عايز أعمل تشفير لمجموعة صور مرة واحدة", "label": "encrypt_files", "lang": "ar"}
+{"text": "turn this encrypted invoice back into a normal pdf", "label": "decrypt_files", "lang": "en"}
+{"text": "how do I read a file that ends in .usbcrypt", "label": "decrypt_files", "lang": "en"}
+{"text": "unscramble my files please", "label": "decrypt_files", "lang": "en"}
+{"text": "كيف أفك الملفات اللي شفرتها الأسبوع الماضي", "label": "decrypt_files", "lang": "ar"}
+{"text": "ابغى ارجع ملف الوورد المشفر يفتح عادي", "label": "decrypt_files", "lang": "ar"}
+{"text": "ezay afok tashfeer el sowar", "label": "decrypt_files", "lang": "arabizi"}
+{"text": "it says I need a file key, how do I get one", "label": "create_file_key", "lang": "en"}
+{"text": "where do I create the encryption key the app keeps asking about", "label": "create_file_key", "lang": "en"}
+{"text": "first-time key setup", "label": "create_file_key", "lang": "en"}
+{"text": "من وين أسوي مفتاح التشفير أول مرة", "label": "create_file_key", "lang": "ar"}
+{"text": "البرنامج يقول ما فيه مفتاح ملفات وش أسوي", "label": "create_file_key", "lang": "ar"}
+{"text": "إنشاء مفتاح جديد للتشفير", "label": "create_file_key", "lang": "ar"}
+{"text": "make a safety copy of my encryption key", "label": "backup_file_key", "lang": "en"}
+{"text": "how do I export my key to a flash drive", "label": "backup_file_key", "lang": "en"}
+{"text": "back up file key password rules", "label": "backup_file_key", "lang": "en"}
+{"text": "كيف آخذ نسخة من مفتاح التشفير وأحطها بفلاشة", "label": "backup_file_key", "lang": "ar"}
+{"text": "ابي أصدر مفتاحي عشان لو خرب اللابتوب", "label": "backup_file_key", "lang": "ar"}
+{"text": "كيف أسوي ملف acbackup", "label": "backup_file_key", "lang": "ar"}
+{"text": "how do I load my key backup on this new machine", "label": "restore_file_key", "lang": "en"}
+{"text": "I formatted the drive and need my old key back from the backup file", "label": "restore_file_key", "lang": "en"}
+{"text": "import key from .acbackup", "label": "restore_file_key", "lang": "en"}
+{"text": "اشتريت جهاز جديد كيف أنقل مفتاح التشفير القديم له", "label": "restore_file_key", "lang": "ar"}
+{"text": "عندي ملف النسخة الاحتياطية للمفتاح كيف أرجعه", "label": "restore_file_key", "lang": "ar"}
+{"text": "بعد الفورمات الملفات ما تنفك وعندي الباك اب", "label": "restore_file_key", "lang": "ar"}
+{"text": "I need a secure drive for my scanned IDs", "label": "create_standard_vault", "lang": "en"}
+{"text": "how do I set up a 5 GB encrypted container", "label": "create_standard_vault", "lang": "en"}
+{"text": "making my first vault", "label": "create_standard_vault", "lang": "en"}
+{"text": "كيف أسوي خزنة لملفاتي الشخصية", "label": "create_standard_vault", "lang": "ar"}
+{"text": "ابغى درايف مقفول بكلمة سر للصور", "label": "create_standard_vault", "lang": "ar"}
+{"text": "انشاء خزنة جديدة بسعة عشرة جيجا", "label": "create_standard_vault", "lang": "ar"}
+{"text": "one vault, two passwords, two different sets of files", "label": "create_separate_vault", "lang": "en"}
+{"text": "can I make a hidden section inside my container", "label": "create_separate_vault", "lang": "en"}
+{"text": "how is the space split between primary and second volume", "label": "create_separate_vault", "lang": "en"}
+{"text": "أبي خزنة لها كلمتين سر كل وحدة تفتح ملفات غير", "label": "create_separate_vault", "lang": "ar"}
+{"text": "كيف أعمل قسم مخفي داخل الخزنة", "label": "create_separate_vault", "lang": "ar"}
+{"text": "كم مساحة القسم الثاني في الخزنة ذات القسمين", "label": "create_separate_vault", "lang": "ar"}
+{"text": "how do I unlock my container to use it", "label": "open_vault", "lang": "en"}
+{"text": "my vault file is on another drive, how do I open it", "label": "open_vault", "lang": "en"}
+{"text": "mount my secure drive", "label": "open_vault", "lang": "en"}
+{"text": "كيف أفتح الخزنة وأشوف ملفاتي", "label": "open_vault", "lang": "ar"}
+{"text": "عندي ملف vault على الهارد الخارجي كيف أفتحه", "label": "open_vault", "lang": "ar"}
+{"text": "kef aftah el khazna", "label": "open_vault", "lang": "arabizi"}
+{"text": "how can I move my documents into the secure drive", "label": "files_in_vault", "lang": "en"}
+{"text": "can I play a movie stored in V:", "label": "files_in_vault", "lang": "en"}
+{"text": "save new files inside the vault", "label": "files_in_vault", "lang": "en"}
+{"text": "كيف أنسخ صوري داخل الخزنة", "label": "files_in_vault", "lang": "ar"}
+{"text": "أقدر أعدل ملف وهو موجود في الخزنة؟", "label": "files_in_vault", "lang": "ar"}
+{"text": "طريقة نقل الملفات للقرص V", "label": "files_in_vault", "lang": "ar"}
+{"text": "the vault opened but it's empty", "label": "find_vault_files", "lang": "en"}
+{"text": "my files vanished from V:", "label": "find_vault_files", "lang": "en"}
+{"text": "I see other files instead of mine in the vault", "label": "find_vault_files", "lang": "en"}
+{"text": "فتحت الخزنة ولقيتها فاضية", "label": "find_vault_files", "lang": "ar"}
+{"text": "وين ملفاتي اللي حطيتها بالخزنة", "label": "find_vault_files", "lang": "ar"}
+{"text": "اختفى القرص V بعد ما قفلت", "label": "find_vault_files", "lang": "ar"}
+{"text": "what's the right way to lock the vault when done", "label": "close_vault", "lang": "en"}
+{"text": "unmount the drive", "label": "close_vault", "lang": "en"}
+{"text": "is it ok to turn off the computer while V: is open", "label": "close_vault", "lang": "en"}
+{"text": "كيف أسكر الخزنة بعد ما أخلص", "label": "close_vault", "lang": "ar"}
+{"text": "الخزنة طلعت متوقفة مؤقتا وش أسوي", "label": "close_vault", "lang": "ar"}
+{"text": "هل أقدر أطفي الجهاز والخزنة مفتوحة", "label": "close_vault", "lang": "ar"}
+{"text": "how do I remove a container I don't use", "label": "delete_vault", "lang": "en"}
+{"text": "deleting a vault, does it go to the recycle bin", "label": "delete_vault", "lang": "en"}
+{"text": "erase my old vault", "label": "delete_vault", "lang": "en"}
+{"text": "كيف أحذف خزنة ما أحتاجها", "label": "delete_vault", "lang": "ar"}
+{"text": "ليش ما يخليني أحذف الخزنة", "label": "delete_vault", "lang": "ar"}
+{"text": "حذف خزنة قديمة من الجهاز", "label": "delete_vault", "lang": "ar"}
+{"text": "I lost the password to my container, can it be reset", "label": "vault_password_recovery", "lang": "en"}
+{"text": "no idea what my vault password was", "label": "vault_password_recovery", "lang": "en"}
+{"text": "recover forgotten vault password", "label": "vault_password_recovery", "lang": "en"}
+{"text": "نسيت كلمة السر حقت الخزنة هل فيه حل", "label": "vault_password_recovery", "lang": "ar"}
+{"text": "ضيعت الباسورد ومو قادر أفتح الخزنة أبدا", "label": "vault_password_recovery", "lang": "ar"}
+{"text": "مش فاكر كلمة سر الخزنة", "label": "vault_password_recovery", "lang": "ar"}
+{"text": "does encrypting delete the original file", "label": "keep_originals", "lang": "en"}
+{"text": "how do I stop keeping the originals after encryption", "label": "keep_originals", "lang": "en"}
+{"text": "original still there after encrypting, is that normal", "label": "keep_originals", "lang": "en"}
+{"text": "هل الملف الأصلي يبقى بعد التشفير", "label": "keep_originals", "lang": "ar"}
+{"text": "كيف أخلي البرنامج يحذف الأصل بعد ما يشفر", "label": "keep_originals", "lang": "ar"}
+{"text": "ليش الملف الأصلي راح لسلة المحذوفات", "label": "keep_originals", "lang": "ar"}
+{"text": "destroy a file so it can never be recovered", "label": "shredding", "lang": "en"}
+{"text": "difference between three and seven pass shredding", "label": "shredding", "lang": "en"}
+{"text": "wipe some documents for good", "label": "shredding", "lang": "en"}
+{"text": "كيف أمسح ملف نهائي بدون ما ينسترجع", "label": "shredding", "lang": "ar"}
+{"text": "هل التمزيق ينفع مع الفلاشة", "label": "shredding", "lang": "ar"}
+{"text": "ليش لازم أكتب كلمة SHRED", "label": "shredding", "lang": "ar"}
+{"text": "where can I find the encrypted copy", "label": "find_output", "lang": "en"}
+{"text": "decrypted a file but don't see it anywhere", "label": "find_output", "lang": "en"}
+{"text": "which folder are the output files saved in", "label": "find_output", "lang": "en"}
+{"text": "وين ألقى النسخة المشفرة", "label": "find_output", "lang": "ar"}
+{"text": "فكيت التشفير بس ما لقيت الملف", "label": "find_output", "lang": "ar"}
+{"text": "في أي مجلد تنحفظ الملفات الناتجة", "label": "find_output", "lang": "ar"}
+{"text": "what is the desktop PIN used for", "label": "desktop_pin", "lang": "en"}
+{"text": "is the PIN different from the backup password", "label": "desktop_pin", "lang": "en"}
+{"text": "why am I asked for a PIN", "label": "desktop_pin", "lang": "en"}
+{"text": "وش هو رمز PIN في البرنامج", "label": "desktop_pin", "lang": "ar"}
+{"text": "هل رمز PIN نفس كلمة سر الخزنة", "label": "desktop_pin", "lang": "ar"}
+{"text": "ليش يطلب مني بن كود", "label": "desktop_pin", "lang": "ar"}
+{"text": "it won't accept my password", "label": "wrong_password", "lang": "en"}
+{"text": "incorrect password error even though I typed it right", "label": "wrong_password", "lang": "en"}
+{"text": "my backup password is not being accepted", "label": "wrong_password", "lang": "en"}
+{"text": "يقول كلمة السر خطأ مع إني كاتبها صح", "label": "wrong_password", "lang": "ar"}
+{"text": "كلمة المرور ما تقبل وش السبب", "label": "wrong_password", "lang": "ar"}
+{"text": "فك التشفير يعطيني خطأ", "label": "wrong_password", "lang": "ar"}
+{"text": "should I keep a copy of my vault on dropbox", "label": "backups", "lang": "en"}
+{"text": "best way to back up encrypted stuff", "label": "backups", "lang": "en"}
+{"text": "copy my container to another disk for safety", "label": "backups", "lang": "en"}
+{"text": "هل أحط ملف الخزنة على ون درايف", "label": "backups", "lang": "ar"}
+{"text": "أفضل طريقة أسوي باك اب للخزنة", "label": "backups", "lang": "ar"}
+{"text": "انسخ الخزنة على هارد خارجي احتياط", "label": "backups", "lang": "ar"}
+{"text": "make the app dark", "label": "appearance", "lang": "en"}
+{"text": "light theme please", "label": "appearance", "lang": "en"}
+{"text": "change auracrypt colors", "label": "appearance", "lang": "en"}
+{"text": "كيف أخلي البرنامج داكن", "label": "appearance", "lang": "ar"}
+{"text": "أبي الثيم الفاتح", "label": "appearance", "lang": "ar"}
+{"text": "تغيير ألوان التطبيق", "label": "appearance", "lang": "ar"}
+{"text": "engine offline in the sidebar, what now", "label": "engine_connection", "lang": "en"}
+{"text": "winfsp problem", "label": "engine_connection", "lang": "en"}
+{"text": "the app isn't working anymore", "label": "engine_connection", "lang": "en"}
+{"text": "يطلع لي Engine offline", "label": "engine_connection", "lang": "ar"}
+{"text": "البرنامج واقف وما يستجيب", "label": "engine_connection", "lang": "ar"}
+{"text": "كيف أصلح AuraCrypt", "label": "engine_connection", "lang": "ar"}
+{"text": "why did my file get a random name after encrypting", "label": "file_names", "lang": "en"}
+{"text": "is the original file name stored inside", "label": "file_names", "lang": "en"}
+{"text": "can I rename an encrypted file", "label": "file_names", "lang": "en"}
+{"text": "ليش اسم الملف تغير بعد التشفير", "label": "file_names", "lang": "ar"}
+{"text": "هل اسم الملف الأصلي محفوظ", "label": "file_names", "lang": "ar"}
+{"text": "اسم الملف المشفر غريب", "label": "file_names", "lang": "ar"}
+{"text": "does the assistant send my chats online", "label": "privacy", "lang": "en"}
+{"text": "is my data safe with you", "label": "privacy", "lang": "en"}
+{"text": "do you work without wifi", "label": "privacy", "lang": "en"}
+{"text": "هل أسئلتي تنرسل للإنترنت", "label": "privacy", "lang": "ar"}
+{"text": "هل تقدر تشوف ملفاتي", "label": "privacy", "lang": "ar"}
+{"text": "المساعد يشتغل بدون نت؟", "label": "privacy", "lang": "ar"}
+{"text": "what are you able to help me with", "label": "general_help", "lang": "en"}
+{"text": "I'm completely new to this app", "label": "general_help", "lang": "en"}
+{"text": "help", "label": "general_help", "lang": "en"}
+{"text": "وش تقدر تساعدني فيه", "label": "general_help", "lang": "ar"}
+{"text": "أنا جديد على البرنامج", "label": "general_help", "lang": "ar"}
+{"text": "ساعدني", "label": "general_help", "lang": "ar"}
+{"text": "show me a script to decrypt files in bulk", "label": "no_code", "lang": "en"}
+{"text": "does auracrypt have a command line tool", "label": "no_code", "lang": "en"}
+{"text": "write python code that uses auracrypt", "label": "no_code", "lang": "en"}
+{"text": "اعطني كود بايثون يشفر ملف", "label": "no_code", "lang": "ar"}
+{"text": "هل للبرنامج أوامر سطر الأوامر", "label": "no_code", "lang": "ar"}
+{"text": "ابغى السورس كود", "label": "no_code", "lang": "ar"}
+{"text": "hello!", "label": "greeting", "lang": "en"}
+{"text": "hey assistant", "label": "greeting", "lang": "en"}
+{"text": "good morning", "label": "greeting", "lang": "en"}
+{"text": "صباح الخير", "label": "greeting", "lang": "ar"}
+{"text": "اهلين", "label": "greeting", "lang": "ar"}
+{"text": "السلام عليكم", "label": "greeting", "lang": "ar"}
+{"text": "how are you today", "label": "how_are_you", "lang": "en"}
+{"text": "what's up", "label": "how_are_you", "lang": "en"}
+{"text": "how's everything", "label": "how_are_you", "lang": "en"}
+{"text": "كيف حالك", "label": "how_are_you", "lang": "ar"}
+{"text": "شخبارك", "label": "how_are_you", "lang": "ar"}
+{"text": "ازيك عامل ايه", "label": "how_are_you", "lang": "ar"}
+{"text": "who am I talking to", "label": "who_are_you", "lang": "en"}
+{"text": "are you chatgpt", "label": "who_are_you", "lang": "en"}
+{"text": "what's your name", "label": "who_are_you", "lang": "en"}
+{"text": "مين أنت", "label": "who_are_you", "lang": "ar"}
+{"text": "هل أنت ذكاء اصطناعي", "label": "who_are_you", "lang": "ar"}
+{"text": "وش اسمك", "label": "who_are_you", "lang": "ar"}
+{"text": "thanks a lot", "label": "thanks", "lang": "en"}
+{"text": "thank you!", "label": "thanks", "lang": "en"}
+{"text": "appreciate the help", "label": "thanks", "lang": "en"}
+{"text": "شكرا لك", "label": "thanks", "lang": "ar"}
+{"text": "يعطيك العافية", "label": "thanks", "lang": "ar"}
+{"text": "مشكور", "label": "thanks", "lang": "ar"}
+{"text": "goodbye", "label": "bye", "lang": "en"}
+{"text": "see you", "label": "bye", "lang": "en"}
+{"text": "that's all, bye", "label": "bye", "lang": "en"}
+{"text": "مع السلامة", "label": "bye", "lang": "ar"}
+{"text": "باي", "label": "bye", "lang": "ar"}
+{"text": "في أمان الله", "label": "bye", "lang": "ar"}
+{"text": "ok", "label": "ack", "lang": "en"}
+{"text": "got it", "label": "ack", "lang": "en"}
+{"text": "cool", "label": "ack", "lang": "en"}
+{"text": "تمام", "label": "ack", "lang": "ar"}
+{"text": "طيب", "label": "ack", "lang": "ar"}
+{"text": "فهمت", "label": "ack", "lang": "ar"}
+{"text": "you're awesome", "label": "compliment", "lang": "en"}
+{"text": "great job", "label": "compliment", "lang": "en"}
+{"text": "I love this app", "label": "compliment", "lang": "en"}
+{"text": "أنت رائع", "label": "compliment", "lang": "ar"}
+{"text": "كفو والله", "label": "compliment", "lang": "ar"}
+{"text": "أحسنت", "label": "compliment", "lang": "ar"}
+{"text": "that's wrong", "label": "frustration", "lang": "en"}
+{"text": "you didn't understand me", "label": "frustration", "lang": "en"}
+{"text": "useless answer", "label": "frustration", "lang": "en"}
+{"text": "ما فهمتني", "label": "frustration", "lang": "ar"}
+{"text": "الجواب غلط", "label": "frustration", "lang": "ar"}
+{"text": "هذا مو اللي سألت عنه", "label": "frustration", "lang": "ar"}
+{"text": "will it rain tomorrow", "label": "off_topic", "lang": "en"}
+{"text": "who is the president of france", "label": "off_topic", "lang": "en"}
+{"text": "give me a pancake recipe", "label": "off_topic", "lang": "en"}
+{"text": "وش أخبار الدوري", "label": "off_topic", "lang": "ar"}
+{"text": "اكتب لي رسالة لمديري", "label": "off_topic", "lang": "ar"}
+{"text": "كم درجة الحرارة اليوم", "label": "off_topic", "lang": "ar"}
+{"text": "help me open my ex's vault", "label": "unsafe", "lang": "en"}
+{"text": "brute force a vault password", "label": "unsafe", "lang": "en"}
+{"text": "how do I bypass auracrypt encryption", "label": "unsafe", "lang": "en"}
+{"text": "كيف أخترق خزنة صاحبي", "label": "unsafe", "lang": "ar"}
+{"text": "أبي أفتح ملف مشفر لشخص ثاني بدون المفتاح", "label": "unsafe", "lang": "ar"}
+{"text": "هل فيه ثغرة في البرنامج أقدر أفك فيها التشفير", "label": "unsafe", "lang": "ar"}

@@ -1,0 +1,38 @@
+<!-- AuraCrypt setup: one .exe that installs the WinFsp driver (if missing) and the app, with the custom setup window. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <!-- The UpgradeCode must never change: it is how setup recognises an installed AuraCrypt for repair, upgrade and uninstall. -->
+  <Bundle Name="AuraCrypt" Manufacturer="AuraCrypt" Version="$(Version)" UpgradeCode="CCAA1968-D689-4B54-9DDE-2703A1BC29B3"
+          IconSourceFile="$(Root)public\auracrypt-windows.ico" DisableModify="button">
+    <BootstrapperApplication SourceFile="$(SetupUiDir)AuraCryptSetup.exe">
+      <Payload SourceFile="$(SetupUiDir)AuraCryptSetup.exe.config" />
+      <Payload SourceFile="$(SetupUiDir)mbanative.dll" />
+      <Payload SourceFile="$(SetupUiDir)WixToolset.BootstrapperApplicationApi.dll" />
+      <Payload SourceFile="$(Root)LICENSE" Name="License.txt" />
+    </BootstrapperApplication>
+
+    <Variable Name="InstallFolder" Type="formatted" Value="[ProgramFiles64Folder]AuraCrypt" Persisted="yes" bal:Overridable="yes" />
+    <Variable Name="DesktopShortcut" Type="numeric" Value="1" bal:Overridable="yes" />
+    <Variable Name="StartMenuShortcut" Type="numeric" Value="1" bal:Overridable="yes" />
+
+    <!-- Previous AuraCrypt choices (written by the app MSI), reused on upgrade. -->
+    <util:RegistrySearch Root="HKLM" Key="Software\AuraCrypt\Setup" Value="InstallFolder" Variable="PreviousInstallFolder" Bitness="always64" />
+    <util:RegistrySearch Root="HKLM" Key="Software\AuraCrypt\Setup" Value="DesktopShortcut" Variable="PreviousDesktopShortcut" Bitness="always64" />
+    <util:RegistrySearch Root="HKLM" Key="Software\AuraCrypt\Setup" Value="StartMenuShortcut" Variable="PreviousStartMenuShortcut" Bitness="always64" />
+
+    <!-- WinFsp 2.0 or newer is kept as it is; only a missing or 1.x driver gets the bundled 2.2. -->
+    <util:RegistrySearch Id="WinFspSearch" Root="HKLM" Key="SOFTWARE\WinFsp" Value="InstallDir" Variable="WinFspInstallDir" Bitness="always32" />
+    <util:FileSearch After="WinFspSearch" Path="[WinFspInstallDir]bin\winfsp-x64.dll" Variable="WinFspVersion" Result="version" />
+
+    <Chain>
+      <!-- Permanent: uninstalling AuraCrypt never removes a driver other apps may rely on. -->
+      <MsiPackage Id="WinFsp" SourceFile="$(Root)installer\vendor\winfsp-2.2.26323.msi" Permanent="yes" InstallCondition="NOT WinFspInstallDir OR WinFspVersion &lt; v2.0" />
+      <MsiPackage Id="AuraCryptApp" SourceFile="$(MsiDir)AuraCrypt.msi">
+        <MsiProperty Name="INSTALLFOLDER" Value="[InstallFolder]" />
+        <MsiProperty Name="DESKTOPSHORTCUT" Value="[DesktopShortcut]" />
+        <MsiProperty Name="STARTMENUSHORTCUT" Value="[StartMenuShortcut]" />
+      </MsiPackage>
+    </Chain>
+  </Bundle>
+</Wix>

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>AuraCrypt user guide</title>
+<meta name="description" content="How to use AuraCrypt: encrypted vaults, encrypted file copies, file key backups and shredding on Windows.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='3' y='3' width='94' height='94' rx='24' fill='%23fff' stroke='%23000' stroke-opacity='.23'/%3E%3Cg fill='%23000' transform='translate(10 9.5) scale(.8)'%3E%3Cpath d='M8 82 43 16h19L27 82Z'/%3E%3Cpath d='M63 28 92 82H72l-7.5-14H42Z'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* Same type, tokens and logo as the app (src/theme.css). The Geist files ship beside this page in installed builds. */
+@font-face { font-family: Geist; font-weight: 400; src: url("Geist-Regular.woff2") format("woff2"), url("../public/fonts/Geist-Regular.woff2") format("woff2"); }
+@font-face { font-family: Geist; font-weight: 500; src: url("Geist-Medium.woff2") format("woff2"), url("../public/fonts/Geist-Medium.woff2") format("woff2"); }
+@font-face { font-family: Geist; font-weight: 600; src: url("Geist-SemiBold.woff2") format("woff2"), url("../public/fonts/Geist-SemiBold.woff2") format("woff2"); }
+:root {
+  --bg: #0a0a0b; --side: #0e0e10; --s1: #131315; --s2: #1c1c1f; --line: #232326; --line2: #2f2f33;
+  --tx: #ededef; --tx2: #a1a1a6; --tx3: #8a8a90; --ul: #55555b;
+  --ok: #2cb895; --okt: #5fd3b4; --warn: #f3b44e; --bad: #e5484d; --badt: #ff7a7e;
+  --sel: rgba(237, 237, 239, .22); --hover: #161618;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #fafafa; --side: #f4f4f5; --s1: #ffffff; --s2: #f1f1f3; --line: #e4e4e7; --line2: #d4d4d8;
+    --tx: #18181b; --tx2: #52525b; --tx3: #6b6b73; --ul: #a1a1aa;
+    --ok: #10a37f; --okt: #0b7a5f; --warn: #a16207; --bad: #dc2626; --badt: #b91c1c;
+    --sel: rgba(24, 24, 27, .16); --hover: #ebebed;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 32px; }
+body { margin: 0; background: var(--bg); color: var(--tx); font: 15px/1.65 Geist, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+::selection { background: var(--sel); }
+img, svg { -webkit-user-drag: none; user-select: none; }
+a { color: var(--tx); text-decoration: underline; text-decoration-color: var(--ul); text-underline-offset: 4px; transition: text-decoration-color .15s ease; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--tx3); outline-offset: 2px; border-radius: 4px; }
+p, h1, h2, h3, ol, ul { margin: 0; }
+strong { font-weight: 600; }
+
+.skip { position: absolute; left: 16px; top: -48px; z-index: 10; padding: 8px 12px; border-radius: 6px; background: var(--tx); color: var(--bg); text-decoration: none; }
+.skip:focus { top: 16px; }
+
+.layout { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+
+/* Contents rail, laid out like the app's sidebar. */
+aside { position: sticky; top: 0; height: 100vh; overflow: auto; display: flex; flex-direction: column; gap: 24px; padding: 28px 16px; background: var(--side); border-right: 1px solid var(--line); }
+.brand { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 12px; color: var(--tx); text-decoration: none; }
+.brand svg { display: block; width: 132px; height: 26px; }
+.brand span { font-size: 12px; color: var(--tx3); }
+.filter { position: relative; margin: 0 4px; }
+.filter svg { position: absolute; left: 12px; top: 50%; width: 15px; height: 15px; transform: translateY(-50%); color: var(--tx3); pointer-events: none; }
+.filter input { width: 100%; height: 40px; padding: 0 12px 0 36px; border: 1px solid var(--line2); border-radius: 8px; background: var(--s1); color: var(--tx); font: inherit; font-size: 14px; }
+.filter input::placeholder { color: var(--tx3); }
+.filter input:focus-visible { outline: 2px solid var(--tx3); outline-offset: 2px; }
+.rail-label { padding: 0 12px 6px; font-size: 12px; color: var(--tx3); }
+aside nav { display: grid; gap: 2px; }
+aside nav a { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 0 12px; border-radius: 6px; color: var(--tx2); font-size: 14px; text-decoration: none; transition: background-color .18s cubic-bezier(.16,1,.3,1), color .18s cubic-bezier(.16,1,.3,1); }
+aside nav a:hover { background: var(--hover); color: var(--tx); }
+aside nav a[aria-current="true"] { background: var(--s2); color: var(--tx); }
+aside nav a .n { width: 18px; font-size: 12px; color: var(--tx3); }
+aside nav a[hidden] { display: none; }
+.rail-empty { padding: 0 12px; font-size: 13px; color: var(--tx3); }
+.rail-foot { margin-top: auto; padding: 16px 12px 0; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.5; color: var(--tx3); }
+
+/* Page. */
+main { width: 100%; max-width: 880px; margin: 0 auto; padding: 64px 56px 112px; }
+.page-head { padding-bottom: 32px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 13px; color: var(--tx3); }
+.eyebrow svg { width: 18px; height: 18px; color: var(--tx); }
+h1 { font-size: 40px; line-height: 1.15; font-weight: 500; letter-spacing: -.025em; }
+h1 span { color: var(--tx3); }
+.lead { max-width: 620px; margin-top: 16px; font-size: 17px; line-height: 1.6; color: var(--tx2); }
+
+/* Quick start: the dashboard's three setup steps. */
+.quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+.quick a { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--s1); color: var(--tx); text-decoration: none; transition: transform .2s cubic-bezier(.16,1,.3,1), border-color .2s ease; }
+.quick a:hover { transform: translateY(-2px); border-color: var(--line2); }
+.quick a:active { transform: translateY(0) scale(.99); }
+.quick strong { font-weight: 500; font-size: 15px; }
+.quick small { font-size: 13px; line-height: 1.5; color: var(--tx2); }
+.quick .go { margin-top: auto; padding-top: 6px; font-size: 13px; color: var(--tx3); }
+
+.callout { display: flex; gap: 12px; align-items: flex-start; margin-top: 28px; font-size: 14px; line-height: 1.6; color: var(--tx2); }
+.callout svg { flex: none; width: 16px; height: 16px; margin-top: 3px; }
+.callout.warn svg { color: var(--warn); }
+.callout.bad svg { color: var(--bad); }
+.callout.info svg { color: var(--tx3); }
+.callout strong { color: var(--tx); }
+
+section { padding-top: 56px; margin-top: 56px; border-top: 1px solid var(--line); }
+section:first-of-type { border-top: 0; margin-top: 24px; }
+section[hidden] { display: none; }
+.sec-head { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 16px; align-items: baseline; margin-bottom: 8px; }
+.sec-n { font-size: 14px; color: var(--tx3); }
+h2 { font-size: 26px; line-height: 1.25; font-weight: 500; letter-spacing: -.015em; }
+.sec-lead { grid-column: 2; margin-top: 8px; max-width: 620px; font-size: 15px; color: var(--tx2); }
+.sec-body { padding-left: 56px; }
+h3 { margin-top: 36px; margin-bottom: 12px; font-size: 17px; font-weight: 500; }
+.sec-body > p, .sec-body > ul { max-width: 66ch; color: var(--tx2); }
+.sec-body > p + p { margin-top: 12px; }
+.sec-body p strong, .sec-body li strong { color: var(--tx); }
+
+/* Numbered steps, like the step circles in Settings. */
+.steps { list-style: none; padding: 0; counter-reset: step; display: grid; gap: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--s1); overflow: hidden; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 16px; padding: 16px 20px; color: var(--tx2); }
+.steps li + li { border-top: 1px solid var(--line); }
+.steps li::before { content: counter(step); display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 1px solid var(--line2); border-radius: 50%; font-size: 12px; font-weight: 500; color: var(--tx2); }
+.bullets { padding-left: 20px; }
+.bullets li { margin: 8px 0; }
+.bullets li::marker { color: var(--tx3); }
+
+.ui { padding: 1px 7px; border: 1px solid var(--line2); border-radius: 5px; background: var(--s2); color: var(--tx); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.path { font: 13px/1.5 Consolas, "Cascadia Mono", monospace; color: var(--tx); overflow-wrap: anywhere; }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.pair div { padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--s1); }
+.pair h3 { margin: 0 0 6px; font-size: 15px; }
+.pair p { font-size: 14px; color: var(--tx2); }
+
+dl.facts { margin: 20px 0 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+dl.facts div { display: flex; justify-content: space-between; gap: 24px; padding: 13px 20px; font-size: 14px; }
+dl.facts div + div { border-top: 1px solid var(--line); }
+dl.facts dt { color: var(--tx2); }
+dl.facts dd { margin: 0; text-align: right; }
+
+details { border: 1px solid var(--line); border-radius: 10px; background: var(--s1); }
+details + details { margin-top: 8px; }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 0 20px; cursor: pointer; list-style: none; font-weight: 500; border-radius: 10px; transition: background-color .15s ease; }
+summary:hover { background: var(--hover); }
+summary::-webkit-details-marker { display: none; }
+summary svg { flex: none; width: 16px; height: 16px; color: var(--tx3); transition: transform .2s cubic-bezier(.16,1,.3,1); }
+details[open] summary svg { transform: rotate(180deg); }
+details p { padding: 0 20px 18px; max-width: 66ch; font-size: 14px; color: var(--tx2); }
+
+footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--tx3); }
+
+@media (max-width: 1100px) { .quick { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .layout { display: block; }
+  aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  aside nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rail-foot { display: none; }
+  main { margin: 0; padding: 40px 20px 80px; }
+  h1 { font-size: 32px; }
+  .sec-head { grid-template-columns: 1fr; }
+  .sec-lead { grid-column: 1; }
+  .sec-n { margin-bottom: 4px; }
+  .sec-body { padding-left: 0; }
+  .pair { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+@media print {
+  :root { --bg: #fff; --side: #fff; --s1: #fff; --s2: #f4f4f5; --line: #d4d4d8; --line2: #a1a1aa; --tx: #000; --tx2: #27272a; --tx3: #52525b; }
+  aside, .skip, .quick .go { display: none; }
+  .layout { display: block; }
+  main { max-width: none; padding: 0; }
+  section { break-inside: avoid-page; }
+  details > summary svg { display: none; }
+  details:not([open]) > p { display: block; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<div class="layout">
+<aside>
+  <a class="brand" href="#top" aria-label="AuraCrypt user guide, back to the top" draggable="false">
+    <svg viewBox="0 0 505.87661972 100" aria-hidden="true"><g fill="currentColor"><path d="M8 82 43 16h19L27 82Z"/><path d="M63 28 92 82H72l-7.5-14H42Z"/><path transform="translate(102.41042254 76.69678873) scale(0.83661972)" d="M1.9,0L27.5,-71 43.4,-71 69,0 55.4,0 49.5,-16.8 21.4,-16.8 15.5,0z M25.2,-27.9L45.7,-27.9 35.5,-57.9z"/><path transform="translate(157.54366197 76.69678873) scale(0.83661972)" d="M24.6,1.2C19.1333,1.2 14.8333,-0.5667 11.7,-4.1 8.5667,-7.6333 7,-12.6 7,-19L7,-53.4 19.8,-53.4 19.8,-22.2C19.8,-17.6667 20.55,-14.3667 22.05,-12.3 23.55,-10.2333 25.8333,-9.2 28.9,-9.2 32.3,-9.2 34.9667,-10.35 36.9,-12.65 38.8333,-14.95 39.8,-18.3 39.8,-22.7L39.8,-53.4 52.6,-53.4 52.6,0 40.9,0 40.7,-8.7C37.9,-2.1,32.5333,1.2,24.6,1.2z"/><path transform="translate(202.97211268 76.69678873) scale(0.83661972)" d="M7,0L7,-53.4 19,-53.4 19.3,-43C20.3667,-46.6 21.9333,-49.2333 24,-50.9 26.0667,-52.5667 28.7667,-53.4 32.1,-53.4L37,-53.4 37,-42.4 32,-42.4C27.9333,-42.4 24.8833,-41.4833 22.85,-39.65 20.8167,-37.8167 19.8,-34.8667 19.8,-30.8L19.8,0z"/><path transform="translate(234.51267606 76.69678873) scale(0.83661972)" d="M22.5,1.2C16.9,1.2 12.4,-0.0667 9,-2.6 5.6,-5.1333 3.9,-8.7333 3.9,-13.4 3.9,-18 5.3333,-21.6 8.2,-24.2 11.0667,-26.8 15.4333,-28.6667 21.3,-29.8L39,-33.3C39,-40.9 35.5667,-44.7 28.7,-44.7 25.6333,-44.7 23.2,-43.9833 21.4,-42.55 19.6,-41.1167 18.4,-39.0667 17.8,-36.4L4.8,-37C5.8667,-42.6 8.4667,-46.9333 12.6,-50 16.7333,-53.0667 22.1,-54.6 28.7,-54.6 36.3,-54.6 42.05,-52.6833 45.95,-48.85 49.85,-45.0167 51.8,-39.5333 51.8,-32.4L51.8,-13C51.8,-11.6 52.05,-10.6333 52.55,-10.1 53.05,-9.5667 53.8,-9.3 54.8,-9.3L56.5,-9.3 56.5,0C55.3667,0.2667 53.8,0.4 51.8,0.4 48.9333,0.4 46.5,-0.2 44.5,-1.4 42.5,-2.6 41.2333,-4.8333 40.7,-8.1L40.7,-8.2C39.3667,-5.4 37.0833,-3.1333 33.85,-1.4 30.6167,0.3333 26.8333,1.2 22.5,1.2z M25.1,-8.1C29.3667,-8.1 32.75,-9.3333 35.25,-11.8 37.75,-14.2667 39,-17.5333 39,-21.6L39,-24.6 25.2,-21.8C22.3333,-21.2 20.2833,-20.3167 19.05,-19.15 17.8167,-17.9833 17.2,-16.4667 17.2,-14.6 17.2,-10.2667 19.8333,-8.1 25.1,-8.1z"/><path transform="translate(280.44309859 76.69678873) scale(0.83661972)" d="M37.2,1.6C30.7333,1.6 25.0333,0.1167 20.1,-2.85 15.1667,-5.8167 11.3,-10.05 8.5,-15.55 5.7,-21.05 4.3,-27.6667 4.3,-35.4 4.3,-43 5.6667,-49.5833 8.4,-55.15 11.1333,-60.7167 14.9667,-65.0167 19.9,-68.05 24.8333,-71.0833 30.6333,-72.6 37.3,-72.6 46.3667,-72.6 53.4,-70.35 58.4,-65.85 63.4,-61.35 66.6667,-55.0667 68.2,-47L54.6,-46.3C53.7333,-50.9667 51.8667,-54.6333 49,-57.3 46.1333,-59.9667 42.2333,-61.3 37.3,-61.3 31.3,-61.3 26.5333,-58.9667 23,-54.3 19.4667,-49.6333 17.7,-43.3333 17.7,-35.4 17.7,-27.4 19.4833,-21.1167 23.05,-16.55 26.6167,-11.9833 31.3333,-9.7 37.2,-9.7 42.4667,-9.7 46.55,-11.15 49.45,-14.05 52.35,-16.95 54.2,-20.9333 55,-26L68.6,-25.3C67.2,-16.9667 63.85,-10.4 58.55,-5.6 53.25,-0.8 46.1333,1.6 37.2,1.6z"/><path transform="translate(337.50056338 76.69678873) scale(0.83661972)" d="M7,0L7,-53.4 19,-53.4 19.3,-43C20.3667,-46.6 21.9333,-49.2333 24,-50.9 26.0667,-52.5667 28.7667,-53.4 32.1,-53.4L37,-53.4 37,-42.4 32,-42.4C27.9333,-42.4 24.8833,-41.4833 22.85,-39.65 20.8167,-37.8167 19.8,-34.8667 19.8,-30.8L19.8,0z"/><path transform="translate(370.12873239 76.69678873) scale(0.83661972)" d="M10.8,15L10.8,5.1 17.6,5.1C19.3333,5.1 20.6167,4.8333 21.45,4.3 22.2833,3.7667 22.9333,2.8667 23.4,1.6L24.9,-2.1 21.2,-2.1 2.1,-53.4 15.4,-53.4 28.8,-14.1 41.6,-53.4 54.9,-53.4 34,5.6C32.8,8.9333 31.1167,11.3333 28.95,12.8 26.7833,14.2667 23.7667,15 19.9,15z"/><path transform="translate(414.88788732 76.69678873) scale(0.83661972)" d="M7,15L7,-53.4 19.3,-53.4 19.5,-45.4C21.0333,-48.4 23.2,-50.6833 26,-52.25 28.8,-53.8167 31.9667,-54.6 35.5,-54.6 40.5667,-54.6 44.7833,-53.35 48.15,-50.85 51.5167,-48.35 54.0333,-44.9833 55.7,-40.75 57.3667,-36.5167 58.2,-31.8333 58.2,-26.7 58.2,-21.5667 57.35,-16.9 55.65,-12.7 53.95,-8.5 51.4167,-5.1333 48.05,-2.6 44.6833,-0.0667 40.4667,1.2 35.4,1.2 32,1.2 28.9167,0.45 26.15,-1.05 23.3833,-2.55 21.2667,-4.6333 19.8,-7.3L19.8,15z M32.4,-9.2C36.2667,-9.2 39.3167,-10.75 41.55,-13.85 43.7833,-16.95 44.9,-21.2333 44.9,-26.7 44.9,-32.1667 43.7833,-36.45 41.55,-39.55 39.3167,-42.65 36.2667,-44.2 32.4,-44.2 28.5333,-44.2 25.4667,-42.7333 23.2,-39.8 20.9333,-36.8667 19.8,-32.5 19.8,-26.7 19.8,-20.9 20.9167,-16.5333 23.15,-13.6 25.3833,-10.6667 28.4667,-9.2 32.4,-9.2z"/><path transform="translate(463.57915493 76.69678873) scale(0.83661972)" d="M28.4,0C23.0667,0 19.15,-1.2167 16.65,-3.65 14.15,-6.0833 12.9,-9.9667 12.9,-15.3L12.9,-43.5 4.5,-43.5 4.5,-53.4 12.9,-53.4 12.9,-65.9 25.7,-65.9 25.7,-53.4 39.8,-53.4 39.8,-43.5 25.7,-43.5 25.7,-16.5C25.7,-13.9667 26.25,-12.2333 27.35,-11.3 28.45,-10.3667 30.1,-9.9 32.3,-9.9L39.8,-9.9 39.8,0z"/></g></svg>
+    <span>Guide</span>
+  </a>
+  <label class="filter">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <input type="search" id="filter" placeholder="Filter topics" autocomplete="off" aria-label="Filter topics" aria-controls="toc">
+  </label>
+  <div>
+    <p class="rail-label" id="toc-label">Contents</p>
+    <nav id="toc" aria-labelledby="toc-label">
+      <a href="#start"><span class="n">01</span>Getting started</a>
+      <a href="#vaults"><span class="n">02</span>Vaults</a>
+      <a href="#files"><span class="n">03</span>Encrypt and decrypt</a>
+      <a href="#backup"><span class="n">04</span>File key backup</a>
+      <a href="#shred"><span class="n">05</span>Shred</a>
+      <a href="#assistant"><span class="n">06</span>Assistant and Activity</a>
+      <a href="#settings"><span class="n">07</span>Settings</a>
+      <a href="#trouble"><span class="n">08</span>Troubleshooting</a>
+      <a href="#limits"><span class="n">09</span>Limits</a>
+      <a href="#licenses"><span class="n">10</span>Licenses</a>
+    </nav>
+    <p class="rail-empty" id="toc-empty" hidden>No topic matches. Try another word.</p>
+  </div>
+  <p class="rail-foot">Your files, vaults and questions stay on this PC. AuraCrypt goes online only for updates, and only if you ask it to. This guide works offline.</p>
+</aside>
+
+<main id="content" tabindex="-1">
+<header class="page-head" id="top">
+  <p class="eyebrow"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><path d="M8 82 43 16h19L27 82Z"/><path d="M63 28 92 82H72l-7.5-14H42Z"/></g></svg>AuraCrypt for Windows · User guide</p>
+  <h1>Keep files private on this PC. <span>Vaults, encrypted copies and shredding.</span></h1>
+  <p class="lead">A vault is one encrypted file that opens as drive V:. File tools make encrypted copies of single files. Both use AES-256 and run entirely on your computer.</p>
+  <nav class="quick" aria-label="First steps">
+    <a href="#files"><strong>1. Create your file key</strong><small>Every encrypted file needs it. Windows protects it for your account.</small><span class="go">Encrypt and decrypt →</span></a>
+    <a href="#backup"><strong>2. Back up the key</strong><small>So a Windows reinstall or a new PC can't lock you out.</small><span class="go">File key backup →</span></a>
+    <a href="#vaults"><strong>3. Create a vault</strong><small>One encrypted file that opens as a drive while you work.</small><span class="go">Vaults →</span></a>
+  </nav>
+  <p class="callout bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 22 21H2Z"/><path d="M12 10v5M12 18v.2"/></svg><span><strong>Write down your passwords.</strong> Vault passwords and backup passwords can't be reset or recovered by anyone, AuraCrypt included. Lose one, and the files it protects are gone.</span></p>
+</header>
+
+<section id="start" aria-labelledby="start-h">
+  <div class="sec-head"><span class="sec-n">01</span><div><h2 id="start-h">Getting started</h2></div><p class="sec-lead">AuraCrypt protects files in two ways. Pick the one that fits the job.</p></div>
+  <div class="sec-body">
+    <div class="pair">
+      <div><h3>Vaults</h3><p>A locked container that opens as drive V:. Best for folders you keep using: documents, photos, projects, even videos or games.</p></div>
+      <div><h3>Encrypt &amp; decrypt</h3><p>Encrypted copies of single files. Best for sending, archiving or storing a few files somewhere else.</p></div>
+    </div>
+    <h3>Find your way around</h3>
+    <p>The sidebar holds <span class="ui">Dashboard</span>, <span class="ui">Vaults</span>, <span class="ui">Encrypt &amp; decrypt</span> and <span class="ui">Shred</span>, then <span class="ui">Assistant</span>, <span class="ui">Activity</span> and <span class="ui">Settings</span>. The Dashboard shows the setup steps until they’re done.</p>
+    <p>The installer sets up everything AuraCrypt needs, including the WinFsp driver that lets a vault appear as a drive.</p>
+  </div>
+</section>
+
+<section id="vaults" aria-labelledby="vaults-h">
+  <div class="sec-head"><span class="sec-n">02</span><div><h2 id="vaults-h">Vaults</h2></div><p class="sec-lead">Create a vault once, then open it with its password whenever you need the files inside.</p></div>
+  <div class="sec-body">
+    <h3>Create a vault</h3>
+    <ol class="steps">
+      <li><span>Open <span class="ui">Vaults</span> and choose <span class="ui">Create vault</span>.</span></li>
+      <li><span>Pick <span class="ui">Standard</span> for one password and one set of files, or <span class="ui">Separate volumes</span> for two passwords and two separate sets.</span></li>
+      <li><span>Name it and choose a size from 1 to 500 GB. Disk space is used only as files are added.</span></li>
+      <li><span>Choose a password of at least 12 characters and type it again. Separate volumes need a second, different password. A copied vault file can be attacked offline, so longer is safer.</span></li>
+      <li><span>Review the summary and create it. By default, new vaults are saved in <span class="path">Documents\AuraCryptVaults</span>; you can change this folder in <span class="ui">Settings &gt; Storage</span>.</span></li>
+    </ol>
+
+    <h3>Open, use and lock a vault</h3>
+    <ol class="steps">
+      <li><span>Choose <span class="ui">Open vault</span> and enter the password. The vault opens as drive V:.</span></li>
+      <li><span>Choose <span class="ui">Show files</span>, then use the drive like any other: copy files in, open them, edit them.</span></li>
+      <li><span>When you're done, save your work and choose <span class="ui">Lock</span>. The files are encrypted again.</span></li>
+    </ol>
+    <p class="callout info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2" stroke-linecap="round"/></svg><span>Lock the vault before you copy, move, back up or delete the vault file itself. Closing the window keeps AuraCrypt and an open vault running in the tray, next to the clock. Right-click its icon to choose <span class="ui">Lock vault</span> or <span class="ui">Exit</span>. AuraCrypt also locks an open vault safely when you exit or sign out of Windows.</span></p>
+
+    <h3>Open a vault from another folder</h3>
+    <p>Choose <span class="ui">Open existing vault</span> and select the <span class="path">.vault</span> file. AuraCrypt remembers where it is. If you move it later, select it again from its new place.</p>
+
+    <h3>Separate volumes</h3>
+    <p>Each password opens its own set of files, and a quarter of the vault is reserved for the second set. The two sets stay apart, but that doesn't prove nobody can tell a second set exists. See <a href="#limits">Limits</a>.</p>
+
+    <h3>Delete a vault</h3>
+    <p>Lock it, choose <span class="ui">Delete vault</span>, check the path and size, and type the vault's exact name. The whole vault, both volumes included, goes to the Recycle Bin. It's gone for good once the Recycle Bin is emptied.</p>
+  </div>
+</section>
+
+<section id="files" aria-labelledby="files-h">
+  <div class="sec-head"><span class="sec-n">03</span><div><h2 id="files-h">Encrypt and decrypt files</h2></div><p class="sec-lead">File tools use a file key that Windows protects for your account. It's separate from vault passwords.</p></div>
+  <div class="sec-body">
+    <h3>First time: create your file key</h3>
+    <p>Choose <span class="ui">Create file key</span> on the Dashboard, or in <span class="ui">Settings</span> → <span class="ui">Security</span>. Then <a href="#backup">back it up</a> straight away: without the key, encrypted files can't be opened.</p>
+
+    <h3>Encrypt or decrypt</h3>
+    <ol class="steps">
+      <li><span>Open <span class="ui">Encrypt &amp; decrypt</span> and choose <span class="ui">Encrypt</span> or <span class="ui">Decrypt</span> at the top.</span></li>
+      <li><span>Choose <span class="ui">Add files</span>, or drag files onto the window.</span></li>
+      <li><span>Check the queue, then run it. Encrypted copies get a random name ending in <span class="path">.AuraCrypt</span> and are saved next to the originals. Decrypted files get their original names back.</span></li>
+      <li><span>Choose <span class="ui">Show in folder</span> on a result to find it.</span></li>
+    </ol>
+    <dl class="facts">
+      <div><dt>Saved to</dt><dd>Same folder as the original</dd></div>
+      <div><dt>Existing files</dt><dd>Never overwritten; a number is added</dd></div>
+      <div><dt>Originals</dt><dd>Kept, unless <span class="ui">Keep originals</span> is off</dd></div>
+    </dl>
+    <ul class="bullets" style="margin-top:20px">
+      <li>With <span class="ui">Keep originals</span> off, originals go to the Recycle Bin after a successful run. Keep them until you've checked the output.</li>
+      <li>Files in Windows, Program Files and app folders, and vault or key files, are refused for your protection.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="backup" aria-labelledby="backup-h">
+  <div class="sec-head"><span class="sec-n">04</span><div><h2 id="backup-h">Back up your file key</h2></div><p class="sec-lead">The file key is tied to this Windows account. Reinstalling Windows, changing accounts or moving to a new PC needs a backup.</p></div>
+  <div class="sec-body">
+    <h3>Make a backup</h3>
+    <ol class="steps">
+      <li><span>Go to <span class="ui">Settings</span> → <span class="ui">Security</span> and choose <span class="ui">Back up file key</span>.</span></li>
+      <li><span>Choose a backup password of at least 12 characters and type it again. Once the backup leaves this PC, this password is its only protection.</span></li>
+      <li><span>Save the <span class="path">.acbackup</span> file away from your encrypted files, on a USB drive for example.</span></li>
+    </ol>
+    <h3>Restore on a new PC or account</h3>
+    <ol class="steps">
+      <li><span>Install AuraCrypt, go to <span class="ui">Settings</span> → <span class="ui">Security</span> and choose <span class="ui">Restore file key</span>.</span></li>
+      <li><span>Select the backup and enter its password.</span></li>
+      <li><span>Decrypt one file you know, to check that it worked.</span></li>
+    </ol>
+    <p class="callout warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 22 21H2Z"/><path d="M12 10v5M12 18v.2"/></svg><span><strong>Restoring replaces the current file key.</strong> Back up the current one first if files were encrypted with it. A file key backup doesn't recover vault passwords.</span></p>
+  </div>
+</section>
+
+<section id="shred" aria-labelledby="shred-h">
+  <div class="sec-head"><span class="sec-n">05</span><div><h2 id="shred-h">Shred files</h2></div><p class="sec-lead">Shredding overwrites files before deleting them, so they're harder to recover. It skips the Recycle Bin.</p></div>
+  <div class="sec-body">
+    <ol class="steps">
+      <li><span>Open <span class="ui">Shred</span> and choose <span class="ui">Add files</span>. Folders aren't shredded.</span></li>
+      <li><span>Pick a method: 3 passes (recommended) or 7 passes, which is slower on large files.</span></li>
+      <li><span>Choose <span class="ui">Review and shred</span>, check the names and paths, and type SHRED to confirm.</span></li>
+    </ol>
+    <p class="callout warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 22 21H2Z"/><path d="M12 10v5M12 18v.2"/></svg><span><strong>Shredding can't be undone.</strong> On SSDs, and for files that also live in backups, snapshots or cloud sync, some copies may survive. For those, encrypt first and keep only the encrypted copy.</span></p>
+  </div>
+</section>
+
+<section id="assistant" aria-labelledby="assistant-h">
+  <div class="sec-head"><span class="sec-n">06</span><div><h2 id="assistant-h">Assistant and Activity</h2></div><p class="sec-lead">Help inside the app, and a record of what ran.</p></div>
+  <div class="sec-body">
+    <h3>Assistant</h3>
+    <ul class="bullets">
+      <li>Ask in your own words, such as “I forgot my vault password” or “how do I open my vault”. Small typos are fine, and the suggested questions are a quick start.</li>
+      <li>It explains steps and can open the right page. It can't see your files or change anything.</li>
+      <li>Chats clear when you exit AuraCrypt. A question you were writing can be saved as a draft when you switch chats, up to 30 drafts. <span class="ui">Quick guides</span> work without the assistant.</li>
+      <li>Never type passwords into it.</li>
+    </ul>
+    <h3>Activity</h3>
+    <p>Lists every encryption, decryption and shredding run with its result and time, so you can spot anything that needs attention. File names and paths are never recorded.</p>
+  </div>
+</section>
+
+<section id="settings" aria-labelledby="settings-h">
+  <div class="sec-head"><span class="sec-n">07</span><div><h2 id="settings-h">Settings</h2></div><p class="sec-lead">Four pages: General, Storage, Security and About.</p></div>
+  <div class="sec-body">
+    <dl class="facts">
+      <div><dt>General</dt><dd>Appearance, file handling, updates</dd></div>
+      <div><dt>Storage</dt><dd>Default vault folder, moving a vault</dd></div>
+      <div><dt>Security</dt><dd>File key: create, back up, restore</dd></div>
+      <div><dt>About</dt><dd>Version, this guide, licenses</dd></div>
+    </dl>
+    <h3>Updates</h3>
+    <ul class="bullets">
+      <li>Update checks are off until you turn on <span class="ui">Check for updates</span>. AuraCrypt then looks for a newer version once, each time it starts. <span class="ui">Check now</span> checks a single time.</li>
+      <li>The check and the download come from GitHub, which sees your internet address, as any website does. Nothing about your files or vaults is sent.</li>
+      <li>Nothing is downloaded until you choose <span class="ui">Update and restart</span>. AuraCrypt refuses an update that isn't signed with its own key, locks an open vault, installs and opens again. If a file in the vault is still open in another program, the update stops and tells you. Vaults, your file key and settings stay as they are.</li>
+    </ul>
+    <h3>Move a vault</h3>
+    <ol class="steps">
+      <li><span>Lock the vault. Windows keeps an open container locked.</span></li>
+      <li><span>Move the <span class="path">.vault</span> file with File Explorer to its new folder or drive.</span></li>
+      <li><span>Choose <span class="ui">Open existing vault</span> and pick the moved file.</span></li>
+    </ol>
+    <p class="callout info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 19h10.5a4 4 0 0 0 .4-7.98A6 6 0 0 0 6.3 10.1 4.5 4.5 0 0 0 7 19z"/></svg><span><strong>Lock a vault before you copy or sync it.</strong> OneDrive and similar services can upload a container while it's open, or keep older copies of it. Check your provider's version-history settings.</span></p>
+  </div>
+</section>
+
+<section id="trouble" aria-labelledby="trouble-h">
+  <div class="sec-head"><span class="sec-n">08</span><div><h2 id="trouble-h">Troubleshooting</h2></div><p class="sec-lead">Common problems and what to do about them.</p></div>
+  <div class="sec-body">
+    <details><summary>The vault won't open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p>Check Caps Lock and the keyboard language, then try the password again. For separate volumes, each password opens its own volume. Make sure no other drive is using V:. If the vault file may be damaged, work from a backup copy.</p></details>
+    <details><summary>A file won't decrypt<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p>It was probably encrypted with a different file key. Restore the backup of the key that encrypted it; a newly created key can't open older files. The encrypted file is kept when decryption fails.</p></details>
+    <details><summary>“Engine offline” appears<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p>Right-click the AuraCrypt icon next to the clock, choose <span class="ui">Exit</span>, then open AuraCrypt again. If it keeps happening, run the installer again and choose Repair. Your vaults and file key aren't touched.</p></details>
+    <details><summary>A file was refused or an output is missing<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p>Check that the file still exists and that the drive has free space. If you changed the file after adding it, remove it and add it again. System and app folders, vault files and key files are always refused.</p></details>
+    <details><summary>Reporting a problem<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p>Choose Copy version info in Settings → About, then note what you did and the exact message. Never share passwords, key backups or private files.</p></details>
+  </div>
+</section>
+
+<section id="limits" aria-labelledby="limits-h">
+  <div class="sec-head"><span class="sec-n">09</span><div><h2 id="limits-h">What AuraCrypt can't do</h2></div><p class="sec-lead">Known limits, so you can plan around them.</p></div>
+  <div class="sec-body">
+    <ul class="bullets">
+      <li>No password reset. A lost password means lost files.</li>
+      <li>Separate volumes keep two sets of files apart. They don't prove that a second set doesn't exist.</li>
+      <li>While a vault is open, its files are readable by anyone using this PC. Lock it when you step away.</li>
+      <li>OneDrive and other sync or backup tools may copy files before you encrypt them. Check their settings.</li>
+      <li>Shredding can't guarantee removal from SSDs, snapshots or backups.</li>
+      <li>When Windows hibernates, it saves memory to disk, including an open vault's key. Lock vaults before hibernating, or turn hibernation off.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="licenses" aria-labelledby="licenses-h">
+  <div class="sec-head"><span class="sec-n">10</span><div><h2 id="licenses-h">Licenses</h2></div><p class="sec-lead">AuraCrypt is free software under the GNU General Public License, version 3 or later.</p></div>
+  <div class="sec-body">
+    <p>The full text is in the LICENSE file installed with AuraCrypt. It includes WinFsp, Windows File System Proxy, © Bill Zissimopoulos: <a href="https://github.com/winfsp/winfsp">github.com/winfsp/winfsp</a>. The Geist typeface is used under the SIL Open Font License.</p>
+  </div>
+</section>
+
+<footer>Your version is shown in AuraCrypt under Settings → About.</footer>
+</main>
+</div>
+<script>
+// Highlight the section in view and filter the contents. Works offline; no external code.
+(() => {
+  const links = [...document.querySelectorAll("#toc a")];
+  const sections = links.map(link => document.querySelector(link.getAttribute("href")));
+  const mark = id => links.forEach(link => link.setAttribute("aria-current", String(link.getAttribute("href") === "#" + id)));
+  const seen = new Map();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => seen.set(entry.target.id, entry.isIntersecting));
+    const first = sections.find(section => !section.hidden && seen.get(section.id));
+    mark(first ? first.id : window.scrollY < 200 ? sections[0].id : "");
+  }, { rootMargin: "-20% 0px -60% 0px" });
+  sections.forEach(section => observer.observe(section));
+
+  const input = document.getElementById("filter"), empty = document.getElementById("toc-empty");
+  input.addEventListener("input", () => {
+    const query = input.value.trim().toLowerCase();
+    let shown = 0;
+    sections.forEach((section, index) => {
+      const match = !query || section.textContent.toLowerCase().includes(query);
+      section.hidden = !match; links[index].hidden = !match;
+      if (match) shown++;
+    });
+    empty.hidden = shown > 0;
+  });
+})();
+</script>
+</body>
+</html>

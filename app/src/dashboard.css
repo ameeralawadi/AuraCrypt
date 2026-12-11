@@ -1,0 +1,453 @@
+/* Dashboard page styles. Every colour comes from a theme token. */
+
+.dash {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.dash-header {
+  margin-bottom: 0;
+}
+.dash-title-sub {
+  color: var(--tx3);
+}
+.dash-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.dash-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.dash-drop {
+  flex: 2 1 440px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--s1);
+}
+.dash-drop-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  background: var(--s2);
+  color: var(--tx);
+}
+.dash-drop-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dash-drop-copy h2 {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.dash-drop-copy p {
+  max-width: 540px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--tx2);
+}
+.dash-mono {
+  font-family: "Geist Mono", monospace;
+  color: var(--tx);
+}
+.dash-drop-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.dash-drop-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--tx3);
+}
+
+.dash-card {
+  position: relative;
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--s1);
+}
+.dash-setup {
+  padding: 28px;
+}
+.dash-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dash-card-head h2 {
+  font-size: 16px;
+  font-weight: 500;
+}
+.dash-count {
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--tx3);
+}
+
+.dash-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--s2);
+  overflow: hidden;
+}
+.dash-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--pri);
+}
+
+.dash-checklist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.dash-check {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.dash-check:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.dash-check-mark {
+  flex: 0 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  border: 1.5px solid var(--line2);
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+.dash-check.is-active .dash-check-mark {
+  border-color: var(--pri);
+}
+.dash-check.is-active .dash-check-mark span {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--pri);
+}
+.dash-check-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dash-check-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tx2);
+}
+.dash-check.is-active .dash-check-title {
+  color: var(--tx);
+}
+.dash-check-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--tx3);
+}
+.dash-check.is-active .dash-check-desc {
+  color: var(--tx2);
+}
+.dash-check-cta {
+  align-self: flex-start;
+  height: 36px;
+  margin-top: 4px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.dash-vault-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+.dash-vault-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.dash-vault-icon {
+  flex: 0 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  border: 1px solid var(--line2);
+  border-radius: 7px;
+  background: var(--s2);
+  color: var(--tx2);
+}
+.dash-vault-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dash-vault-name {
+  font-size: 14px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dash-vault-meta {
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--tx3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dash-vault-open {
+  flex: 0 0 auto;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.dash-note {
+  margin: auto 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--tx3);
+}
+
+.dash-open {
+  border-top: 2px solid var(--ok);
+}
+.dash-open-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dash-open-head h2 {
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dash-usage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dash-usage-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dash-usage-figure {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.dash-usage-figure small {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--tx3);
+}
+.dash-usage-pct {
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--tx2);
+}
+.dash-meter {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--s2);
+  overflow: hidden;
+}
+.dash-meter > span {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+}
+.dash-metrics {
+  margin: 0;
+  display: flex;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.dash-metric {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.dash-metric dt {
+  font-size: 12px;
+  color: var(--tx3);
+}
+.dash-metric dd {
+  margin: 0;
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dash-open-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+.dash-open-actions .button {
+  height: 40px;
+}
+.dash-open-actions .button-show {
+  flex: 1 1 auto;
+}
+.dash-open-actions .button.primary {
+  flex: 0 0 auto;
+}
+
+.dash-activity {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dash-activity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.dash-activity-head h2 {
+  font-size: 16px;
+  font-weight: 500;
+}
+.dash-activity-meta {
+  margin-left: 6px;
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--tx3);
+}
+.dash-view-all {
+  min-height: 44px;
+}
+.dash-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: center;
+}
+.dash-empty-title {
+  font-size: 15px;
+  font-weight: 500;
+}
+.dash-empty-body {
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--tx2);
+}
+
+.dash-op {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.dash-op-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--s2);
+  color: var(--tx2);
+}
+.dash-files {
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--tx2);
+}
+.dash-time {
+  color: var(--tx2);
+}
+.dash-dot-warn {
+  background: var(--warn);
+}
+.dash-tool-link {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--tx);
+  text-decoration: none;
+}
+.dash-tool-link:hover {
+  color: var(--tx);
+  text-decoration: underline;
+  text-decoration-color: var(--ul);
+  text-underline-offset: 4px;
+}
+
+.dash-recovery {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.dash-recovery-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (max-width: 800px) {
+  .dash {
+    gap: 28px;
+  }
+}

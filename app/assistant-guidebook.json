@@ -1,0 +1,224 @@
+[
+  {
+    "id": "encrypt_files",
+    "title": "Encrypt files",
+    "title_ar": "تشفير الملفات",
+    "page": "encrypt",
+    "action": { "page": "encrypt", "label": "Open Encrypt", "label_ar": "افتح Encrypt" },
+    "text": "To encrypt files:\n1. Open Settings > Security and create or restore your file key. Save an encrypted key backup before relying on it.\n2. Open Encrypt in the sidebar and choose Add files, or drag files into the selection area.\n3. Review the destination and the Keep original files setting, then choose Encrypt files.\n4. Review the results and use Show in folder to find the output. Encrypted copies are saved beside each source with a random .AuraCrypt filename; the original name is protected inside. Existing output files are never overwritten.",
+    "text_ar": "لتشفير الملفات:\n1. افتح Settings > Security وأنشئ مفتاح الملفات أو استعده. احفظ نسخة احتياطية مشفرة من المفتاح قبل الاعتماد عليه.\n2. افتح Encrypt من الشريط الجانبي واختر Add files، أو اسحب الملفات إلى منطقة الاختيار.\n3. راجع مكان الحفظ وخيار Keep original files، ثم اختر Encrypt files.\n4. راجع النتائج واستخدم Show in folder للوصول إلى الملف الناتج. تُحفظ النسخ المشفرة بجانب كل ملف أصلي باسم عشوائي ينتهي بـ ‎.AuraCrypt‎، والاسم الأصلي محفوظ داخلها. لا تُستبدل أي ملفات موجودة مسبقًا."
+  },
+  {
+    "id": "decrypt_files",
+    "title": "Decrypt files",
+    "title_ar": "فك تشفير الملفات",
+    "page": "decrypt",
+    "action": { "page": "decrypt", "label": "Open Decrypt", "label_ar": "افتح Decrypt" },
+    "text": "To decrypt files:\n1. Make sure Settings > Security has the same file key used for encryption. Restore its encrypted backup if necessary; creating a new key cannot recover files made with another key.\n2. Open Decrypt and add the .AuraCrypt files.\n3. Review the originals setting and choose Decrypt files.\n4. Review the results and choose Show in folder. The recovered file is saved beside the encrypted file with its original name. A suffix prevents overwriting an existing file.",
+    "text_ar": "لفك تشفير الملفات:\n1. تأكد أن Settings > Security يحتوي على نفس مفتاح الملفات الذي استُخدم في التشفير. استعد نسخته الاحتياطية المشفرة عند الحاجة؛ إنشاء مفتاح جديد لا يفتح ملفات شُفّرت بمفتاح آخر.\n2. افتح Decrypt وأضف ملفات ‎.AuraCrypt‎.\n3. راجع خيار الملفات الأصلية واختر Decrypt files.\n4. راجع النتائج واختر Show in folder. يُحفظ الملف المستعاد بجانب الملف المشفر باسمه الأصلي، وتُضاف لاحقة رقمية إذا كان الاسم مستخدمًا حتى لا يُستبدل أي ملف."
+  },
+  {
+    "id": "create_file_key",
+    "title": "Set up the file key",
+    "title_ar": "إعداد مفتاح الملفات",
+    "page": "settings",
+    "action": { "page": "settings", "section": "security", "label": "Open Security settings", "label_ar": "افتح إعدادات Security" },
+    "text": "Open Settings > Security > File key & recovery. Choose Create file key for a new setup, or Restore file key if you already have a key backup. Verify the key, then save an encrypted backup right away. File encryption depends on this key; vault containers use their own passwords instead.",
+    "text_ar": "افتح Settings > Security > File key & recovery. اختر Create file key لإعداد جديد، أو Restore file key إذا كانت لديك نسخة احتياطية من مفتاح سابق. تحقّق من المفتاح، ثم احفظ نسخة احتياطية مشفرة فورًا. تشفير الملفات يعتمد على هذا المفتاح، أما الخزنات فلها كلمات مرور خاصة بها."
+  },
+  {
+    "id": "backup_file_key",
+    "title": "Back up the file key",
+    "title_ar": "نسخ مفتاح الملفات احتياطيًا",
+    "page": "settings",
+    "action": { "page": "settings", "section": "security", "label": "Open Security settings", "label_ar": "افتح إعدادات Security" },
+    "text": "Open Settings > Security and choose Back up file key. Choose a backup password of at least 12 characters, confirm it and select a new .acbackup destination. Once the backup leaves this PC, its password is its only protection, so keep it safe. This backup protects access to file encryption; it does not reset or recover vault passwords.",
+    "text_ar": "افتح Settings > Security واختر Back up file key. اختر كلمة مرور للنسخة الاحتياطية لا تقل عن 12 حرفًا، وأكّدها، ثم اختر مكانًا جديدًا لملف ‎.acbackup‎. بعد خروج النسخة من هذا الجهاز تصبح كلمة مرورها هي الحماية الوحيدة لها، فاحفظها جيدًا. هذه النسخة تحمي الوصول إلى تشفير الملفات فقط، ولا تعيد تعيين كلمات مرور الخزنات ولا تستعيدها."
+  },
+  {
+    "id": "restore_file_key",
+    "title": "Restore the file key",
+    "title_ar": "استعادة مفتاح الملفات",
+    "page": "settings",
+    "action": { "page": "settings", "section": "security", "label": "Open Security settings", "label_ar": "افتح إعدادات Security" },
+    "text": "Open Settings > Security > Restore file key. Back up your current key first if you have files encrypted with it, confirm the replacement review, enter the backup password and select the encrypted .acbackup file. After restoration, verify the key and decrypt a known sample. A file-key backup cannot recover a vault password.",
+    "text_ar": "افتح Settings > Security > Restore file key. إذا كانت لديك ملفات مشفرة بالمفتاح الحالي فانسخه احتياطيًا أولًا، ثم أكّد مراجعة الاستبدال، وأدخل كلمة مرور النسخة الاحتياطية واختر ملف ‎.acbackup‎ المشفر. بعد الاستعادة تحقّق من المفتاح وجرّب فك تشفير ملف تعرفه. نسخة مفتاح الملفات لا تستعيد كلمة مرور أي خزنة."
+  },
+  {
+    "id": "create_standard_vault",
+    "title": "Create a standard vault",
+    "title_ar": "إنشاء خزنة عادية",
+    "page": "vault",
+    "action": { "page": "vault", "label": "Open Vault", "label_ar": "افتح Vault" },
+    "text": "Open Vault and choose Create vault. Select Standard vault, then enter a name and capacity. Review the destination shown by the wizard. Enter and confirm a password of at least 12 characters, acknowledge the recovery limit, then review and create. The container grows on demand up to its selected capacity. Keep the password and an independent backup of the closed container safe.",
+    "text_ar": "افتح Vault واختر Create vault. اختر Standard vault، ثم أدخل اسمًا وسعة. راجع مكان الحفظ الذي يعرضه المعالج. أدخل كلمة مرور لا تقل عن 12 حرفًا وأكّدها، ووافق على تنبيه عدم إمكانية الاستعادة، ثم راجع وأنشئ الخزنة. يكبر حجم الحاوية حسب الحاجة حتى السعة التي اخترتها. احفظ كلمة المرور ونسخة احتياطية مستقلة من الخزنة وهي مغلقة في مكان آمن."
+  },
+  {
+    "id": "create_separate_vault",
+    "title": "Create separate volumes",
+    "title_ar": "إنشاء خزنة بقسمين منفصلين",
+    "page": "vault",
+    "action": { "page": "vault", "label": "Open Vault", "label_ar": "افتح Vault" },
+    "text": "Choose Vault > Create vault > Separate volumes. Enter the container name and total capacity, then set two different passwords of at least 12 characters each and confirm each. The primary volume receives approximately three quarters of the container and the second volume one quarter, with small metadata reservations. Review the allocation before creating it. Either password opens only its matching file set. Separate access is not a guarantee of forensic deniability.",
+    "text_ar": "اختر Vault > Create vault > Separate volumes. أدخل اسم الحاوية وسعتها الكلية، ثم عيّن كلمتي مرور مختلفتين لا تقل كل منهما عن 12 حرفًا وأكّد كلًا منهما. يحصل القسم الأساسي على نحو ثلاثة أرباع الحاوية، والقسم الثاني على الربع، مع مساحة صغيرة للبيانات الوصفية. راجع التوزيع قبل الإنشاء. كل كلمة مرور تفتح مجموعة ملفاتها فقط. الفصل بين القسمين لا يضمن إخفاء وجود القسم الثاني عن الفحص الجنائي."
+  },
+  {
+    "id": "open_vault",
+    "title": "Open a vault",
+    "title_ar": "فتح خزنة",
+    "page": "vault",
+    "action": { "page": "vault", "label": "Open Vault", "label_ar": "افتح Vault" },
+    "text": "Open Vault and choose Open vault on the container you want. Enter its password. For a separate-volume container, either password selects its own file set. The open volume appears as V:. Only one volume can be open at a time. For an existing container missing from the list, choose Open existing vault and select its .vault file first.",
+    "text_ar": "افتح Vault واختر Open vault على الحاوية التي تريدها، ثم أدخل كلمة مرورها. في الخزنة ذات القسمين، كل كلمة مرور تفتح مجموعة ملفاتها الخاصة. يظهر القسم المفتوح كمحرك V:‎. يمكن فتح قسم واحد فقط في كل مرة. إذا لم تظهر الحاوية في القائمة، اختر Open existing vault وحدد ملف ‎.vault‎ الخاص بها أولًا."
+  },
+  {
+    "id": "files_in_vault",
+    "title": "Add and open files inside a vault",
+    "title_ar": "إضافة الملفات وفتحها داخل الخزنة",
+    "page": "vault",
+    "action": { "page": "vault", "label": "Open Vault", "label_ar": "افتح Vault" },
+    "text": "Open the vault with the password for the file set you want. Choose Show files in Explorer on Dashboard, or open V: in File Explorer. Copy or move documents, pictures, audio, video and other files into V:, then open them with an appropriate application. A vault password is sufficient for the mounted volume; the separate file-encryption key is not required. Choose Close vault when finished so pending changes are saved.",
+    "text_ar": "افتح الخزنة بكلمة مرور مجموعة الملفات التي تريدها. اختر Show files in Explorer من Dashboard، أو افتح المحرك V:‎ في مستكشف الملفات. انسخ أو انقل المستندات والصور والصوت والفيديو وغيرها إلى V:‎، ثم افتحها بالتطبيق المناسب. كلمة مرور الخزنة تكفي للقسم المفتوح، ولا تحتاج مفتاح تشفير الملفات. اختر Close vault عند الانتهاء حتى تُحفظ التغييرات."
+  },
+  {
+    "id": "find_vault_files",
+    "title": "Find files in a vault",
+    "title_ar": "العثور على الملفات داخل الخزنة",
+    "page": "vault",
+    "action": { "page": "vault", "label": "Open Vault", "label_ar": "افتح Vault" },
+    "text": "A closed .vault container is encrypted storage, not an ordinary folder. Open it in Vault, then choose Show files in Explorer or open V:. If you see a different file set in a separate-volume container, close the current volume and open with the other password. Only the currently open volume's files and usage are shown. Closing the volume hides V: without deleting the stored files.",
+    "text_ar": "حاوية ‎.vault‎ المغلقة تخزين مشفر وليست مجلدًا عاديًا. افتحها من Vault، ثم اختر Show files in Explorer أو افتح V:‎. إذا ظهرت مجموعة ملفات مختلفة في خزنة ذات قسمين، فأغلق القسم الحالي وافتحها بكلمة المرور الأخرى. تظهر فقط ملفات القسم المفتوح حاليًا ومساحته. إغلاق القسم يُخفي V:‎ دون حذف الملفات المخزنة."
+  },
+  {
+    "id": "close_vault",
+    "title": "Close a vault safely",
+    "title_ar": "إغلاق الخزنة بأمان",
+    "page": "vault",
+    "action": { "page": "vault", "label": "Open Vault", "label_ar": "افتح Vault" },
+    "text": "Save and close files in other applications, then choose Close vault in AuraCrypt. Wait for the successful close message. If AuraCrypt reports a storage error or paused vault, keep the app running, check the storage connection and retry Close vault. Avoid forcing the app or native engine to stop while changes are pending. Close a vault before moving, copying or synchronizing its container.",
+    "text_ar": "احفظ الملفات المفتوحة في التطبيقات الأخرى وأغلقها، ثم اختر Close vault في AuraCrypt وانتظر رسالة الإغلاق الناجح. إذا أبلغ AuraCrypt عن خطأ في التخزين أو عن خزنة متوقفة مؤقتًا، فأبقِ التطبيق مفتوحًا وتحقق من اتصال وحدة التخزين ثم أعد المحاولة. تجنّب إيقاف التطبيق أو المحرك بالقوة أثناء وجود تغييرات لم تُحفظ. أغلق الخزنة قبل نقل حاويتها أو نسخها أو مزامنتها."
+  },
+  {
+    "id": "delete_vault",
+    "title": "Delete a vault",
+    "title_ar": "حذف خزنة",
+    "page": "vault",
+    "action": { "page": "vault", "label": "Open Vault", "label_ar": "افتح Vault" },
+    "text": "Close the vault first. On its Vault card choose Delete, review the exact container and type its exact name to confirm. AuraCrypt sends the confirmed container to the Windows Recycle Bin. It refuses mounted or changed containers and does not silently fall back to permanent deletion. If Windows rejects recycling, check its message and keep a backup before making any separate cleanup decision.",
+    "text_ar": "أغلق الخزنة أولًا. من بطاقتها في Vault اختر Delete، وراجع الحاوية بدقة، ثم اكتب اسمها كما هو للتأكيد. يرسل AuraCrypt الحاوية المؤكدة إلى سلة محذوفات Windows. يرفض حذف الخزنات المفتوحة أو التي تغيّرت، ولا يلجأ أبدًا إلى الحذف النهائي دون علمك. إذا رفض Windows نقلها إلى السلة، فاقرأ رسالته واحتفظ بنسخة احتياطية قبل أي قرار تنظيف آخر."
+  },
+  {
+    "id": "vault_password_recovery",
+    "title": "Vault password recovery",
+    "title_ar": "استعادة كلمة مرور الخزنة",
+    "page": "vault",
+    "action": { "page": "vault", "label": "Open Vault", "label_ar": "افتح Vault" },
+    "text": "AuraCrypt cannot reset or recover a lost vault password. File-key backups do not unlock vault containers. Use a saved password record or an independent backup for which you still know the password. A separate-volume container has different passwords for different file sets. Password strength feedback is guidance; it does not change an existing password or the encrypted data.",
+    "text_ar": "لا يستطيع AuraCrypt إعادة تعيين كلمة مرور خزنة مفقودة أو استعادتها. نسخ مفتاح الملفات الاحتياطية لا تفتح الخزنات. استخدم كلمة مرور محفوظة لديك، أو نسخة احتياطية من الخزنة ما زلت تعرف كلمة مرورها. الخزنة ذات القسمين لها كلمتا مرور مختلفتان لمجموعتين مختلفتين من الملفات. مؤشر قوة كلمة المرور مجرد إرشاد، ولا يغيّر كلمة مرور موجودة ولا البيانات المشفرة."
+  },
+  {
+    "id": "keep_originals",
+    "title": "Keep original files",
+    "title_ar": "الاحتفاظ بالملفات الأصلية",
+    "page": "settings",
+    "action": { "page": "settings", "section": "general", "label": "Open General settings", "label_ar": "افتح إعدادات General" },
+    "text": "Open Settings > General > File preferences and use Keep original files. It is on by default. Keeping originals is recommended until you have checked the output and saved a backup. When off, successful file encryption or decryption moves the reviewed source to the Recycle Bin only after output checks succeed. Processing failures do not retire originals. Review any results warning about the source or temporary files. This preference does not control ordinary Explorer copying inside a vault or the shredding tool.",
+    "text_ar": "افتح Settings > General > File preferences واستخدم خيار Keep original files، وهو مفعّل افتراضيًا. يُنصح بالاحتفاظ بالأصول حتى تتحقق من الناتج وتحفظ نسخة احتياطية. عند إيقافه، ينقل التشفير أو فك التشفير الناجح الملف الأصلي إلى سلة المحذوفات فقط بعد نجاح فحص الناتج. فشل العملية لا يمس الملفات الأصلية. راجع أي تحذير في النتائج يخص الملف الأصلي أو الملفات المؤقتة. هذا الخيار لا يتحكم في النسخ العادي داخل الخزنة ولا في أداة التمزيق."
+  },
+  {
+    "id": "shredding",
+    "title": "Shred files",
+    "title_ar": "تمزيق الملفات",
+    "page": "shredding",
+    "action": { "page": "shredding", "label": "Open Shredding", "label_ar": "افتح Shredding" },
+    "text": "Open Shredding and add only the files you intend to remove. Three-pass overwrite is the default; seven-pass overwrite is optional. Choose Review shredding, inspect the exact target names, paths, sizes and method, then type SHRED to enable the final action. This operation is irreversible and cannot guarantee erasure from SSD spare blocks, snapshots or backups. The vault Delete action instead uses the Recycle Bin.",
+    "text_ar": "افتح Shredding وأضف فقط الملفات التي تريد إزالتها. الكتابة فوق الملف ثلاث مرات هي الإعداد الافتراضي، وسبع مرات خيار إضافي. اختر Review shredding وراجع أسماء الملفات ومساراتها وأحجامها والطريقة بدقة، ثم اكتب SHRED لتفعيل الخطوة الأخيرة. لا يمكن التراجع عن هذه العملية، ولا تضمن المسح من الكتل الاحتياطية في أقراص SSD أو من اللقطات والنسخ الاحتياطية. أما حذف الخزنة فيستخدم سلة المحذوفات بدلًا من ذلك."
+  },
+  {
+    "id": "find_output",
+    "title": "Find encrypted or decrypted output",
+    "title_ar": "العثور على الملفات المشفرة أو المستعادة",
+    "page": "encrypt",
+    "action": { "page": "encrypt", "label": "Open Encrypt", "label_ar": "افتح Encrypt" },
+    "text": "File-tool outputs are saved beside their source files. Encrypted files have random .AuraCrypt names; decryption restores the protected original name, adding a suffix when needed to avoid overwriting. The tool's latest results remain available after clearing the selection. Use Show in folder next to the successful result. Failed processing does not mean an output was successfully created; review the result and any warnings.",
+    "text_ar": "تُحفظ نواتج أدوات الملفات بجانب الملفات الأصلية. للملفات المشفرة أسماء عشوائية تنتهي بـ ‎.AuraCrypt‎، وفك التشفير يعيد الاسم الأصلي المحفوظ مع إضافة لاحقة عند الحاجة حتى لا يُستبدل أي ملف. تبقى آخر نتائج الأداة ظاهرة حتى بعد مسح الاختيار. استخدم Show in folder بجانب النتيجة الناجحة. فشل العملية لا يعني أن ملفًا ناتجًا قد أُنشئ، فراجع النتيجة وأي تحذيرات."
+  },
+  {
+    "id": "desktop_pin",
+    "title": "Passwords in AuraCrypt",
+    "title_ar": "كلمات المرور في AuraCrypt",
+    "page": "settings",
+    "action": { "page": "settings", "section": "security", "label": "Open Security settings", "label_ar": "افتح إعدادات Security" },
+    "text": "AuraCrypt has no desktop PIN; your file key is protected by your Windows account. Each vault has its own password; separate volumes use two different passwords. An encrypted .acbackup has its own backup password. Use the credential requested by the current screen. Never send these credentials to the assistant.",
+    "text_ar": "لا يستخدم AuraCrypt رمز PIN؛ مفتاح الملفات محمي بحساب Windows الخاص بك. لكل خزنة كلمة مرور خاصة بها، والخزنة ذات القسمين لها كلمتا مرور مختلفتان. لملف ‎.acbackup‎ المشفر كلمة مرور خاصة به. استخدم بيانات الدخول التي تطلبها الشاشة الحالية، ولا ترسلها أبدًا إلى المساعد."
+  },
+  {
+    "id": "wrong_password",
+    "title": "A password or PIN is rejected",
+    "title_ar": "رفض كلمة المرور أو رمز PIN",
+    "page": "vault",
+    "action": { "page": "vault", "label": "Open Vault", "label_ar": "افتح Vault" },
+    "text": "Check which credential the screen requests: a vault password or an encrypted-backup password. Check Caps Lock and the keyboard language, and preserve exact characters and spaces. In a separate-volume container, either correct password opens only its matching files. For file decryption, confirm that the matching file key is present. Do not create a replacement key as a recovery method. If a vault cannot open, preserve the container and an independent copy before further recovery work.",
+    "text_ar": "تحقّق من نوع بيانات الدخول التي تطلبها الشاشة: كلمة مرور خزنة أو كلمة مرور نسخة احتياطية مشفرة. تأكد من زر Caps Lock ولغة لوحة المفاتيح، واكتب الأحرف والمسافات كما هي تمامًا. في الخزنة ذات القسمين تفتح كل كلمة مرور صحيحة ملفاتها فقط. لفك تشفير الملفات تأكد من وجود مفتاح الملفات المطابق. لا تُنشئ مفتاحًا جديدًا كوسيلة للاستعادة. إذا لم تُفتح الخزنة فاحتفظ بالحاوية وبنسخة مستقلة منها قبل أي محاولة أخرى."
+  },
+  {
+    "id": "backups",
+    "title": "Back up encrypted data",
+    "title_ar": "النسخ الاحتياطي للبيانات المشفرة",
+    "page": "vault",
+    "action": { "page": "vault", "label": "Open Vault", "label_ar": "افتح Vault" },
+    "text": "For a vault backup, close the volume successfully, then copy its .vault container to an independent location. Verify that you can open the backup and keep its password safe. For individually encrypted files, back up the encrypted files and the matching encrypted file-key backup, with the required passwords kept safely. Cloud synchronization, snapshots and backups can retain older copies; check their behavior before relying on removal.",
+    "text_ar": "لنسخ خزنة احتياطيًا، أغلق القسم بنجاح ثم انسخ حاوية ‎.vault‎ إلى مكان مستقل. تأكد أنك تستطيع فتح النسخة واحفظ كلمة مرورها جيدًا. أما الملفات المشفرة منفردة فانسخ الملفات المشفرة نفسها ومعها النسخة الاحتياطية المشفرة لمفتاح الملفات المطابق، واحفظ كلمات المرور اللازمة. المزامنة السحابية واللقطات والنسخ الاحتياطية قد تحتفظ بنسخ أقدم، فتحقّق من سلوكها قبل الاعتماد على الحذف."
+  },
+  {
+    "id": "appearance",
+    "title": "Change appearance",
+    "title_ar": "تغيير المظهر",
+    "page": "settings",
+    "action": { "page": "settings", "section": "general", "label": "Open General settings", "label_ar": "افتح إعدادات General" },
+    "text": "Open Settings > General > Appearance and choose Dark, Light or System. AuraCrypt uses the fixed green identity in both themes. File preferences are in the same General section; storage location and key/recovery settings have their own tabs.",
+    "text_ar": "افتح Settings > General > Appearance واختر Dark أو Light أو System. يستخدم AuraCrypt اللون الأخضر نفسه في المظهرين. تفضيلات الملفات في قسم General نفسه، أما مكان التخزين وإعدادات المفتاح والاستعادة فلكل منها تبويب خاص."
+  },
+  {
+    "id": "engine_connection",
+    "title": "Connection and storage errors",
+    "title_ar": "أخطاء الاتصال والتخزين",
+    "page": "settings",
+    "action": { "page": "settings", "section": "about", "label": "Open About", "label_ar": "افتح About" },
+    "text": "The sidebar shows the native encryption service's connection state. If it is offline, right-click the AuraCrypt icon near the clock, choose Exit and open the app again, then check Settings > About and the included guide for setup information such as WinFSP. If it keeps happening, run the installer again and choose Repair. If an open vault is paused with pending data, keep the app running and restore storage access before retrying Close vault. The assistant works offline and does not affect vault or file workflows.",
+    "text_ar": "يعرض الشريط الجانبي حالة اتصال خدمة التشفير. إذا كانت غير متصلة فانقر بزر الفأرة الأيمن على أيقونة AuraCrypt بجانب الساعة واختر Exit ثم افتح التطبيق من جديد، وبعدها راجع Settings > About والدليل المرفق لمعلومات الإعداد مثل WinFSP. إذا تكرر ذلك فشغّل برنامج التثبيت مرة أخرى واختر Repair. إذا توقفت خزنة مفتوحة مؤقتًا وفيها بيانات لم تُحفظ، فأبقِ التطبيق مفتوحًا وأعد الوصول إلى وحدة التخزين قبل إعادة محاولة Close vault. المساعد يعمل دون إنترنت ولا يؤثر على عمل الخزنات أو الملفات."
+  },
+  {
+    "id": "file_names",
+    "title": "File name protection",
+    "title_ar": "حماية أسماء الملفات",
+    "page": "encrypt",
+    "action": { "page": "encrypt", "label": "Open Encrypt", "label_ar": "افتح Encrypt" },
+    "text": "File encryption protects names and contents together. The encrypted copy gets a random .AuraCrypt name, and its original name is stored inside the encrypted file. Decryption restores that name with collision-safe suffixes when necessary. There is no separate File Names operation or sidebar page; use Encrypt or Decrypt.",
+    "text_ar": "تشفير الملفات يحمي الأسماء والمحتوى معًا. تحصل النسخة المشفرة على اسم عشوائي ينتهي بـ ‎.AuraCrypt‎، ويُحفظ الاسم الأصلي داخل الملف المشفر. فك التشفير يعيد ذلك الاسم مع لاحقة رقمية عند الحاجة حتى لا يتعارض مع ملف موجود. لا توجد عملية أو صفحة منفصلة لأسماء الملفات؛ استخدم Encrypt أو Decrypt."
+  },
+  {
+    "id": "privacy",
+    "title": "Assistant privacy and limits",
+    "title_ar": "خصوصية المساعد وحدوده",
+    "page": "ai_assistant",
+    "text": "The assistant runs entirely on this computer, using a small model trained for AuraCrypt. Nothing you type is sent over the internet.",
+    "text_ar": "المساعد يعمل بالكامل على هذا الجهاز، باستخدام نموذج صغير مدرّب لـ AuraCrypt. لا يُرسل أي شيء تكتبه عبر الإنترنت."
+  },
+  {
+    "id": "general_help",
+    "title": "AuraCrypt help",
+    "title_ar": "مساعدة AuraCrypt",
+    "page": "ai_assistant",
+    "text": "I can guide you through AuraCrypt's vaults, file encryption and decryption, file-key backup and recovery, the originals preference, shredding and settings. Tell me which task or screen you need help with. For the full guide, open Settings > About > Open user guide. Do not include passwords, PINs or private file contents.",
+    "text_ar": "أستطيع إرشادك في خزنات AuraCrypt، وتشفير الملفات وفك تشفيرها، والنسخ الاحتياطي لمفتاح الملفات واستعادته، وخيار الاحتفاظ بالأصول، والتمزيق، والإعدادات. أخبرني بالمهمة أو الشاشة التي تحتاج مساعدة فيها. للدليل الكامل افتح Settings > About > Open user guide. لا تكتب كلمات المرور أو رموز PIN أو محتوى ملفاتك الخاصة."
+  },
+  {
+    "id": "no_code",
+    "title": "App guidance only",
+    "title_ar": "إرشادات التطبيق فقط",
+    "page": "ai_assistant",
+    "text": "I can explain how to use AuraCrypt, but I do not provide source code, scripts or terminal commands. Describe the task you want to complete in the app, and I can point you to the relevant steps.",
+    "text_ar": "أستطيع شرح طريقة استخدام AuraCrypt، لكنني لا أقدم شيفرة برمجية أو سكربتات أو أوامر طرفية. صف المهمة التي تريد إنجازها في التطبيق، وسأرشدك إلى الخطوات المناسبة."
+  }
+]
