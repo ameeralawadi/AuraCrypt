@@ -19,7 +19,15 @@ public:
     std::function<void(const std::string& message)> onLog;
     std::function<void(bool success, const std::string& message)> onFinished;
 
+    // Encrypts or decrypts a file or folder in place: each input is removed after its output is written.
     void processTarget(const std::wstring& path, bool isEncrypt);
+
+    // Single-file jobs that never modify or remove the input. The output is created in folder without
+    // replacing any file; its path is returned. They throw on failure and leave no partial output.
+    std::filesystem::path encryptFileTo(const std::filesystem::path& input, const std::filesystem::path& folder);
+    std::filesystem::path decryptFileTo(const std::filesystem::path& input, const std::filesystem::path& folder);
+    // Decrypts in memory and returns the SHA-256 of the plaintext as hex; nothing is written to disk.
+    std::string plaintextSha256(const std::filesystem::path& input);
 
     // Set when a decrypt read a file older than format v3, which can't detect missing or reordered blocks.
     bool legacyFormatRead = false;
@@ -32,4 +40,6 @@ private:
 
     void processTargetInternal(const std::wstring& path, bool isEncrypt);
     bool processFile(const std::filesystem::path& path, bool isEncrypt);
+    std::filesystem::path transformFile(const std::filesystem::path& path, bool isEncrypt, const std::filesystem::path& folder,
+                                        bool consumeInput, std::string* plaintextHash);
 };

@@ -35,7 +35,6 @@ test("password-protected key backup restores decryption to a fresh key directory
       env,
       action: "encrypt",
       path: source,
-      temporaryRoot: folder,
     });
     const backup = path.join(folder, "recovery.acbackup"),
       password = Buffer.from("Long backup password 2026");
@@ -67,7 +66,6 @@ test("password-protected key backup restores decryption to a fresh key directory
       env: fresh,
       action: "decrypt",
       path: encrypted.output,
-      temporaryRoot: folder,
     });
     assert.equal(
       await fs.readFile(recovered.output, "utf8"),

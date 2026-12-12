@@ -266,7 +266,8 @@ function offline(message) {
   }
   deliver({ action: "backend_status", success: false, message });
 }
-// A crash can leave staged plaintext or key copies in %TEMP%. Jobs never run at startup (single instance),
+// Older versions staged plaintext copies in %TEMP%, and a crash could leave them there. File jobs no longer
+// use %TEMP%; this removes such leftovers. Jobs never run at startup (single instance),
 // and the age check keeps anything another process is still using.
 function removeStaleStaging() {
   const root = require("os").tmpdir(), cutoff = Date.now() - 60 * 60 * 1000;

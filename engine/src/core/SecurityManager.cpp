@@ -101,7 +101,7 @@ Transaction decode(const std::vector<unsigned char>& bytes){
 }
 }
 
-// A lease covers the whole SecurityManager lifetime, including a native --file-job.
+// A lease covers the whole SecurityManager lifetime, including a native --file-job-v2.
 // Windows releases the lock if the process exits. All cooperating key operations use it.
 struct SecurityManager::KeyStoreLease {
     Handle file;OVERLAPPED overlap{};

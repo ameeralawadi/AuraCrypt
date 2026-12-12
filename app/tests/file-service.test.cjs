@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
+const os = require("node:os");
 const crypto = require("node:crypto");
 const { runFileOperation } = require("../file-service.cjs");
 const { fromStat } = require("../file-identity.cjs");
@@ -41,7 +42,6 @@ test("encrypt/decrypt preserves originals and restores the original Unicode file
     const options = {
       backendPath,
       env: { ...process.env, AURACRYPT_FILE_KEY_DIR: path.join(folder, "key") },
-      temporaryRoot: folder,
     };
     const encrypted = await runFileOperation({
       ...options,
@@ -67,17 +67,25 @@ function fileOptions(folder) {
   return {
     backendPath,
     env: { ...process.env, AURACRYPT_FILE_KEY_DIR: path.join(folder, "key") },
-    temporaryRoot: folder,
   };
 }
-async function withPublicationHook(folder, hook, fn) {
-  const copy = fs.copyFile;
-  fs.copyFile = async (source, destination, flags) => {
-    if (path.dirname(destination) === folder && source.includes("auracrypt-job-"))
-      return hook(copy, source, destination, flags);
-    return copy(source, destination, flags);
+// Runs hook just before file-service inspects a path that `match` accepts.
+async function withLstatHook(match, hook, fn) {
+  const lstat = fs.lstat;
+  fs.lstat = async (target, options) => {
+    if (match(target, options)) await hook(target);
+    return lstat(target, options);
   };
-  try { return await fn(); } finally { fs.copyFile = copy; }
+  try { return await fn(); } finally { fs.lstat = lstat; }
+}
+// The second identity check of the source is the one right before recycling.
+const beforeRecycleCheck = (source) => {
+  let seen = 0;
+  return (target, options) => target === source && options?.bigint && ++seen === 2;
+};
+const isEncryptedOutput = (target, options) => !options && /\.auracrypt$/i.test(target);
+async function leftovers(folder) {
+  return (await fs.readdir(folder)).filter((name) => name.startsWith("~AuraCrypt-partial-"));
 }
 
 test("removing originals requires Recycle Bin support and the reviewed identity before processing", () =>
@@ -94,36 +102,33 @@ test("removing originals requires Recycle Bin support and the reviewed identity 
     assert.deepEqual((await fs.readdir(folder)).sort(), ["reviewed.txt", "reviewed.txt.old"]);
   }));
 
-test("encrypt and decrypt recycle only after publishing exact verified bytes", () =>
+test("encrypt and decrypt recycle only after the verified output exists", () =>
   fixture(async (folder) => {
     const source = path.join(folder, "private مرحبا.bin");
     const bytes = crypto.randomBytes(8193);
     await fs.writeFile(source, bytes);
     const recycled = path.join(folder, "recycled");
     await fs.mkdir(recycled);
-    let published, publishedBytes, calls = 0;
-    await withPublicationHook(folder, async (copy, staged, destination, flags) => {
-      publishedBytes = await fs.readFile(staged);
-      await copy(staged, destination, flags);
-      published = destination;
-    }, async () => {
-      const recycleOriginal = async (original) => {
-        calls++;
-        assert.notEqual(published, original);
-        assert.deepEqual(await fs.readFile(published), publishedBytes);
-        await fs.rename(original, path.join(recycled, path.basename(original)));
-      };
-      const encrypted = await runFileOperation({ ...fileOptions(folder), action: "encrypt", path: source,
-        keepOriginals: false, approvedIdentity: fromStat(await fs.lstat(source, { bigint: true })), recycleOriginal });
-      assert.equal(encrypted.originalDisposition, "recycled");
-      await assert.rejects(fs.stat(source), { code: "ENOENT" });
-      const recovered = await runFileOperation({ ...fileOptions(folder), action: "decrypt", path: encrypted.output,
-        keepOriginals: false, approvedIdentity: fromStat(await fs.lstat(encrypted.output, { bigint: true })), recycleOriginal });
-      assert.equal(recovered.originalDisposition, "recycled");
-      assert.deepEqual(await fs.readFile(recovered.output), bytes);
-      assert.deepEqual(await fs.readFile(path.join(recycled, path.basename(source))), bytes);
-      assert.equal(calls, 2);
-    });
+    let calls = 0, expectedOutput;
+    const recycleOriginal = async (original) => {
+      calls++;
+      assert.deepEqual(await leftovers(folder), []);
+      assert.ok(await expectedOutput());
+      await fs.rename(original, path.join(recycled, path.basename(original)));
+    };
+    expectedOutput = async () => (await fs.readdir(folder)).some((name) => /\.AuraCrypt$/.test(name));
+    const encrypted = await runFileOperation({ ...fileOptions(folder), action: "encrypt", path: source,
+      keepOriginals: false, approvedIdentity: fromStat(await fs.lstat(source, { bigint: true })), recycleOriginal });
+    assert.equal(encrypted.originalDisposition, "recycled");
+    await assert.rejects(fs.stat(source), { code: "ENOENT" });
+    expectedOutput = async () => (await fs.readFile(source)).equals(bytes);
+    const recovered = await runFileOperation({ ...fileOptions(folder), action: "decrypt", path: encrypted.output,
+      keepOriginals: false, approvedIdentity: fromStat(await fs.lstat(encrypted.output, { bigint: true })), recycleOriginal });
+    assert.equal(recovered.originalDisposition, "recycled");
+    assert.equal(recovered.output, source);
+    assert.deepEqual(await fs.readFile(recovered.output), bytes);
+    assert.deepEqual(await fs.readFile(path.join(recycled, path.basename(source))), bytes);
+    assert.equal(calls, 2);
   }));
 
 test("a changed original keeps its verified output and warns without recycling", () =>
@@ -132,11 +137,10 @@ test("a changed original keeps its verified output and warns without recycling",
     await fs.writeFile(source, bytes);
     const approvedIdentity = fromStat(await fs.lstat(source, { bigint: true }));
     let calls = 0;
-    const result = await withPublicationHook(folder, async (copy, staged, destination, flags) => {
-      await copy(staged, destination, flags);
-      await fs.writeFile(source, "new content from another writer");
-    }, () => runFileOperation({ ...fileOptions(folder), action: "encrypt", path: source, keepOriginals: false,
-      approvedIdentity, recycleOriginal: () => { calls++; } }));
+    const result = await withLstatHook(beforeRecycleCheck(source),
+      () => fs.writeFile(source, "new content from another writer"),
+      () => runFileOperation({ ...fileOptions(folder), action: "encrypt", path: source, keepOriginals: false,
+        approvedIdentity, recycleOriginal: () => { calls++; } }));
     assert.equal(calls, 0);
     assert.equal(result.originalDisposition, "retained-warning");
     assert.match(result.warning, /changed|checked/);
@@ -151,8 +155,7 @@ test("a same-content replacement after publication is not recycled under the old
     await fs.writeFile(source, bytes);
     const approvedIdentity = fromStat(await fs.lstat(source, { bigint: true }));
     let calls = 0;
-    const result = await withPublicationHook(folder, async (copy, staged, destination, flags) => {
-      await copy(staged, destination, flags);
+    const result = await withLstatHook(beforeRecycleCheck(source), async () => {
       await fs.rename(source, source + ".reviewed");
       await fs.writeFile(source, bytes);
     }, () => runFileOperation({ ...fileOptions(folder), action: "encrypt", path: source, keepOriginals: false,
@@ -164,23 +167,27 @@ test("a same-content replacement after publication is not recycled under the old
     assert.ok((await fs.stat(result.output)).isFile());
   }));
 
-for (const failure of ["copy", "verification"])
-  test(`failed publication ${failure} never recycles the original`, () =>
+for (const failure of ["damaged", "removed"])
+  test(`a ${failure} encrypted output is rejected before recycling and the original is kept`, () =>
     fixture(async (folder) => {
       const source = path.join(folder, "retain.txt"), bytes = Buffer.from("retain this original");
       await fs.writeFile(source, bytes);
       const approvedIdentity = fromStat(await fs.lstat(source, { bigint: true }));
       let calls = 0;
-      await withPublicationHook(folder, async (copy, staged, destination, flags) => {
-        if (failure === "copy") throw Object.assign(new Error("injected publication failure"), { code: "EACCES" });
-        await copy(staged, destination, flags);
-        await fs.writeFile(destination, "injected damaged publication");
+      await withLstatHook(isEncryptedOutput, async (output) => {
+        if (failure === "removed") return fs.unlink(output);
+        const data = await fs.readFile(output);
+        data[data.length - 3] ^= 1;
+        await fs.writeFile(output, data);
       }, () => assert.rejects(runFileOperation({ ...fileOptions(folder), action: "encrypt", path: source,
-        keepOriginals: false, approvedIdentity, recycleOriginal: () => { calls++; } }), /publication|published/));
+        keepOriginals: false, approvedIdentity, recycleOriginal: () => { calls++; } }),
+        // A damaged copy is caught by the in-memory verification; a removed one before it.
+        failure === "damaged" ? /damaged|incomplete|verification failed/i : { code: "ENOENT" }));
       assert.equal(calls, 0);
       assert.deepEqual(await fs.readFile(source), bytes);
-      // A copy that failed verification must not be left looking like a valid output.
+      // An output that failed verification must not be left looking like a valid one.
       assert.deepEqual((await fs.readdir(folder)).filter((name) => /\.auracrypt$/i.test(name)), []);
+      assert.deepEqual(await leftovers(folder), []);
     }));
 
 test("crypto failure never recycles input; Recycle Bin failure preserves successful output with warning", () =>
@@ -206,48 +213,43 @@ test("crypto failure never recycles input; Recycle Bin failure preserves success
     assert.equal(await fs.readFile(recovered.output, "utf8"), "retain after trash failure");
   }));
 
-async function withFailedStageCleanup(fn) {
-  const remove = fs.rm;
-  fs.rm = async (target, options) => {
-    if (path.basename(target).startsWith("auracrypt-job-"))
-      throw Object.assign(new Error("injected staging cleanup failure"), { code: "EACCES" });
-    return remove(target, options);
-  };
-  try { return await fn(); } finally { fs.rm = remove; }
-}
-
-for (const keepOriginals of [true, false])
-  test(`cleanup failure preserves output and ${keepOriginals ? "retained" : "recycled"} disposition`, () =>
-    fixture(async (folder) => {
-      const source = path.join(folder, "cleanup.txt"), bytes = Buffer.from("sensitive fixture bytes");
+test("encrypt and decrypt write nothing outside the selected file's folder", () =>
+  fixture(async (folder) => {
+    // The worker's and this process's temporary folder both point at an empty folder that must stay empty.
+    const temp = path.join(folder, "temp");
+    await fs.mkdir(temp);
+    const savedTemp = { TEMP: process.env.TEMP, TMP: process.env.TMP };
+    Object.assign(process.env, { TEMP: temp, TMP: temp });
+    const options = { ...fileOptions(folder), env: { ...fileOptions(folder).env, TEMP: temp, TMP: temp } };
+    try {
+      assert.equal(os.tmpdir(), temp);
+      const source = path.join(folder, "secret.txt"), bytes = Buffer.from("plaintext that must stay in one place");
       await fs.writeFile(source, bytes);
-      const approvedIdentity = fromStat(await fs.lstat(source, { bigint: true }));
-      const result = await withFailedStageCleanup(() => runFileOperation({ ...fileOptions(folder),
-        action: "encrypt", path: source, keepOriginals,
-        approvedIdentity,
-        recycleOriginal: (original) => fs.rename(original, original + ".recycled"),
-      }));
-      assert.equal(result.originalDisposition, keepOriginals ? "retained" : "recycled");
-      assert.match(result.warning, /temporary staging folder.*sensitive plaintext/i);
-      assert.ok((await fs.stat(result.output)).isFile());
-      assert.deepEqual(await fs.readFile(keepOriginals ? source : source + ".recycled"), bytes);
-      const recovered = await runFileOperation({ ...fileOptions(folder), action: "decrypt", path: result.output });
+      const listing = async () => (await fs.readdir(folder)).filter((name) => name !== "key" && name !== "temp").sort();
+      const before = await listing();
+      const encrypted = await runFileOperation({ ...options, action: "encrypt", path: source });
+      const recovered = await runFileOperation({ ...options, action: "decrypt", path: encrypted.output });
+      assert.equal(path.dirname(encrypted.output), folder);
+      assert.equal(recovered.output, path.join(folder, "secret (decrypted 1).txt"));
       assert.deepEqual(await fs.readFile(recovered.output), bytes);
-    }));
+      assert.deepEqual(await listing(),
+        [...before, path.basename(encrypted.output), path.basename(recovered.output)].sort());
+      assert.deepEqual(await fs.readdir(temp), []);
+    } finally {
+      for (const [name, value] of Object.entries(savedTemp))
+        if (value === undefined) delete process.env[name]; else process.env[name] = value;
+    }
+  }));
 
-test("cleanup failure preserves the primary worker error and appends sensitive residue context", () =>
+test("a missing worker reports its error and leaves the original and folder unchanged", () =>
   fixture(async (folder) => {
     const source = path.join(folder, "worker-error.txt");
     await fs.writeFile(source, "retain after worker error");
-    await withFailedStageCleanup(() => assert.rejects(runFileOperation({ ...fileOptions(folder),
+    await assert.rejects(runFileOperation({ ...fileOptions(folder),
       backendPath: path.join(folder, "missing-worker.exe"), action: "encrypt", path: source,
-    }), (error) => {
-      assert.equal(error.code, "ENOENT");
-      assert.match(error.message, /ENOENT/);
-      assert.match(error.message, /temporary staging folder.*sensitive plaintext/i);
-      return true;
-    }));
+    }), { code: "ENOENT" });
     assert.equal(await fs.readFile(source, "utf8"), "retain after worker error");
+    assert.deepEqual(await fs.readdir(folder), ["worker-error.txt"]);
   }));
 test("damaged encrypted data is rejected while its original container remains", () =>
   fixture(async (folder) => {
@@ -256,7 +258,6 @@ test("damaged encrypted data is rejected while its original container remains", 
     const options = {
       backendPath,
       env: { ...process.env, AURACRYPT_FILE_KEY_DIR: path.join(folder, "key") },
-      temporaryRoot: folder,
     };
     const encrypted = await runFileOperation({
       ...options,
@@ -341,7 +342,6 @@ test("empty files, image bytes, archives and data crossing the 16 MB chunk bound
     const options = {
       backendPath,
       env: { ...process.env, AURACRYPT_FILE_KEY_DIR: path.join(folder, "key") },
-      temporaryRoot: folder,
     };
     const examples = [
       ["empty.txt", Buffer.alloc(0)],
@@ -384,7 +384,6 @@ test("malformed metadata and a partial chunk are rejected without publishing pla
     const options = {
       backendPath,
       env: { ...process.env, AURACRYPT_FILE_KEY_DIR: path.join(folder, "key") },
-      temporaryRoot: folder,
     };
     const encrypted = await runFileOperation({
       ...options,
@@ -408,5 +407,6 @@ test("malformed metadata and a partial chunk are rejected without publishing pla
       assert.ok(
         !(await fs.readdir(folder)).some((name) => name.includes("(decrypted")),
       );
+      assert.deepEqual(await leftovers(folder), []);
     }
   }));

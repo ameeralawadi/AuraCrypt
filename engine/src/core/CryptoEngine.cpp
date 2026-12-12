@@ -9,6 +9,7 @@
 #include <cstring>
 #include <algorithm>
 #include <cwctype>
+#include <memory>
 
 #include "FileShredder.h"
 #include "LockedMemory.h"
@@ -79,13 +80,103 @@ void CryptoEngine::processTarget(const std::wstring& path, bool isEncrypt) {
     processTargetInternal(path, isEncrypt);
 }
 
-bool CryptoEngine::processFile(const std::filesystem::path& path, bool isEncrypt) {
-    try {
-        auto extension=path.extension().wstring();
-        std::transform(extension.begin(),extension.end(),extension.begin(),::towlower);
-        if (isEncrypt) {
-            if (extension == L".usbcrypt" || extension == L".auracrypt") return false;
+static bool hasEncryptedExtension(const fs::path& path) {
+    auto extension=path.extension().wstring();
+    std::transform(extension.begin(),extension.end(),extension.begin(),::towlower);
+    return extension == L".usbcrypt" || extension == L".auracrypt";
+}
 
+// Creates a new, uniquely named partial file in the output folder; an existing file is never opened or truncated.
+static fs::path createPartial(const fs::path& folder) {
+    for (int attempt = 0; attempt < 8; attempt++) {
+        const auto name = FileShredder::generateRandomFilename(20);
+        if (name.empty()) break;
+        const auto partial = folder / (L"~AuraCrypt-partial-" + name);
+        HANDLE file = CreateFileW(partial.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);
+        if (file != INVALID_HANDLE_VALUE) { CloseHandle(file); return partial; }
+        if (GetLastError() != ERROR_FILE_EXISTS) break;
+    }
+    throw std::runtime_error("Cannot create the output in the selected folder.");
+}
+
+// Gives the finished partial file its name without replacing anything; numbered names avoid collisions when allowed.
+static fs::path publishPartial(const fs::path& partial, const fs::path& folder, const fs::path& name, bool numbered) {
+    const auto stem = name.stem().wstring(), extension = name.extension().wstring();
+    for (int index = 0; index < (numbered ? 10000 : 1); index++) {
+        const auto target = index ? folder / (stem + L" (decrypted " + std::to_wstring(index) + L")" + extension) : folder / name;
+        if (MoveFileExW(partial.c_str(), target.c_str(), MOVEFILE_WRITE_THROUGH)) return target;
+        const auto error = GetLastError();
+        if (error != ERROR_ALREADY_EXISTS && error != ERROR_FILE_EXISTS) throw std::runtime_error("Could not save the output file.");
+    }
+    throw std::runtime_error(numbered ? "Choose a folder with fewer duplicate file names." : "The output already exists.");
+}
+
+// Removes an unfinished partial file on every failure path.
+struct PartialGuard {
+    fs::path path;
+    ~PartialGuard() { if (!path.empty()) { std::error_code ignored; fs::remove(path, ignored); } }
+};
+
+struct Sha256 {
+    BCRYPT_ALG_HANDLE alg = NULL;
+    BCRYPT_HASH_HANDLE hash = NULL;
+    Sha256() {
+        if (!NT_SUCCESS(BCryptOpenAlgorithmProvider(&alg, BCRYPT_SHA256_ALGORITHM, NULL, 0)) ||
+            !NT_SUCCESS(BCryptCreateHash(alg, &hash, NULL, 0, NULL, 0, 0))) {
+            if (alg) BCryptCloseAlgorithmProvider(alg, 0);
+            throw std::runtime_error("Windows cryptography operation failed.");
+        }
+    }
+    ~Sha256() { if (hash) BCryptDestroyHash(hash); if (alg) BCryptCloseAlgorithmProvider(alg, 0); }
+    Sha256(const Sha256&) = delete;
+    Sha256& operator=(const Sha256&) = delete;
+    void add(const unsigned char* data, ULONG size) {
+        if (size && !NT_SUCCESS(BCryptHashData(hash, const_cast<PUCHAR>(data), size, 0))) throw std::runtime_error("Windows cryptography operation failed.");
+    }
+    std::string hex() {
+        unsigned char digest[32];
+        if (!NT_SUCCESS(BCryptFinishHash(hash, digest, sizeof(digest), 0))) throw std::runtime_error("Windows cryptography operation failed.");
+        static const char digits[] = "0123456789abcdef";
+        std::string text;
+        for (unsigned char byte : digest) { text += digits[byte >> 4]; text += digits[byte & 15]; }
+        return text;
+    }
+};
+
+fs::path CryptoEngine::encryptFileTo(const fs::path& input, const fs::path& folder) {
+    return transformFile(input, true, folder, false, nullptr);
+}
+fs::path CryptoEngine::decryptFileTo(const fs::path& input, const fs::path& folder) {
+    return transformFile(input, false, folder, false, nullptr);
+}
+std::string CryptoEngine::plaintextSha256(const fs::path& input) {
+    std::string hash;
+    transformFile(input, false, fs::path(), false, &hash);
+    return hash;
+}
+
+bool CryptoEngine::processFile(const std::filesystem::path& path, bool isEncrypt) {
+    if (isEncrypt == hasEncryptedExtension(path)) return false;
+    try {
+        transformFile(path, isEncrypt, path.parent_path(), true, nullptr);
+    } catch (const std::exception& e) {
+        if (onLog) {
+            onLog("Error processing " + utf8_encode(path.wstring()) + ": " + e.what());
+        }
+        return false;
+    }
+
+    int current = ++processedCount;
+    if (onProgress) {
+        onProgress(current, totalFiles, utf8_encode(path.wstring()));
+    }
+    return true;
+}
+
+fs::path CryptoEngine::transformFile(const fs::path& path, bool isEncrypt, const fs::path& folder, bool consumeInput, std::string* plaintextHash) {
+        if (isEncrypt == hasEncryptedExtension(path))
+            throw std::runtime_error(isEncrypt ? "This file already has an encrypted extension." : "Select an .AuraCrypt file.");
+        if (isEncrypt) {
             const std::wstring chars = L"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
             std::random_device rd;
             std::mt19937 gen(rd());
@@ -95,7 +186,6 @@ bool CryptoEngine::processFile(const std::filesystem::path& path, bool isEncrypt
                 newName += chars[dis(gen)];
             }
             newName += L".AuraCrypt";
-            fs::path outPath = path.parent_path() / newName;
 
             BCRYPT_ALG_HANDLE hAlg = NULL;
             if(!NT_SUCCESS(BCryptOpenAlgorithmProvider(&hAlg, BCRYPT_AES_ALGORITHM, NULL, 0))) throw std::runtime_error("Windows cryptography operation failed.");
@@ -107,9 +197,11 @@ bool CryptoEngine::processFile(const std::filesystem::path& path, bool isEncrypt
             BCRYPT_ALG_HANDLE hRng = NULL;
             if(!NT_SUCCESS(BCryptOpenAlgorithmProvider(&hRng, BCRYPT_RNG_ALGORITHM, NULL, 0))) throw std::runtime_error("Windows cryptography operation failed.");
             std::ifstream in(path, std::ios::binary);
-            std::ofstream out(outPath, std::ios::binary);
+            if(!in) throw std::runtime_error("Cannot open the file or create its output.");
+            PartialGuard partial{createPartial(folder)}; // declared before out, so out is closed before removal
+            std::ofstream out(partial.path, std::ios::binary);
 
-            if(!in || !out) throw std::runtime_error("Cannot open the file or create its output.");
+            if(!out) throw std::runtime_error("Cannot open the file or create its output.");
             out.write(MAGIC_BYTES_V3, 8);
             std::vector<unsigned char> fileId(16);
             if(!NT_SUCCESS(BCryptGenRandom(hRng, fileId.data(), static_cast<ULONG>(fileId.size()), 0))) throw std::runtime_error("Windows cryptography operation failed.");
@@ -185,10 +277,11 @@ bool CryptoEngine::processFile(const std::filesystem::path& path, bool isEncrypt
             out.close();
 
             if(!out || in.bad()) throw std::runtime_error("File output was incomplete.");
-            if(!FileShredder::shredFile(path.wstring(), m_shredPasses)) throw std::runtime_error("Could not remove the temporary input.");
+            const auto published = publishPartial(partial.path, folder, newName, !consumeInput);
+            partial.path.clear();
+            if(consumeInput && !FileShredder::shredFile(path.wstring(), m_shredPasses)) throw std::runtime_error("Could not remove the temporary input.");
+            return published;
         } else {
-            if (extension != L".usbcrypt" && extension != L".auracrypt") return false;
-
             BCRYPT_ALG_HANDLE hAlg = NULL;
             if(!NT_SUCCESS(BCryptOpenAlgorithmProvider(&hAlg, BCRYPT_AES_ALGORITHM, NULL, 0))) throw std::runtime_error("Windows cryptography operation failed.");
             if(!NT_SUCCESS(BCryptSetProperty(hAlg, BCRYPT_CHAINING_MODE, (PUCHAR)BCRYPT_CHAIN_MODE_GCM, sizeof(BCRYPT_CHAIN_MODE_GCM), 0))) throw std::runtime_error("Windows cryptography operation failed.");
@@ -210,7 +303,7 @@ bool CryptoEngine::processFile(const std::filesystem::path& path, bool isEncrypt
                 in.read(reinterpret_cast<char*>(fileId.data()), fileId.size());
                 if(!in) throw std::runtime_error("Incomplete encrypted file header.");
             }
-            fs::path outPath;
+            fs::path outName;
 
             if (isV2 || isV3) {
                 uint32_t totalMetaSize = 0;
@@ -250,25 +343,29 @@ bool CryptoEngine::processFile(const std::filesystem::path& path, bool isEncrypt
                     std::wstring originalName = utf8_decode(u8Name);
                     fs::path safeName(originalName);
                     if(originalName.empty() || originalName==L"." || originalName==L".." || originalName.find_first_of(L"<>:\"/\\|?*")!=std::wstring::npos || originalName.find(L'\0')!=std::wstring::npos || safeName.has_parent_path() || safeName.is_absolute()) throw std::runtime_error("Invalid original file name.");
-                    outPath = path.parent_path() / safeName;
+                    outName = safeName;
                 } else {
                     throw std::runtime_error("The key or encrypted file name could not be verified.");
                 }
             } else {
                 in.clear();
                 in.seekg(0, std::ios::beg);
-                std::wstring outPathStr = path.wstring();
-                if (extension == L".usbcrypt") {
-                    outPathStr = outPathStr.substr(0, outPathStr.length() - EXTENSION.length());
-                } else {
-                    outPathStr = outPathStr.substr(0, outPathStr.length() - std::wstring(L".AuraCrypt").length());
-                }
-                outPath = fs::path(outPathStr);
+                // The oldest format has no name block: the output name is the input name without its extension.
+                outName = path.stem();
             }
 
-            if(fs::exists(outPath)) throw std::runtime_error("The output already exists.");
-            std::ofstream out(outPath, std::ios::binary);
-            if(!out) throw std::runtime_error("Cannot create the recovered file.");
+            // Hash-only mode verifies a new encrypted copy and writes nothing.
+            std::unique_ptr<Sha256> hasher;
+            PartialGuard partial; // declared before out, so out is closed before removal
+            std::ofstream out;
+            if (plaintextHash) {
+                hasher = std::make_unique<Sha256>();
+            } else {
+                if(consumeInput && fs::exists(folder / outName)) throw std::runtime_error("The output already exists.");
+                partial.path = createPartial(folder);
+                out.open(partial.path, std::ios::binary);
+                if(!out) throw std::runtime_error("Cannot create the recovered file.");
+            }
 
             std::vector<unsigned char> nonce(12);
             std::vector<unsigned char> tag(16);
@@ -334,7 +431,8 @@ bool CryptoEngine::processFile(const std::filesystem::path& path, bool isEncrypt
                     break;
                 }
 
-                out.write(reinterpret_cast<const char*>(outBuf.data()), cbResult);
+                if (hasher) hasher->add(outBuf.data(), cbResult);
+                else out.write(reinterpret_cast<const char*>(outBuf.data()), cbResult);
                 if (isFinal) {
                     if (in.peek() != std::char_traits<char>::eof()) { success = false; failure = "The encrypted file has unexpected data after its end."; }
                     break;
@@ -345,28 +443,16 @@ bool CryptoEngine::processFile(const std::filesystem::path& path, bool isEncrypt
             BCryptCloseAlgorithmProvider(hAlg, 0);
 
             in.close();
-            out.close();
+            if (out.is_open()) out.close();
 
-            if (!success || !out) {
-                std::error_code ignored;
-                fs::remove(outPath, ignored);
-                throw std::runtime_error(failure);
-            }
+            if (!success || !out) throw std::runtime_error(failure); // the guard removes the partial plaintext
+            if (hasher) { *plaintextHash = hasher->hex(); return fs::path(); }
 
-            fs::remove(path);
+            const auto published = publishPartial(partial.path, folder, outName, !consumeInput);
+            partial.path.clear();
+            if (consumeInput) fs::remove(path);
+            return published;
         }
-    } catch (const std::exception& e) {
-        if (onLog) {
-            onLog("Error processing " + utf8_encode(path.wstring()) + ": " + e.what());
-        }
-        return false;
-    }
-
-    int current = ++processedCount;
-    if (onProgress) {
-        onProgress(current, totalFiles, utf8_encode(path.wstring()));
-    }
-    return true;
 }
 
 void CryptoEngine::processTargetInternal(const std::wstring& targetPath, bool isEncrypt) {

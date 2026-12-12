@@ -22,7 +22,7 @@ static std::vector<unsigned char> testKey() {
     return key;
 }
 
-// Runs one encrypt or decrypt job the way the --file-job worker does.
+// Runs one in-place encrypt or decrypt job through processTarget, which removes its input.
 static bool runJob(const fs::path& file, bool encrypt, bool* legacy = nullptr) {
     CryptoEngine engine(testKey());
     engine.setShredPasses(3);
@@ -109,6 +109,41 @@ static void expectRejected(const fs::path& folder, const std::string& encrypted,
     check(onlyFile(folder) == folder / L"tampered.AuraCrypt", "a rejected file left an output behind");
 }
 
+// The --file-job-v2 API: inputs stay untouched, outputs land only in the given folder, verify writes nothing,
+// and a rejected file leaves nothing behind.
+static void readOnlyJobs(const fs::path& root) {
+    const auto source = freshFolder(root / L"source"), out = freshFolder(root / L"out");
+    const auto content = generated(16 * MiB + 5, 4);
+    writeAll(source / L"report.docx", content);
+    CryptoEngine engine(testKey());
+    const auto encrypted = engine.encryptFileTo(source / L"report.docx", out);
+    check(readAll(source / L"report.docx") == content, "encryption changed its input");
+    check(onlyFile(source) == source / L"report.docx", "encryption wrote beside its input");
+    check(onlyFile(out) == encrypted && encrypted.extension() == L".AuraCrypt", "encryption did not create exactly one output");
+
+    const auto decrypted = engine.decryptFileTo(encrypted, out);
+    check(decrypted == out / L"report.docx" && readAll(decrypted) == content, "read-only decryption differs");
+    check(fs::exists(encrypted), "decryption removed its input");
+    const auto second = engine.decryptFileTo(encrypted, out);
+    check(second == out / L"report (decrypted 1).docx" && readAll(second) == content, "a second decryption replaced the first");
+    check(readAll(decrypted) == content, "a second decryption changed the first output");
+
+    writeAll(source / L"abc.txt", "abc");
+    const auto abc = engine.encryptFileTo(source / L"abc.txt", out);
+    check(engine.plaintextSha256(abc) == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "verification hash is wrong");
+
+    auto damaged = readAll(encrypted);
+    damaged[damaged.size() - 5] ^= 1;
+    const auto bad = freshFolder(root / L"bad");
+    writeAll(bad / L"damaged.AuraCrypt", damaged);
+    bool rejected = false;
+    try { engine.decryptFileTo(bad / L"damaged.AuraCrypt", bad); } catch (const std::exception&) { rejected = true; }
+    check(rejected && onlyFile(bad) == bad / L"damaged.AuraCrypt", "a rejected read-only decryption left an output behind");
+    rejected = false;
+    try { engine.plaintextSha256(bad / L"damaged.AuraCrypt"); } catch (const std::exception&) { rejected = true; }
+    check(rejected, "verification accepted a damaged file");
+}
+
 int wmain(int argc, wchar_t** argv) {
     const fs::path root = fs::temp_directory_path() / ("auracrypt-format-" + std::to_string(GetCurrentProcessId()));
     try {
@@ -154,6 +189,8 @@ int wmain(int argc, wchar_t** argv) {
 
         // Genuine v2 output from the engine before format v3 stays readable, and is reported as legacy.
         expectDecrypts(work, readAll(argv[1]), L"legacy.txt", "Legacy v2 content\n", true);
+
+        readOnlyJobs(root);
 
         fs::remove_all(root);
         std::cout << "PASS file format v3" << std::endl;

@@ -87,8 +87,12 @@ int wmain(int argc, wchar_t *argv[]) {
         if(!result.succeeded())std::cerr<<result.message;
         return result.succeeded()?0:!approvedMode?1:result.status==FileShredder::Status::Rejected?2:3;
     }
-    if(argc>=2 && std::wstring(argv[1])==L"--file-job") {
-        if(argc!=4 || (std::wstring(argv[2])!=L"encrypt" && std::wstring(argv[2])!=L"decrypt")) return 1;
+    // --file-job-v2 encrypt|decrypt <file> <folder>: reads the file without changing it and creates one new
+    // output in <folder>, printed as "output <path>". --file-job-v2 verify <file>: decrypts in memory and
+    // prints "sha256 <hex>" of the plaintext. Neither writes plaintext anywhere else.
+    if(argc>=2 && std::wstring(argv[1])==L"--file-job-v2") {
+        const std::wstring action=argc>=3?argv[2]:L"";
+        if(!((action==L"verify"&&argc==4) || ((action==L"encrypt"||action==L"decrypt")&&argc==5))) return 1;
         std::string pin; pin.reserve(64); std::getline(std::cin,pin); WipeText wipePin{pin};
         if(pin.size()>8 || pin.find_first_not_of("0123456789")!=std::string::npos) return 1;
         SecurityManager key;
@@ -96,17 +100,21 @@ int wmain(int argc, wchar_t *argv[]) {
         auto [ok,message]=key.initializeKey(pin);
         SecureZeroMemory(pin.data(),pin.size());
         if(!ok) { std::cerr<<"Could not unlock the desktop key. Check the PIN and Windows account."; return 1; }
-        if(!std::filesystem::is_regular_file(argv[3])) return 1;
+        if(!std::filesystem::is_regular_file(argv[3]) || (argc==5 && !std::filesystem::is_directory(argv[4]))) return 1;
         auto fileKey=key.getMasterKey();
-        CryptoEngine engine(fileKey); engine.setShredPasses(3);
+        CryptoEngine engine(fileKey);
         SecureZeroMemory(fileKey.data(),fileKey.size()); // the engine holds its own locked copy
-        std::promise<bool> result; auto finished=result.get_future();
-        engine.onLog=[](const std::string& text){ std::cerr<<text<<std::endl; };
-        engine.onFinished=[&result](bool success,const std::string&){result.set_value(success);};
-        engine.processTarget(argv[3],std::wstring(argv[2])==L"encrypt");
-        const bool succeeded=finished.get();
-        if(succeeded && engine.legacyFormatRead) std::cout<<"legacy-format"<<std::endl; // the app warns that block order wasn't checked
-        return succeeded?0:1;
+        try {
+            if(action==L"verify") std::cout<<"sha256 "<<engine.plaintextSha256(argv[3])<<std::endl;
+            else {
+                const auto output=action==L"encrypt"?engine.encryptFileTo(argv[3],argv[4]):engine.decryptFileTo(argv[3],argv[4]);
+                // An output the app is never told about would be orphaned, so remove it if its path can't be reported.
+                try { std::cout<<"output "<<output.u8string()<<std::endl; if(!std::cout) throw std::runtime_error("output"); }
+                catch(...) { std::error_code ignored; std::filesystem::remove(output,ignored); throw std::runtime_error("Could not report the output file."); }
+            }
+        } catch(const std::exception& e) { std::cerr<<e.what(); return 1; }
+        if(engine.legacyFormatRead) std::cout<<"legacy-format"<<std::endl; // the app warns that block order wasn't checked
+        return 0;
     }
     // Initialize WinFSP Side-by-Side bindings
     // Remove FspLoad, dynamic resolution handles it now
