@@ -6,9 +6,6 @@
     "module": "ESNext",
     "skipLibCheck": true,
     "baseUrl": ".",
-    "paths": {
-      "@kaspersky/hexa-ui-charts": ["./node_modules/@kaspersky/hexa-ui-charts"]
-    },
 
     /* Bundler mode */
     "moduleResolution": "bundler",
