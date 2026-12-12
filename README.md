@@ -18,7 +18,7 @@ Works offline. No account. Free and open source.
 
 <br>
 
-<img src="app/docs/screenshots/dashboard.png" alt="AuraCrypt dashboard" width="860">
+https://github.com/user-attachments/assets/3c3ff55f-0d29-4063-9372-b18230006a29
 
 </div>
 
@@ -35,6 +35,9 @@ Works offline. No account. Free and open source.
 | **Signed updates, off by default** | AuraCrypt only checks for updates if you turn it on, and installs only updates signed by the project's release key. |
 
 <table>
+  <tr>
+    <td colspan="2"><img src="app/docs/screenshots/dashboard.png" alt="AuraCrypt dashboard"></td>
+  </tr>
   <tr>
     <td><img src="app/docs/screenshots/vaults.png" alt="Vaults page"></td>
     <td><img src="app/docs/screenshots/encrypt.png" alt="Encrypt files page"></td>
