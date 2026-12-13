@@ -11,13 +11,14 @@ const { release, until } = require("./update-fixture.cjs");
 
 // Main and the real vault library share disposable files. All process, key and
 // destructive boundaries are mocked; no real application workers are launched.
-function harness(t, { fileWorker, singleInstance = true, vaultDir, root: existingRoot, vaultFolders, updates, installed = false, extraEnv } = {}) {
+function harness(t, { fileWorker, singleInstance = true, vaultDir, root: existingRoot, vaultFolders, updates, installed = false, extraEnv, presetUserData } = {}) {
   const runs = path.resolve(__dirname, ".runs");
   fs.mkdirSync(runs, { recursive: true });
   const root = existingRoot || fs.mkdtempSync(path.join(runs, "main-ipc-"));
   const activeVaultDir = vaultDir === undefined ? path.join(root, "vaults") : vaultDir;
   const application = path.join(root, "application"), vaults = path.join(root, "vaults");
-  const profile = path.join(root, "profile"), personal = path.join(root, "personal");
+  // appData is root, so the pinned legacy folder <appData>/quick-start is the profile main ends up using.
+  const profile = path.join(root, "quick-start"), personal = path.join(root, "personal");
   for (const directory of [application, vaults, profile, personal]) fs.mkdirSync(directory, { recursive: true });
   if (vaultFolders !== undefined) fs.writeFileSync(path.join(profile, "vault-folders.json"), vaultFolders);
   const backendPath = path.join(application, installed ? "USB_Encryptor.exe" : "fixture-backend.exe");
@@ -34,8 +35,10 @@ function harness(t, { fileWorker, singleInstance = true, vaultDir, root: existin
   app.commandLine = { appendSwitch() {} };
   app.setAppUserModelId = (id) => assert.equal(id, "com.auracrypt.desktop");
   const setPaths = [];
-  app.setPath = (name, value) => setPaths.push([name, value]);
-  app.getPath = (name) => name === "userData" ? profile : root;
+  // Like Electron: userData defaults to <appData>/<package name> until something sets it.
+  const paths = { appData: root, userData: presetUserData || path.join(root, "auracrypt") };
+  app.setPath = (name, value) => { setPaths.push([name, value]); paths[name] = value; };
+  app.getPath = (name) => paths[name] ?? root;
   let quitCalls = 0, killCalls = 0, exitCalls = 0;
   app.quit = () => { quitCalls++; };
   app.exit = () => { exitCalls++; };
@@ -136,12 +139,7 @@ function harness(t, { fileWorker, singleInstance = true, vaultDir, root: existin
     AURACRYPT_FILE_KEY_DIR: path.join(root, "unused-key-store"), AURACRYPT_BACKEND: backendPath, ...extraEnv };
   if (activeVaultDir) env.AURACRYPT_VAULT_DIR = activeVaultDir;
   else delete env.AURACRYPT_VAULT_DIR;
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../main.cjs"), "utf8"), {
-    require(name) {
-      if (Object.hasOwn(imports, name)) return imports[name];
-      return require(name.startsWith("./") ? path.resolve(__dirname, "..", name) : name);
-    },
-    __dirname: application,
+  const context = vm.createContext({
     process: { ...process, env, resourcesPath: application },
     console: { log() {}, error() {} },
     setTimeout(callback, delay) {
@@ -149,6 +147,23 @@ function harness(t, { fileWorker, singleInstance = true, vaultDir, root: existin
     },
     clearTimeout(id) { timers.delete(id); }, Buffer, Uint8Array, TextDecoder,
   });
+  // main.cjs and its ./main/*.cjs modules run in one mocked context; other local modules are the real ones.
+  const repo = path.resolve(__dirname, ".."), loaded = new Map();
+  function load(relative) {
+    if (loaded.has(relative)) return loaded.get(relative).exports;
+    const module = { exports: {} };
+    loaded.set(relative, module);
+    const wrapper = vm.runInContext(`(function (exports, require, module, __dirname) {${fs.readFileSync(path.join(repo, relative), "utf8")}\n})`, context);
+    const directory = path.dirname(relative);
+    wrapper(module.exports, (name) => {
+      const local = name.startsWith(".") ? "./" + path.posix.join(directory, name) : name;
+      if (Object.hasOwn(imports, local)) return imports[local];
+      if (local.startsWith("./main/")) return load(local.slice(2));
+      return require(name.startsWith(".") ? path.join(repo, local) : name);
+    }, module, path.join(application, directory));
+    return module.exports;
+  }
+  load("main.cjs");
   const event = { sender: webContents, reply: receive };
   return {
     app, backend, ipcMain, delivered, event, commands, workerCalls, trashCalls, vaultPath, createVault,
@@ -205,9 +220,19 @@ test("installed builds drop developer overrides however their names are capitali
 });
 
 test("userData stays pinned to the legacy quick-start folder", (t) => {
-  const [call] = harness(t).setPaths;
-  assert.equal(call[0], "userData");
-  assert.match(call[1], /quick-start$/);
+  const h = harness(t);
+  assert.deepEqual(h.setPaths, [["userData", h.profile]]);
+  assert.equal(h.app.getPath("userData"), h.profile);
+});
+
+test("a userData folder chosen before main loads is kept", (t) => {
+  const runs = path.resolve(__dirname, ".runs");
+  fs.mkdirSync(runs, { recursive: true });
+  const preset = fs.mkdtempSync(path.join(runs, "preset-profile-"));
+  t.after(() => fs.rmSync(preset, { recursive: true, force: true }));
+  const h = harness(t, { presetUserData: preset });
+  assert.deepEqual(h.setPaths, []);
+  assert.equal(h.app.getPath("userData"), preset);
 });
 
 test("backend messages survive split UTF-8 JSON frames", (t) => {

@@ -10,7 +10,7 @@ const engine = path.resolve(root, "../engine/build-vault/Release/USB_Encryptor.e
 const out = path.join(__dirname, "out");
 const target = path.join(out, "app");
 // The main process loads only these files at runtime; the renderer is the bundled dist folder.
-const runtimeFiles = new Set(["main.cjs", "preload.cjs", "file-service.cjs", "key-service.cjs", "vault-library.cjs", "update-service.cjs",
+const runtimeFiles = new Set(["main.cjs", "main", "main/window.cjs", "main/backend.cjs", "main/vault-ipc.cjs", "main/file-ipc.cjs", "main/key-ipc.cjs", "preload.cjs", "file-service.cjs", "key-service.cjs", "vault-library.cjs", "update-service.cjs",
   "file-identity.cjs", "assistant-service.cjs", "assistant-guidebook.json", "assistant-safety.cjs", "assistant-knowledge.cjs", "assistant-knowledge.json", "assistant-conversation.cjs", "assistant-conversation.json", "assistant-model.cjs", "assistant-worker.cjs",
   "assistant-model", "assistant-model/manifest.json", "assistant-model/intent-model.bin", "assistant-model/tokenizer.json", "assistant-model/NOTICE.txt", "assistant-model/LICENSE-Apache-2.0.txt", "package.json", "LICENSE"]);
 
