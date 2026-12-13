@@ -1,13 +1,13 @@
 #pragma once
 
+#include <memory>
 #include <string>
-#include "SecurityManager.h"
 #include "VaultCryptoEngine.h"
 #include "VirtualDrive.h"
 
 class AppController {
 public:
-    explicit AppController(SecurityManager* securityManager);
+    AppController() = default;
     ~AppController();
 
     // Handles pipe-delimited commands from stdin (sent by Electron)
@@ -25,7 +25,7 @@ private:
     std::wstring toWide(const std::string& s);
 
     VaultCryptoEngine m_vaultEngine;
-    VirtualDrive* m_virtualDrive = nullptr;
+    std::unique_ptr<VirtualDrive> m_virtualDrive; // declared after m_vaultEngine, so destroyed before it
 
     std::string m_mountedPath;
     std::string m_mountedMode;

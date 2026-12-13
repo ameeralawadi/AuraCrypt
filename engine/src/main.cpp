@@ -80,7 +80,7 @@ int wmain(int argc, wchar_t *argv[]) {
         approved.device=identityNumber(argv[4]);approved.fileIndex=identityNumber(argv[5]);approved.size=identityNumber(argv[6]);approved.lastWriteFiletime=identityNumber(argv[7]);
         std::wstring reason;
         if(!isSafeToEncrypt(argv[2],reason)) {std::cerr<<"This path is protected from shredding. No bytes were overwritten.";return 2;}
-        const auto result=FileShredder::shredFileChecked(argv[2],std::stoi(argv[3]),&approved);
+        const auto result=FileShredder::shredFileChecked(argv[2],std::stoi(argv[3]),approved);
         if(!result.succeeded())std::cerr<<result.message;
         return result.succeeded()?0:result.status==FileShredder::Status::Rejected?2:3;
     }
@@ -113,9 +113,13 @@ int wmain(int argc, wchar_t *argv[]) {
         if(engine.legacyFormatRead) std::cout<<"legacy-format"<<std::endl; // the app warns that block order wasn't checked
         return 0;
     }
+    if(argc>2 || (argc==2 && std::wstring(argv[1])!=L"--vault-only")) {
+        std::cerr<<"Unknown arguments. Use --vault-only, --file-job-v2, --shred-job-v2 or --key-job."<<std::endl;
+        return 1;
+    }
     // Vault mode, started by the app as --vault-only. Password-protected vaults do not depend on the
     // separate file-encryption key, so it is never loaded here.
-    AppController appController(nullptr);
+    AppController appController;
 
     std::cout << "{\"status\": \"ready\", \"message\": \"AuraCrypt engine ready\"}" << std::endl;
 

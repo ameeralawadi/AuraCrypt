@@ -57,14 +57,21 @@ bool isSafeToEncrypt(const std::wstring& targetPath, std::wstring& outReason) {
         }
     }
 
-    wchar_t exePath[MAX_PATH];
-    if (GetModuleFileNameW(NULL, exePath, MAX_PATH)) {
-        fs::path appDir = fs::path(exePath).parent_path();
-        std::wstring appDirLower = toLower(appDir.wstring());
-        if (pathStrLower.find(appDirLower) != std::wstring::npos || appDirLower.find(pathStrLower) != std::wstring::npos) {
-            outReason = L"Cannot encrypt the application's own directory.";
-            return false;
-        }
+    // A path longer than the buffer is truncated without an error code, so grow until it fits; never compare a cut-off path.
+    std::wstring exePath(MAX_PATH, L'\0');
+    DWORD length = 0;
+    while ((length = GetModuleFileNameW(NULL, &exePath[0], static_cast<DWORD>(exePath.size()))) == exePath.size() && exePath.size() < 32768)
+        exePath.resize(exePath.size() * 2);
+    if (length == 0 || length >= exePath.size()) {
+        outReason = L"Cannot locate the application's own directory.";
+        return false;
+    }
+    exePath.resize(length);
+    fs::path appDir = fs::path(exePath).parent_path();
+    std::wstring appDirLower = toLower(appDir.wstring());
+    if (pathStrLower.find(appDirLower) != std::wstring::npos || appDirLower.find(pathStrLower) != std::wstring::npos) {
+        outReason = L"Cannot encrypt the application's own directory.";
+        return false;
     }
 
     outReason = L"Path is safe.";

@@ -14,11 +14,9 @@ public:
         std::string message;
         bool succeeded() const { return status==Status::Deleted; }
     };
-    // The approved identity, when supplied, is checked on the same exclusive handle
+    // The approved identity is checked on the same exclusive handle
     // that is overwritten and marked for deletion. It is never re-resolved by path.
-    static Result shredFileChecked(const std::wstring& path,int passes=7,
-                                  const ApprovedIdentity* approved=nullptr);
-    static bool shredFile(const std::wstring& path,int passes=7);
+    static Result shredFileChecked(const std::wstring& path,int passes,const ApprovedIdentity& approved);
     // Best-effort name scrambling is not a guarantee of MFT/history erasure.
     static std::wstring generateRandomFilename(size_t length=16);
 };

@@ -44,6 +44,14 @@ private:
 inline void lockKeyPages(const std::vector<unsigned char>& key) { if (!key.empty()) VirtualLock(const_cast<unsigned char*>(key.data()), key.size()); }
 inline void wipeKey(std::vector<unsigned char>& key) { if (!key.empty()) SecureZeroMemory(key.data(), key.size()); }
 
+// Wipes a plaintext or secret buffer (vector or string) when it leaves scope, also when an exception unwinds.
+// Declare it after the buffer so it runs before the buffer is freed.
+template <typename Buffer> struct WipeGuard {
+    Buffer& buffer;
+    ~WipeGuard() { if (!buffer.empty()) SecureZeroMemory(&buffer[0], buffer.size() * sizeof(buffer[0])); }
+};
+template <typename Buffer> WipeGuard(Buffer&) -> WipeGuard<Buffer>;
+
 // Destroys a CNG key before its locked key object is released, also when an exception unwinds.
 // Declare it after the LockedBuffer so it is destroyed first.
 struct KeyHandleGuard {

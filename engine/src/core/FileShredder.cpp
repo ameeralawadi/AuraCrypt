@@ -35,7 +35,7 @@ std::wstring FileShredder::generateRandomFilename(size_t length){
     for(auto value:random)result+=chars[value%(sizeof(chars)/sizeof(chars[0])-1)];
     return result+L".tmp";
 }
-FileShredder::Result FileShredder::shredFileChecked(const std::wstring& path,int passes,const ApprovedIdentity* approved){
+FileShredder::Result FileShredder::shredFileChecked(const std::wstring& path,int passes,const ApprovedIdentity& approved){
     Result result;
     if(passes!=3&&passes!=7){result.message="Invalid shred method. No bytes were overwritten.";return result;}
     try {
@@ -48,10 +48,10 @@ FileShredder::Result FileShredder::shredFileChecked(const std::wstring& path,int
            !GetFileSizeEx(file.value,&length)||length.QuadPart<0){
             result.message="Could not open a regular, unlinked file exclusively for shredding. No bytes were overwritten.";return result;
         }
-        if(approved&&(approved->device!=info.dwVolumeSerialNumber||
-           approved->fileIndex!=joined(info.nFileIndexHigh,info.nFileIndexLow)||
-           approved->size!=static_cast<uint64_t>(length.QuadPart)||
-           approved->lastWriteFiletime!=joined(info.ftLastWriteTime.dwHighDateTime,info.ftLastWriteTime.dwLowDateTime))){
+        if(approved.device!=info.dwVolumeSerialNumber||
+           approved.fileIndex!=joined(info.nFileIndexHigh,info.nFileIndexLow)||
+           approved.size!=static_cast<uint64_t>(length.QuadPart)||
+           approved.lastWriteFiletime!=joined(info.ftLastWriteTime.dwHighDateTime,info.ftLastWriteTime.dwLowDateTime)){
             result.message="The selected file changed after approval. No bytes were overwritten. Remove it from the queue and review it again.";return result;
         }
         std::vector<unsigned char> buffer(4*1024*1024);
@@ -90,4 +90,3 @@ FileShredder::Result FileShredder::shredFileChecked(const std::wstring& path,int
         return result;
     }
 }
-bool FileShredder::shredFile(const std::wstring& path,int passes){return shredFileChecked(path,passes).succeeded();}

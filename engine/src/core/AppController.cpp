@@ -95,9 +95,6 @@ void AppController::sendJson(const std::string& action,bool success,const std::s
 
 static const char* const UNFINISHED_FILES="Vault paused: the disk holding this vault is full or failing, so a file that was still being copied is incomplete. Free some space and retry Close, or retry Close now to keep only the part that was written.";
 
-// Vault passwords never depend on the separate file-encryption key, so the controller does not use it.
-AppController::AppController(SecurityManager*) {}
-
 AppController::~AppController() {
     // main normally obtains a successful prepareShutdown acknowledgement first.
     // Unexpected destruction must not release the only recoverable directory copy.
@@ -227,12 +224,12 @@ void AppController::handleMountVault(const std::string& command) {
         }
     }
     if(!m_vaultEngine.mountVault(widePath,password,mode)) { sendJson("vault_mounted",false,m_vaultEngine.lastError()); return; }
-    m_virtualDrive=new VirtualDrive(&m_vaultEngine);
+    m_virtualDrive=std::make_unique<VirtualDrive>(&m_vaultEngine);
     if(!m_virtualDrive->mount(L"V")) {
         // Attachment failed before exposing callbacks; this context only read
         // the candidate's index and has no modified filesystem state to retain.
         m_vaultEngine.dismountVault();
-        delete m_virtualDrive; m_virtualDrive=nullptr;
+        m_virtualDrive.reset();
         sendJson("vault_mounted",false,"Cannot attach V:. The letter may be in use, WinFSP may be unavailable, or the directory index is damaged."); return;
     }
     m_mountedPath=path; m_mountedMode=m_vaultEngine.isHiddenVolumeMounted() ? "hidden" : "primary";
@@ -246,7 +243,7 @@ void AppController::handleDismountVault() {
 bool AppController::releaseVault() {
     if(m_virtualDrive) {
         if(!m_virtualDrive->unmount()) return false;
-        delete m_virtualDrive; m_virtualDrive=nullptr;
+        m_virtualDrive.reset();
     }
     m_vaultEngine.dismountVault(); m_mountedPath.clear(); m_mountedMode.clear();
     return true;

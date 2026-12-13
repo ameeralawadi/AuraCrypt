@@ -47,16 +47,18 @@ static std::vector<unsigned char> chunkAad(const std::vector<unsigned char>& fil
 static std::string utf8_encode(const std::wstring &wstr) {
     if (wstr.empty()) return std::string();
     int size_needed = WideCharToMultiByte(CP_UTF8, 0, &wstr[0], (int)wstr.size(), NULL, 0, NULL, NULL);
+    if (size_needed <= 0) throw std::runtime_error("Cannot read the file name.");
     std::string strTo(size_needed, 0);
-    WideCharToMultiByte(CP_UTF8, 0, &wstr[0], (int)wstr.size(), &strTo[0], size_needed, NULL, NULL);
+    if (WideCharToMultiByte(CP_UTF8, 0, &wstr[0], (int)wstr.size(), &strTo[0], size_needed, NULL, NULL) != size_needed) throw std::runtime_error("Cannot read the file name.");
     return strTo;
 }
 
 static std::wstring utf8_decode(const std::string &str) {
     if (str.empty()) return std::wstring();
     int size_needed = MultiByteToWideChar(CP_UTF8, 0, &str[0], (int)str.size(), NULL, 0);
+    if (size_needed <= 0) throw std::runtime_error("Invalid original file name.");
     std::wstring wstrTo(size_needed, 0);
-    MultiByteToWideChar(CP_UTF8, 0, &str[0], (int)str.size(), &wstrTo[0], size_needed);
+    if (MultiByteToWideChar(CP_UTF8, 0, &str[0], (int)str.size(), &wstrTo[0], size_needed) != size_needed) throw std::runtime_error("Invalid original file name.");
     return wstrTo;
 }
 
@@ -129,6 +131,14 @@ struct Sha256 {
     }
 };
 
+struct AlgorithmHandle {
+    BCRYPT_ALG_HANDLE handle = NULL;
+    AlgorithmHandle() = default;
+    AlgorithmHandle(const AlgorithmHandle&) = delete;
+    AlgorithmHandle& operator=(const AlgorithmHandle&) = delete;
+    ~AlgorithmHandle() { if (handle) BCryptCloseAlgorithmProvider(handle, 0); }
+};
+
 fs::path CryptoEngine::encryptFileTo(const fs::path& input, const fs::path& folder) {
     return transformFile(input, true, folder, nullptr);
 }
@@ -155,15 +165,15 @@ fs::path CryptoEngine::transformFile(const fs::path& path, bool isEncrypt, const
             }
             newName += L".AuraCrypt";
 
-            BCRYPT_ALG_HANDLE hAlg = NULL;
-            if(!NT_SUCCESS(BCryptOpenAlgorithmProvider(&hAlg, BCRYPT_AES_ALGORITHM, NULL, 0))) throw std::runtime_error("Windows cryptography operation failed.");
-            if(!NT_SUCCESS(BCryptSetProperty(hAlg, BCRYPT_CHAINING_MODE, (PUCHAR)BCRYPT_CHAIN_MODE_GCM, sizeof(BCRYPT_CHAIN_MODE_GCM), 0))) throw std::runtime_error("Windows cryptography operation failed.");
+            AlgorithmHandle hAlg; // declared before the key, so the key is destroyed first
+            if(!NT_SUCCESS(BCryptOpenAlgorithmProvider(&hAlg.handle, BCRYPT_AES_ALGORITHM, NULL, 0))) throw std::runtime_error("Windows cryptography operation failed.");
+            if(!NT_SUCCESS(BCryptSetProperty(hAlg.handle, BCRYPT_CHAINING_MODE, (PUCHAR)BCRYPT_CHAIN_MODE_GCM, sizeof(BCRYPT_CHAIN_MODE_GCM), 0))) throw std::runtime_error("Windows cryptography operation failed.");
             LockedBuffer keyObject;
             BCRYPT_KEY_HANDLE hKey = NULL;
             KeyHandleGuard keyGuard{hKey};
-            if(!NT_SUCCESS(createLockedKey(hAlg, &hKey, keyObject, masterKey.data(), static_cast<ULONG>(masterKey.size())))) throw std::runtime_error("Windows cryptography operation failed.");
-            BCRYPT_ALG_HANDLE hRng = NULL;
-            if(!NT_SUCCESS(BCryptOpenAlgorithmProvider(&hRng, BCRYPT_RNG_ALGORITHM, NULL, 0))) throw std::runtime_error("Windows cryptography operation failed.");
+            if(!NT_SUCCESS(createLockedKey(hAlg.handle, &hKey, keyObject, masterKey.data(), static_cast<ULONG>(masterKey.size())))) throw std::runtime_error("Windows cryptography operation failed.");
+            AlgorithmHandle hRng;
+            if(!NT_SUCCESS(BCryptOpenAlgorithmProvider(&hRng.handle, BCRYPT_RNG_ALGORITHM, NULL, 0))) throw std::runtime_error("Windows cryptography operation failed.");
             std::ifstream in(path, std::ios::binary);
             if(!in) throw std::runtime_error("Cannot open the file or create its output.");
             PartialGuard partial{createPartial(folder)}; // declared before out, so out is closed before removal
@@ -172,14 +182,15 @@ fs::path CryptoEngine::transformFile(const fs::path& path, bool isEncrypt, const
             if(!out) throw std::runtime_error("Cannot open the file or create its output.");
             out.write(MAGIC_BYTES_V3, 8);
             std::vector<unsigned char> fileId(16);
-            if(!NT_SUCCESS(BCryptGenRandom(hRng, fileId.data(), static_cast<ULONG>(fileId.size()), 0))) throw std::runtime_error("Windows cryptography operation failed.");
+            if(!NT_SUCCESS(BCryptGenRandom(hRng.handle, fileId.data(), static_cast<ULONG>(fileId.size()), 0))) throw std::runtime_error("Windows cryptography operation failed.");
             out.write(reinterpret_cast<const char*>(fileId.data()), fileId.size());
             std::string u8Name = utf8_encode(path.filename().wstring());
+            WipeGuard wipeName{u8Name};
             const uint32_t totalMetaSize = static_cast<uint32_t>(12 + 16 + u8Name.size()); // GCM ciphertext is as long as the name
             const auto metaAad = nameAad(fileId, totalMetaSize);
 
             std::vector<unsigned char> metaNonce(12);
-            if(!NT_SUCCESS(BCryptGenRandom(hRng, metaNonce.data(), metaNonce.size(), 0))) throw std::runtime_error("Windows cryptography operation failed.");
+            if(!NT_SUCCESS(BCryptGenRandom(hRng.handle, metaNonce.data(), metaNonce.size(), 0))) throw std::runtime_error("Windows cryptography operation failed.");
             std::vector<unsigned char> metaTag(16);
 
             BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO metaAuth;
@@ -203,6 +214,7 @@ fs::path CryptoEngine::transformFile(const fs::path& path, bool isEncrypt, const
 
             std::vector<unsigned char> inBuf(CHUNK_SIZE);
             std::vector<unsigned char> outBuf(CHUNK_SIZE);
+            WipeGuard wipeIn{inBuf}, wipeOut{outBuf}; // plaintext chunks, wiped on every exit
 
             // Always ends with exactly one chunk marked final; an empty file is a single empty final chunk.
             for (uint64_t index = 0;; index++) {
@@ -214,7 +226,7 @@ fs::path CryptoEngine::transformFile(const fs::path& path, bool isEncrypt, const
                 const auto aad = chunkAad(fileId, index, isFinal);
 
                 std::vector<unsigned char> nonce(12);
-                if(!NT_SUCCESS(BCryptGenRandom(hRng, nonce.data(), nonce.size(), 0))) throw std::runtime_error("Windows cryptography operation failed.");
+                if(!NT_SUCCESS(BCryptGenRandom(hRng.handle, nonce.data(), nonce.size(), 0))) throw std::runtime_error("Windows cryptography operation failed.");
                 std::vector<unsigned char> tag(16);
 
                 BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO authInfo;
@@ -237,10 +249,6 @@ fs::path CryptoEngine::transformFile(const fs::path& path, bool isEncrypt, const
                 if (isFinal) break;
             }
 
-            BCryptCloseAlgorithmProvider(hRng, 0);
-            BCryptDestroyKey(hKey); hKey = NULL;
-            BCryptCloseAlgorithmProvider(hAlg, 0);
-
             in.close();
             out.close();
 
@@ -249,13 +257,13 @@ fs::path CryptoEngine::transformFile(const fs::path& path, bool isEncrypt, const
             partial.path.clear();
             return published;
         } else {
-            BCRYPT_ALG_HANDLE hAlg = NULL;
-            if(!NT_SUCCESS(BCryptOpenAlgorithmProvider(&hAlg, BCRYPT_AES_ALGORITHM, NULL, 0))) throw std::runtime_error("Windows cryptography operation failed.");
-            if(!NT_SUCCESS(BCryptSetProperty(hAlg, BCRYPT_CHAINING_MODE, (PUCHAR)BCRYPT_CHAIN_MODE_GCM, sizeof(BCRYPT_CHAIN_MODE_GCM), 0))) throw std::runtime_error("Windows cryptography operation failed.");
+            AlgorithmHandle hAlg; // declared before the key, so the key is destroyed first
+            if(!NT_SUCCESS(BCryptOpenAlgorithmProvider(&hAlg.handle, BCRYPT_AES_ALGORITHM, NULL, 0))) throw std::runtime_error("Windows cryptography operation failed.");
+            if(!NT_SUCCESS(BCryptSetProperty(hAlg.handle, BCRYPT_CHAINING_MODE, (PUCHAR)BCRYPT_CHAIN_MODE_GCM, sizeof(BCRYPT_CHAIN_MODE_GCM), 0))) throw std::runtime_error("Windows cryptography operation failed.");
             LockedBuffer keyObject;
             BCRYPT_KEY_HANDLE hKey = NULL;
             KeyHandleGuard keyGuard{hKey};
-            if(!NT_SUCCESS(createLockedKey(hAlg, &hKey, keyObject, masterKey.data(), static_cast<ULONG>(masterKey.size())))) throw std::runtime_error("Windows cryptography operation failed.");
+            if(!NT_SUCCESS(createLockedKey(hAlg.handle, &hKey, keyObject, masterKey.data(), static_cast<ULONG>(masterKey.size())))) throw std::runtime_error("Windows cryptography operation failed.");
             std::ifstream in(path, std::ios::binary);
 
             if(!in) throw std::runtime_error("Cannot open the encrypted file.");
@@ -302,12 +310,15 @@ fs::path CryptoEngine::transformFile(const fs::path& path, bool isEncrypt, const
                 }
 
                 std::vector<unsigned char> metaPlaintext(cipherLen);
+                WipeGuard wipeMeta{metaPlaintext};
                 ULONG metaCbResult = 0;
                 NTSTATUS status = BCryptDecrypt(hKey, metaCiphertext.data(), cipherLen, &metaAuth, NULL, 0, metaPlaintext.data(), metaPlaintext.size(), &metaCbResult, 0);
 
                 if (NT_SUCCESS(status)) {
                     std::string u8Name(reinterpret_cast<char*>(metaPlaintext.data()), metaCbResult);
+                    WipeGuard wipeName{u8Name};
                     std::wstring originalName = utf8_decode(u8Name);
+                    WipeGuard wipeOriginal{originalName};
                     fs::path safeName(originalName);
                     if(originalName.empty() || originalName==L"." || originalName==L".." || originalName.find_first_of(L"<>:\"/\\|?*")!=std::wstring::npos || originalName.find(L'\0')!=std::wstring::npos || safeName.has_parent_path() || safeName.is_absolute()) throw std::runtime_error("Invalid original file name.");
                     outName = safeName;
@@ -339,6 +350,7 @@ fs::path CryptoEngine::transformFile(const fs::path& path, bool isEncrypt, const
 
             std::vector<unsigned char> inBuf(CHUNK_SIZE);
             std::vector<unsigned char> outBuf(CHUNK_SIZE);
+            WipeGuard wipeIn{inBuf}, wipeOut{outBuf}; // plaintext chunks, wiped on every exit
 
             bool success = true;
             std::string failure = "Decryption failed. Wrong file key, or the file is damaged.";
@@ -404,9 +416,6 @@ fs::path CryptoEngine::transformFile(const fs::path& path, bool isEncrypt, const
                     break;
                 }
             }
-
-            BCryptDestroyKey(hKey); hKey = NULL;
-            BCryptCloseAlgorithmProvider(hAlg, 0);
 
             in.close();
             if (out.is_open()) out.close();

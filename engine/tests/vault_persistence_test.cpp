@@ -89,13 +89,13 @@ struct VaultPersistenceTestAccess {
     }
     static VaultCryptoEngine& engine(AppController& controller) { return controller.m_vaultEngine; }
     static VirtualDrive* attach(AppController& controller,const std::string& path) {
-        controller.m_virtualDrive=new VirtualDrive(&controller.m_vaultEngine);
+        controller.m_virtualDrive=std::make_unique<VirtualDrive>(&controller.m_vaultEngine);
         controller.m_mountedPath=path; controller.m_mountedMode="primary";
         check(load(*controller.m_virtualDrive),"controller test directory load failed");
-        return controller.m_virtualDrive;
+        return controller.m_virtualDrive.get();
     }
     static bool retained(AppController& controller,VirtualDrive* drive,const std::string& path) {
-        return controller.m_virtualDrive==drive && controller.m_mountedPath==path && controller.m_mountedMode=="primary";
+        return controller.m_virtualDrive.get()==drive && controller.m_mountedPath==path && controller.m_mountedMode=="primary";
     }
     static bool released(AppController& controller) {
         return !controller.m_virtualDrive && controller.m_mountedPath.empty() && controller.m_mountedMode.empty() && !controller.m_vaultEngine.isMounted();
@@ -160,7 +160,7 @@ static void persistenceCase(const std::filesystem::path& path,bool failFlush,boo
     check(recovered.unmount(),"final unmount failed");
 }
 static void controllerCase(const std::filesystem::path& path) {
-    AppController controller(nullptr); auto& engine=VaultPersistenceTestAccess::engine(controller);
+    AppController controller; auto& engine=VaultPersistenceTestAccess::engine(controller);
     check(engine.createVault(path.wstring(),32ULL*1024*1024,true,"primary-test-password",8ULL*1024*1024,"hidden-test-password"),"controller fixture creation failed");
     check(engine.mountVault(path.wstring(),"primary-test-password"),"controller fixture open failed");
     auto* drive=VaultPersistenceTestAccess::attach(controller,path.u8string());
@@ -187,7 +187,7 @@ static void controllerCase(const std::filesystem::path& path) {
 }
 static void openFileCase(const std::filesystem::path& path) {
     using Access=VaultPersistenceTestAccess;
-    AppController controller(nullptr); auto& engine=Access::engine(controller);
+    AppController controller; auto& engine=Access::engine(controller);
     check(engine.createVault(path.wstring(),16ULL*1024*1024,true,"primary-test-password") && engine.mountVault(path.wstring(),"primary-test-password"),"open file fixture failed");
     auto* drive=Access::attach(controller,path.u8string());
     PVOID context=Access::create(*drive,L"\\open.bin",payload());
@@ -206,7 +206,7 @@ static void openFileCase(const std::filesystem::path& path) {
 }
 static void unfinishedMessageCase(const std::filesystem::path& path) {
     using Access=VaultPersistenceTestAccess;
-    AppController controller(nullptr); auto& engine=Access::engine(controller);
+    AppController controller; auto& engine=Access::engine(controller);
     check(engine.createVault(path.wstring(),16ULL*1024*1024,true,"primary-test-password") && engine.mountVault(path.wstring(),"primary-test-password"),"unfinished message fixture failed");
     auto* drive=Access::attach(controller,path.u8string());
     Access::setSize(*drive,Access::create(*drive,L"\\partial.bin",payload()),1024*1024);

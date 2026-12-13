@@ -219,6 +219,7 @@ bool VaultCryptoEngine::writeSectors(uint64_t start,uint32_t count,const std::ve
     m_testSectorsWritten+=count;
 #endif
     std::vector<uint8_t> buffer(in.begin(),in.begin()+static_cast<size_t>(size));
+    WipeGuard wipe{buffer}; // plaintext until crypt finishes; a failure part way would leave some behind
     return !count || (crypt(start,buffer,true) && ioAt(m_file,m_dataOffset+start*SECTOR_SIZE,buffer.data(),static_cast<DWORD>(size),true));
 }
 bool VaultCryptoEngine::flush() {

@@ -130,6 +130,7 @@ bool VirtualDrive::serializeDirectory() {
     if(!m_dirty || m_crypto->isReadOnly()) return true;
     if(!directoryFits()) return false;
     std::vector<uint8_t> buffer(size_t(m_crypto->directorySectors())*VaultCryptoEngine::SECTOR_SIZE,0);
+    WipeGuard wipe{buffer}; // file names are plaintext
     FATHeader header={}; memcpy(header.magic,"AURAFAT2",8); header.count=static_cast<uint32_t>(m_nodes.size()); memcpy(buffer.data(),&header,sizeof(header));
     size_t at=sizeof(header);
     for(const auto& pair:m_nodes) {
@@ -170,6 +171,7 @@ bool VirtualDrive::persistDirectory(VirtualNode* complete,bool completeAll) {
 bool VirtualDrive::deserializeDirectory() {
     m_nodes.clear(); m_openHandles.clear(); m_dirty=false; m_ioFailed=false;
     std::vector<uint8_t> buffer;
+    WipeGuard wipe{buffer}; // file names are plaintext
     if(!m_crypto->readSectors(0,m_crypto->directorySectors(),buffer)) return false;
     FATHeader header; memcpy(&header,buffer.data(),sizeof(header));
     bool version2=memcmp(header.magic,"AURAFAT2",8)==0;
@@ -198,6 +200,7 @@ bool VirtualDrive::deserializeDirectory() {
 bool VirtualDrive::zeroRange(const VirtualNode& node,uint64_t start,uint64_t end) {
     const uint64_t sectorSize=VaultCryptoEngine::SECTOR_SIZE;
     std::vector<uint8_t> buffer;
+    WipeGuard wipe{buffer};
     while(start<end) {
         uint64_t sector=start/sectorSize;
         uint32_t skip=static_cast<uint32_t>(start%sectorSize);
@@ -213,6 +216,7 @@ bool VirtualDrive::zeroRange(const VirtualNode& node,uint64_t start,uint64_t end
         if(!m_crypto->readSectors(node.startSector+sector,1,buffer)) return false;
         memset(buffer.data()+skip,0,amount);
         if(!m_crypto->writeSectors(node.startSector+sector,1,buffer)) return false;
+        SecureZeroMemory(buffer.data(),buffer.size()); // the next batch may reallocate it, freeing this plaintext sector
         start+=amount;
     }
     return true;
@@ -246,7 +250,7 @@ NTSTATUS VirtualDrive::resizeNode(VirtualNode& node,uint64_t size,bool allocatio
         // Copy using bounded memory. Failed allocations never replace the old extent.
         if(candidate.startSector!=node.startSector && node.sectorCount) {
             for(uint64_t at=0;at<node.sectorCount;) {
-                auto count=static_cast<uint32_t>(std::min<uint64_t>(256,node.sectorCount-at)); std::vector<uint8_t> data;
+                auto count=static_cast<uint32_t>(std::min<uint64_t>(256,node.sectorCount-at)); std::vector<uint8_t> data; WipeGuard wipe{data};
                 if(!m_crypto->readSectors(node.startSector+at,count,data) || !m_crypto->writeSectors(candidate.startSector+at,count,data)) return STATUS_IO_DEVICE_ERROR;
                 at+=count;
             }
@@ -335,7 +339,7 @@ NTSTATUS VirtualDrive::Read(FSP_FILE_SYSTEM* fs,PVOID context,PVOID buffer,UINT6
         uint64_t first=offset/VaultCryptoEngine::SECTOR_SIZE;
         uint32_t skip=static_cast<uint32_t>(offset%VaultCryptoEngine::SECTOR_SIZE);
         auto sectors=static_cast<uint32_t>((uint64_t(skip)+stored+VaultCryptoEngine::SECTOR_SIZE-1)/VaultCryptoEngine::SECTOR_SIZE);
-        std::vector<uint8_t> data;
+        std::vector<uint8_t> data; WipeGuard wipe{data};
         if(!d->m_crypto->readSectors(n.startSector+first,sectors,data)) return STATUS_IO_DEVICE_ERROR;
         memcpy(buffer,data.data()+skip,stored);
     }
@@ -357,6 +361,7 @@ NTSTATUS VirtualDrive::Write(FSP_FILE_SYSTEM* fs,PVOID context,PVOID buffer,UINT
     auto sectors=static_cast<uint32_t>((uint64_t(skip)+length+VaultCryptoEngine::SECTOR_SIZE-1)/VaultCryptoEngine::SECTOR_SIZE);
     // Only a partly replaced first or last sector needs its old bytes; reading the rest doubled the disk work.
     std::vector<uint8_t> data(size_t(sectors)*VaultCryptoEngine::SECTOR_SIZE,0),old;
+    WipeGuard wipeData{data},wipeOld{old};
     const bool keepTail=end<n.validSize && end%VaultCryptoEngine::SECTOR_SIZE;
     if(skip || (keepTail && sectors==1)) {
         if(!d->m_crypto->readSectors(n.startSector+first,1,old)) return STATUS_IO_DEVICE_ERROR;
