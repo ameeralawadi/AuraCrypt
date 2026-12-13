@@ -459,9 +459,6 @@ app.on("will-quit", (event) => {
 ipcMain.handle("vault-state", (event) =>
   authorized(event) ? { online, vaultDirectory, mounted } : null,
 );
-ipcMain.on("send-to-backend", (event, command) => {
-  if (authorized(event) && command === "status") send("status");
-});
 ipcMain.on("vault-create", (event, args) => {
   const primary = secretBytes(args?.primaryPassword), hidden = secretBytes(args?.hiddenPassword);
   try {

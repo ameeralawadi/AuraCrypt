@@ -34,18 +34,18 @@ export type Vault = {
 };
 export type SelectedFile = { path: string; name: string; size: number; selectionToken: string };
 export type KeyState = { exists: boolean; pinEnabled: boolean; backendVersion?: string };
-export type AssistantTopic = { id: string; title: string };
-export type AssistantGoTo = { page: Page; section: string | null; label: string };
-export type AssistantContext = {
+type AssistantTopic = { id: string; title: string };
+type AssistantGoTo = { page: Page; section: string | null; label: string };
+type AssistantContext = {
   topic: string | null; seen: string[]; offer: string | null; awaiting: "which_password" | null; refused: boolean;
 };
-export type AssistantExchange = {
+type AssistantExchange = {
   id: string; question: string; answer: string; guideIds: string[]; related?: AssistantTopic[]; createdAt: number;
   kind?: "answer" | "clarify" | "chat" | "refuse" | "off_topic"; lang?: "en" | "ar"; options?: AssistantTopic[]; action?: AssistantGoTo | null; context?: AssistantContext;
 };
 const assistantPages: Page[] = ["dashboard", "vault", "encrypt", "decrypt", "shredding", "ai_assistant", "activity", "settings"];
 const THINKING_MS = 800; // a short, steady pause reads as considered rather than instant or erratic
-export type AssistantChat = { id: string; title: string; createdAt: number; exchanges: AssistantExchange[] };
+type AssistantChat = { id: string; title: string; createdAt: number; exchanges: AssistantExchange[] };
 type AssistantSession = { chats: AssistantChat[]; activeId: string };
 export type Result = {
   path: string;
@@ -99,7 +99,7 @@ export type UpdateState = {
   message: string;
   updated: string;
 };
-export type DesktopBridge = {
+type DesktopBridge = {
   send: (channel: string, args?: unknown) => void;
   request: <T>(channel: string, ...args: unknown[]) => Promise<T>;
   onMessage: (callback: (raw: string) => void) => () => void;

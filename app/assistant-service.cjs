@@ -490,4 +490,4 @@ function createAssistantClient({ modelDir = path.join(__dirname, 'assistant-mode
     close() { model?.stop(); },
   };
 }
-module.exports = { createAssistantClient, matchGuides, smallTalk, chat, validateQuestion, sensitiveQuestion, language, decide, route, rewriteLoanwords, AssistantError };
+module.exports = { createAssistantClient, matchGuides, smallTalk, chat, language, decide, route, rewriteLoanwords };

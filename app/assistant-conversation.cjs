@@ -393,11 +393,8 @@ function finalizeReply(reply, question, lang, state) {
   return reply;
 }
 
-module.exports = {
-  emptyContext, validateContext, createState, contextOf, addSeen, hasSeen,
-  followupIntent, matchAsks, matchWhichPassword, matchesInternalsCode, chatEntry,
+module.exports = { validateContext, createState, contextOf, matchesInternalsCode,
   appNoun, howDoI, starters, topics, lines,
   crisisReply, codeReply, internalsReply, refusedReply, awaitingReply, noTopicReply,
-  knowledgeFollowupReply, topicFollowupReply, asksReply, composeGuideAnswer, finalizeReply,
-  givePart, chatReply, fullReply, topicOf, actionOf,
+  knowledgeFollowupReply, topicFollowupReply, asksReply, composeGuideAnswer, finalizeReply, chatReply,
 };

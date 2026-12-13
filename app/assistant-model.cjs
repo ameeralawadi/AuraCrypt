@@ -162,4 +162,4 @@ function createModel(modelBytes, tokenizerSpec, manifest) {
   return { encode: (text) => encode(text, manifest.maxTokens), logits, classify, labels };
 }
 
-module.exports = { createModel, createTokenizer, readModel };
+module.exports = { createModel };

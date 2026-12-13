@@ -1,10 +1,10 @@
-export type PasswordRating = {
+type PasswordRating = {
   level: "empty" | "weak" | "fair" | "strong";
   label: "Not rated" | "Weak" | "Fair" | "Strong";
   score: 0 | 1 | 2 | 3;
 };
 
-export type PasswordFeedback = {
+type PasswordFeedback = {
   rating: PasswordRating;
   message: string;
   guidance: string;
