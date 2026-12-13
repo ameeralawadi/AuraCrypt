@@ -17,7 +17,9 @@ function dayLabel(time: number) {
     start = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(),
     days = Math.round((start(new Date()) - start(date)) / 864e5),
     full = date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-  return { name: days === 0 ? "Today" : days === 1 ? "Yesterday" : date.toLocaleDateString("en-GB", { weekday: "long" }), full };
+  if (days === 0) return { name: "Today", full };
+  if (days === 1) return { name: "Yesterday", full };
+  return { name: date.toLocaleDateString("en-GB", { weekday: "long" }), full };
 }
 export function ActivityPage() {
   const { activity, clearActivity, go } = useWorkspace(),
@@ -61,6 +63,17 @@ export function ActivityPage() {
     { id: "done", label: "Completed", count: rows.length - attention },
     { id: "attention", label: "Needs attention", count: attention },
   ];
+  let emptyTitle: string, emptyBody: string;
+  if (query) {
+    emptyTitle = `No activity matches “${search.trim()}”`;
+    emptyBody = "Search looks at operation types, results and times. File names are never recorded, so they can’t be searched.";
+  } else if (filter === "attention") {
+    emptyTitle = "Nothing needs attention";
+    emptyBody = "Failed or partial operations show up here with the next step to take.";
+  } else {
+    emptyTitle = rows.length ? "Nothing completed yet" : "No activity yet";
+    emptyBody = "Encryptions, decryptions and shredding show up here.";
+  }
   return (
     <>
       <header className="page-header">
@@ -154,22 +167,8 @@ export function ActivityPage() {
         ))
       ) : (
         <div className="activity-empty" role="status">
-          <p className="activity-empty-title">
-            {query
-              ? `No activity matches “${search.trim()}”`
-              : filter === "attention"
-                ? "Nothing needs attention"
-                : rows.length
-                  ? "Nothing completed yet"
-                  : "No activity yet"}
-          </p>
-          <p>
-            {query
-              ? "Search looks at operation types, results and times. File names are never recorded, so they can’t be searched."
-              : filter === "attention"
-                ? "Failed or partial operations show up here with the next step to take."
-                : "Encryptions, decryptions and shredding show up here."}
-          </p>
+          <p className="activity-empty-title">{emptyTitle}</p>
+          <p>{emptyBody}</p>
         </div>
       )}
     </>

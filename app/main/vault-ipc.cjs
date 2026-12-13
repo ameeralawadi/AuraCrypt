@@ -195,11 +195,12 @@ ipcMain.on("vault-list", (event) => {
   if (state.online) send("status");
 });
 ipcMain.on("vault-open-drive", (event) => {
-  if (authorized(event) && state.mounted.recoveryPending) {
+  if (!authorized(event)) return;
+  if (state.mounted.recoveryPending) {
     deliver({ action: "error", success: false, message: "The vault is paused after a storage error. Check its storage connection and retry Close in Vaults." });
     return;
   }
-  if (authorized(event) && state.mounted.path)
+  if (state.mounted.path)
     shell.openPath("V:\\").then((error) => {
       if (error) deliver({ action: "error", success: false, message: error });
     });

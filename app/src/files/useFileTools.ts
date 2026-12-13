@@ -91,12 +91,11 @@ export function useFileTools({ mode }: { mode: FileMode }) {
       body = failed
         ? `${failed} ${units(failed)} couldn’t be removed. Review ${failed === 1 ? "it" : "them"} below.`
         : `Overwritten ${ctx.passes} times, then deleted. They can’t be recovered.`;
-    else if (ctx.mode === "decrypt")
-      body = failed
-        ? failed === 1
-          ? "1 file isn’t an encrypted file. Review it below."
-          : `${failed} files aren’t encrypted files. Review them below.`
-        : "Restored beside the encrypted copies.";
+    else if (ctx.mode === "decrypt") {
+      if (!failed) body = "Restored beside the encrypted copies.";
+      else if (failed === 1) body = "1 file isn’t an encrypted file. Review it below.";
+      else body = `${failed} files aren’t encrypted files. Review them below.`;
+    }
     else
       body = failed
         ? `${failed} ${units(failed)} couldn’t be encrypted. Review ${failed === 1 ? "it" : "them"} below.`
@@ -109,19 +108,14 @@ export function useFileTools({ mode }: { mode: FileMode }) {
     const output = result.results.find(
       (item) => item.success && item.output,
     )?.output;
-    const action = shred
-      ? { label: "View in Activity", onClick: () => ctx.go("activity") }
-      : ctx.mode === "decrypt" || failed
-        ? {
-            label: "Review",
-            onClick: () => resultsRef.current?.scrollIntoView(),
-          }
-        : {
-            label: "Show in folder",
-            onClick: () => output && showInFolder(output),
-          };
-    const severity: Toast["severity"] =
-      done === 0 ? "error" : failed || warning ? "warning" : "success";
+    let action;
+    if (shred) action = { label: "View in Activity", onClick: () => ctx.go("activity") };
+    else if (ctx.mode === "decrypt" || failed)
+      action = { label: "Review", onClick: () => resultsRef.current?.scrollIntoView() };
+    else action = { label: "Show in folder", onClick: () => output && showInFolder(output) };
+    let severity: Toast["severity"] = "success";
+    if (done === 0) severity = "error";
+    else if (failed || warning) severity = "warning";
     ctx.notify("", severity, { title, body, action });
   }, [result]);
 
@@ -210,20 +204,6 @@ export function useFileTools({ mode }: { mode: FileMode }) {
       : mode === "encrypt"
         ? "Drop files here, or add them from a folder."
         : "Drop .AuraCrypt files here, or add them from a folder.",
-    cta = isShred
-      ? "Review and shred"
-      : files.length
-        ? `${mode === "encrypt" ? "Encrypt" : "Decrypt"} ${files.length} ${units(files.length)}`
-        : mode === "encrypt"
-          ? "Encrypt files"
-          : "Decrypt files",
-    footer = showKeyProgress
-      ? "Preparing file tools…"
-      : files.length
-        ? isShred
-          ? `${files.length} ${units(files.length)} · ${size(total)} · ${passes} passes`
-          : `${files.length} ${units(files.length)} · ${size(total)}`
-        : "No files yet",
     resultTitle = isShred
       ? "Latest shredding"
       : mode === "encrypt"
@@ -232,6 +212,14 @@ export function useFileTools({ mode }: { mode: FileMode }) {
     doneCount = result
       ? result.results.filter((item) => item.success).length
       : 0;
+  const modeVerb = mode === "encrypt" ? "Encrypt" : "Decrypt";
+  let cta = `${modeVerb} files`;
+  if (isShred) cta = "Review and shred";
+  else if (files.length) cta = `${modeVerb} ${files.length} ${units(files.length)}`;
+  let footer = "No files yet";
+  if (showKeyProgress) footer = "Preparing file tools…";
+  else if (files.length && isShred) footer = `${files.length} ${units(files.length)} · ${size(total)} · ${passes} passes`;
+  else if (files.length) footer = `${files.length} ${units(files.length)} · ${size(total)}`;
   return {
     confirmation, confirming, cta, displayName, doneCount, dragging, drop, dropText, error, files,
     footer, go, hiddenResult, isShred, job, keyChecking, keyError, keyState, openSecurity, passes,

@@ -9,11 +9,11 @@ function showWindow() {
   mainWindow.focus();
 }
 function deliver(message) {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
   // A refused exit or failed lock must be seen, even when AuraCrypt is only in the tray.
   if (message.success === false && ["error", "vault_dismounted", "vault_shutdown"].includes(message.action) &&
-      mainWindow && !mainWindow.isDestroyed() && !mainWindow.isVisible()) showWindow();
-  if (mainWindow && !mainWindow.isDestroyed())
-    mainWindow.webContents.send("backend-message", JSON.stringify(message));
+      !mainWindow.isVisible()) showWindow();
+  mainWindow.webContents.send("backend-message", JSON.stringify(message));
 }
 function authorized(event) {
   return mainWindow && event.sender === mainWindow.webContents;

@@ -6,13 +6,6 @@ import { PasswordField } from "./vaults/PasswordField";
 import { useVaultsPage } from "./vaults/useVaultsPage";
 import "./vaults.css";
 
-const nextLabels = [
-  "Next",
-  "Next",
-  "Next",
-  "Create vault",
-];
-
 function createdDate(vault: Vault) {
   return vault.createdAt
     ? new Date(vault.createdAt).toLocaleDateString(undefined, {
@@ -786,7 +779,7 @@ export function EncryptedVaults() {
                           disabled={step === 3 && !acksOk}
                           onClick={() => move(step + 1)}
                         >
-                          {nextLabels[step - 1]}
+                          Next
                         </button>
                       ) : (
                         <button

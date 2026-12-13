@@ -211,11 +211,12 @@ ipcMain.handle("files-run", async (event, args) => {
     fileJob.running = false;
     const success = fileJob.results.every((result) => result.success);
     const warning = fileJob.results.some((result) => result.warning);
-    fileJob.message = success
-      ? warning
-        ? "Output files were saved. Review the warnings in the results below."
-        : `${chosen.length} ${chosen.length === 1 ? "file" : "files"} processed.${action !== "shredding" && !keepOriginals ? " Originals moved to the Recycle Bin." : ""}`
-      : "Some files could not be processed. Review the results below.";
+    if (!success)
+      fileJob.message = "Some files could not be processed. Review the results below.";
+    else if (warning)
+      fileJob.message = "Output files were saved. Review the warnings in the results below.";
+    else
+      fileJob.message = `${chosen.length} ${chosen.length === 1 ? "file" : "files"} processed.${action !== "shredding" && !keepOriginals ? " Originals moved to the Recycle Bin." : ""}`;
     deliver({
       action: "file_job_done",
       success,

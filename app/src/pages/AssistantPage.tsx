@@ -182,6 +182,14 @@ export function Assistant() {
     ["How do I create a key backup?", "Create a backup"],
     ["How do I open the other volume?", "Open a volume"],
   ];
+  let statusLabel = "AuraCrypt assistant · loading model";
+  if (connectionChecking) statusLabel = "Connecting…";
+  else if (!connection?.ready) statusLabel = "Assistant unavailable";
+  else if (connection.model === "unavailable") statusLabel = "AuraCrypt assistant · keyword matching";
+  let liveStatus = "";
+  if (assistantPending) liveStatus = "Finding relevant AuraCrypt help. You can stop this request.";
+  else if (assistantError) liveStatus = "Request not completed. Your question has been kept.";
+  else if (!streamingId && assistantThread.length) liveStatus = "Answer ready in the conversation.";
   return (
     <>
       <div className="assistant-chat-shell">
@@ -204,7 +212,7 @@ export function Assistant() {
         </section>
         <section className="assistant-chat-main" aria-label="Current chat">
           <div className="assistant-chat-toolbar">
-            <div className="assistant-service-status" role="status">{(connectionChecking || !connection?.ready || connection.model === "unavailable" || connection.model === "loading") && <><span className={`assistant-status-dot ${connection?.ready ? "ready" : ""}`} aria-hidden="true" /><span>{connectionChecking ? "Connecting…" : !connection?.ready ? "Assistant unavailable" : connection.model === "unavailable" ? "AuraCrypt assistant · keyword matching" : "AuraCrypt assistant · loading model"}</span></>}</div>
+            <div className="assistant-service-status" role="status">{(connectionChecking || !connection?.ready || connection.model === "unavailable" || connection.model === "loading") && <><span className={`assistant-status-dot ${connection?.ready ? "ready" : ""}`} aria-hidden="true" /><span>{statusLabel}</span></>}</div>
             {!connection?.ready && !connectionChecking && <button className="text-button" onClick={() => setConnectionCheck(value => value + 1)}>Reconnect</button>}
             <button className="icon-button" aria-label="Clear conversation" title="Clear conversation" disabled={assistantPending || !assistantThread.length} onClick={() => setClearing("current")}><Icon name="shred" size={16} /></button>
           </div>
@@ -245,7 +253,7 @@ export function Assistant() {
           </div>
         </section>
       </div>
-      <div className="sr-only" role="status" aria-live="polite">{assistantPending ? "Finding relevant AuraCrypt help. You can stop this request." : assistantError ? "Request not completed. Your question has been kept." : streamingId ? "" : assistantThread.length ? "Answer ready in the conversation." : ""}</div>
+      <div className="sr-only" role="status" aria-live="polite">{liveStatus}</div>
       {showDrafts && !pendingAction && !deleting && <Modal title="Saved drafts" wide onClose={() => setShowDrafts(false)}>
         <section className="assistant-drafts-dialog assistant-library" aria-label="Saved questions"><div className="assistant-drafts-heading"><p>Keep questions to send later. Saved drafts stay until you delete them.</p><button className="button" disabled={assistantPending} onClick={() => chooseAction({ kind: "editor", editor: { selected: "", text: "" } })}><Icon name="plus" size={15} /> New draft</button></div>
           <label className="search-field"><Icon name="search" size={16} /><input aria-label="Search drafts" name="draft-search" autoComplete="off" placeholder="Search drafts" value={search} onChange={event => setSearch(event.target.value)} /></label>
