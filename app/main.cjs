@@ -650,7 +650,7 @@ async function rememberFiles(paths) {
   return result;
 }
 ipcMain.handle("files-pick", async (event, args) => {
-  if (!authorized(event)) throw new Error("This window cannot select files.");
+  checkSender(event, "This window cannot select files.");
   const result = await dialog.showOpenDialog(mainWindow, {
     title:
       args?.mode === "shredding" ? "Choose files to shred" : "Choose files",
@@ -672,7 +672,7 @@ ipcMain.on("files-dropped", (event, paths) => {
   droppedPaths = new Set(paths.filter((item) => typeof item === "string").map((item) => item.toLowerCase()));
 });
 ipcMain.handle("files-add", (event, paths) => {
-  if (!authorized(event)) throw new Error("This window cannot select files.");
+  checkSender(event, "This window cannot select files.");
   // Only files the user actually dropped: a compromised page must not queue arbitrary paths (for example for shredding).
   if (!Array.isArray(paths) || paths.some((item) => typeof item !== "string" || !droppedPaths.has(item.toLowerCase())))
     throw new Error("Select a file using Add files or drag and drop.");
@@ -683,8 +683,7 @@ ipcMain.handle("file-job-state", (event) =>
   authorized(event) ? fileJob : null,
 );
 ipcMain.handle("files-run", async (event, args) => {
-  if (!authorized(event))
-    throw new Error("This window cannot run file operations.");
+  checkSender(event, "This window cannot run file operations.");
   if (fileJob.running || preparingFileJob || keyBusy || quitting)
     throw new Error("Another file operation is already running.");
   if (
@@ -817,9 +816,8 @@ ipcMain.handle("files-run", async (event, args) => {
   return { started: true };
 });
 
-function checkSender(event) {
-  if (!authorized(event))
-    throw Error("This window cannot perform that action.");
+function checkSender(event, message = "This window cannot perform that action.") {
+  if (!authorized(event)) throw Error(message);
 }
 function checkAssistantSender(event) {
   if (!authorized(event) || !event.senderFrame || event.senderFrame !== mainWindow.webContents.mainFrame)

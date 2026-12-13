@@ -925,3 +925,46 @@ test("the next start reports the result once, whether the update worked or not",
   fs.writeFileSync(marker, "damaged");
   assert.equal(start("0.2.13").status, "idle");
 });
+
+// Read the channel lists from preload itself so a channel added there is covered automatically.
+const preloadSource = fs.readFileSync(path.join(__dirname, "../preload.cjs"), "utf8");
+const preloadSet = (name) => [...preloadSource.match(new RegExp(`const ${name} = new Set\\(\\[([^\\]]*)\\]`))[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+const handleChannels = preloadSet("requests");
+const sendChannels = [...preloadSet("sends"), "files-dropped"];
+const foreignRefusal = /cannot|Only the main AuraCrypt window/;
+const malformed = [undefined, null, "text", 7, [], {}, { path: 7, password: "x", pin: 5, paths: "x", action: {} }];
+
+test("every preload channel refuses a foreign sender", async (t) => {
+  const h = harness(t);
+  h.backend.stdout.write('{"status":"ready"}\n');
+  const before = { commands: h.commands.length, delivered: h.delivered.length, workers: h.workerCalls.length, dialogs: h.dialogCalls.length };
+  const stranger = { sender: {}, senderFrame: {}, reply() { throw Error("a foreign sender must get no reply"); } };
+  for (const channel of handleChannels) {
+    const call = () => h.invoke(channel, { question: "x", path: h.vaultPath, paths: [h.vaultPath] }, {}, {});
+    if (channel === "vault-state" || channel === "file-job-state") assert.equal(await call(), null, channel);
+    else await assert.rejects(async () => call(), foreignRefusal, channel);
+  }
+  for (const channel of sendChannels) h.ipcMain.emit(channel, stranger, { name: "X", path: h.vaultPath });
+  assert.equal(h.commands.length, before.commands);
+  assert.equal(h.delivered.length, before.delivered);
+  assert.equal(h.workerCalls.length, before.workers);
+  assert.equal(h.dialogCalls.length, before.dialogs);
+  assert.equal(h.window.closed, undefined);
+});
+
+test("every preload channel with arguments survives malformed payloads from the main window", async (t) => {
+  const h = harness(t);
+  h.backend.stdout.write('{"status":"ready"}\n');
+  for (const channel of ["files-add", "files-run", "vault-delete", "reveal-path", "key-create", "key-verify", "key-export", "key-import"])
+    for (const payload of malformed)
+      await assert.rejects(async () => {
+        const result = await h.invoke(channel, payload);
+        if (Array.isArray(result) && !result.length) throw Error("an empty selection is harmless");
+        return result;
+      }, () => true, `${channel} ${JSON.stringify(payload)}`);
+  for (const payload of malformed) await h.invoke("files-pick", payload);
+  for (const channel of ["vault-create", "vault-mount", "files-dropped"])
+    for (const payload of malformed) h.ipcMain.emit(channel, h.event, payload);
+  assert.equal(h.commands.filter((value) => /^(create|mount)_vault_v2\|/.test(value)).length, 0);
+  assert.equal(h.workerCalls.length, 0);
+});
