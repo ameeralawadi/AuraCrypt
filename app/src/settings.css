@@ -95,7 +95,6 @@
   filter: brightness(1.1);
 }
 
-
 /* Switches. */
 .switch-row {
   position: relative;
@@ -149,7 +148,6 @@
   outline: 2px solid var(--tx2);
   outline-offset: 2px;
 }
-
 
 /* Password strength inside the key backup dialog. */
 .password-strength {
@@ -239,7 +237,6 @@
   font-size: 13px;
   color: var(--tx3);
 }
-
 
 /* Settings: sub-navigation plus flat sections. */
 .settings-layout {

@@ -3,7 +3,6 @@ import { desktop, Message, secret, size, useWorkspace, Vault } from "../workspac
 import { validateVault, VaultDraft } from "../vaultValidation";
 import { useDialogFocus } from "./useDialogFocus";
 
-
 const blank: VaultDraft = {
   type: "standard",
   name: "",

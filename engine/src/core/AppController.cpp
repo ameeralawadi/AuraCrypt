@@ -1,12 +1,10 @@
 #include "AppController.h"
 #include <iostream>
-#include <sstream>
 #include <filesystem>
 
 #ifdef _WIN32
 #include <windows.h>
 #endif
-
 
 std::wstring AppController::toWide(const std::string& s) {
     if (s.empty()) return L"";
@@ -129,7 +127,6 @@ void AppController::handleCommand(const std::string& command) {
         sendJson(action.find("create_vault")==0 ? "vault_created" : action.find("mount_vault")==0 ? "vault_mounted" : "error",false,e.what());
     }
 }
-
 
 void AppController::handleCreateVault(const std::string& command) {
     // Format: create_vault|path|sizeGB|isDeniable|primaryPassword|hiddenPassword

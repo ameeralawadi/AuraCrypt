@@ -5,8 +5,8 @@ const { spawn } = require("child_process");
 const { createAssistantClient } = require("./assistant-service.cjs");
 const { createUpdater, hashFile, releaseNotesUrl, versionParts } = require("./update-service.cjs");
 const assistantClient = createAssistantClient();
-// Existing installs keep their data in the folder named after the old package name. Only Electron's default is replaced: a test harness may already have chosen a profile.
-if (app.getPath("userData") === path.join(app.getPath("appData"), "auracrypt")) app.setPath("userData", path.join(app.getPath("appData"), "quick-start"));
+// Existing installs keep their data in the folder named after the old package name; Electron derives its default from the current one. Only Electron's default is replaced: a test harness may already have chosen a profile.
+if (app.getPath("userData") === path.join(app.getPath("appData"), app.getName())) app.setPath("userData", path.join(app.getPath("appData"), "quick-start"));
 if (process.platform === "win32") app.setAppUserModelId("com.auracrypt.desktop");
 // Installed builds ignore developer overrides: a user-level environment variable must not swap the engine that receives vault passwords.
 if (app.isPackaged) for (const name of Object.keys(process.env)) if (name.toUpperCase().startsWith("AURACRYPT_")) delete process.env[name]; // Windows ignores case in these names

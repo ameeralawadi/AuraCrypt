@@ -37,6 +37,7 @@ function harness(t, { fileWorker, singleInstance = true, vaultDir, root: existin
   const setPaths = [];
   // Like Electron: userData defaults to <appData>/<package name> until something sets it.
   const paths = { appData: root, userData: presetUserData || path.join(root, "auracrypt") };
+  app.getName = () => "auracrypt";
   app.setPath = (name, value) => { setPaths.push([name, value]); paths[name] = value; };
   app.getPath = (name) => paths[name] ?? root;
   let quitCalls = 0, killCalls = 0, exitCalls = 0;
