@@ -1,7 +1,5 @@
 #include <iostream>
 #include <string>
-#include <memory>
-#include <future>
 #include <stdexcept>
 #include "core/CryptoEngine.h"
 #include "core/FileShredder.h"
@@ -74,18 +72,17 @@ int wmain(int argc, wchar_t *argv[]) {
         else if(action!=L"verify"&&action!=L"create")return 1;
         return 0;
     }
-    if(argc>=2 && (std::wstring(argv[1])==L"--shred-job" || std::wstring(argv[1])==L"--shred-job-v2")) {
-        const bool approvedMode=std::wstring(argv[1])==L"--shred-job-v2";
-        if(argc!=(approvedMode?8:4) || (std::wstring(argv[3])!=L"3"&&std::wstring(argv[3])!=L"7")) {
-            std::cerr<<"Invalid shred request. No bytes were overwritten.";return approvedMode?2:1;
+    if(argc>=2 && std::wstring(argv[1])==L"--shred-job-v2") {
+        if(argc!=8 || (std::wstring(argv[3])!=L"3"&&std::wstring(argv[3])!=L"7")) {
+            std::cerr<<"Invalid shred request. No bytes were overwritten.";return 2;
         }
         FileShredder::ApprovedIdentity approved;
-        if(approvedMode){approved.device=identityNumber(argv[4]);approved.fileIndex=identityNumber(argv[5]);approved.size=identityNumber(argv[6]);approved.lastWriteFiletime=identityNumber(argv[7]);}
+        approved.device=identityNumber(argv[4]);approved.fileIndex=identityNumber(argv[5]);approved.size=identityNumber(argv[6]);approved.lastWriteFiletime=identityNumber(argv[7]);
         std::wstring reason;
-        if(!isSafeToEncrypt(argv[2],reason)) {std::cerr<<"This path is protected from shredding. No bytes were overwritten.";return approvedMode?2:1;}
-        const auto result=FileShredder::shredFileChecked(argv[2],std::stoi(argv[3]),approvedMode?&approved:nullptr);
+        if(!isSafeToEncrypt(argv[2],reason)) {std::cerr<<"This path is protected from shredding. No bytes were overwritten.";return 2;}
+        const auto result=FileShredder::shredFileChecked(argv[2],std::stoi(argv[3]),&approved);
         if(!result.succeeded())std::cerr<<result.message;
-        return result.succeeded()?0:!approvedMode?1:result.status==FileShredder::Status::Rejected?2:3;
+        return result.succeeded()?0:result.status==FileShredder::Status::Rejected?2:3;
     }
     // --file-job-v2 encrypt|decrypt <file> <folder>: reads the file without changing it and creates one new
     // output in <folder>, printed as "output <path>". --file-job-v2 verify <file>: decrypts in memory and
@@ -116,19 +113,9 @@ int wmain(int argc, wchar_t *argv[]) {
         if(engine.legacyFormatRead) std::cout<<"legacy-format"<<std::endl; // the app warns that block order wasn't checked
         return 0;
     }
-    // Initialize WinFSP Side-by-Side bindings
-    // Remove FspLoad, dynamic resolution handles it now
-
-    // Basic standard I/O CLI loop to replace Qt UI
-    // Password-protected vaults do not depend on the separate file-encryption master key.
-    bool vaultOnly=argc>1 && std::wstring(argv[1])==L"--vault-only";
-    std::unique_ptr<SecurityManager> security;
-    if(!vaultOnly) {
-        security=std::make_unique<SecurityManager>();
-        auto [success,msg]=security->initializeKey("");
-        if(!success) { std::cerr<<"File encryption key unavailable"<<std::endl; return 1; }
-    }
-    AppController appController(security.get());
+    // Vault mode, started by the app as --vault-only. Password-protected vaults do not depend on the
+    // separate file-encryption key, so it is never loaded here.
+    AppController appController(nullptr);
 
     std::cout << "{\"status\": \"ready\", \"message\": \"AuraCrypt engine ready\"}" << std::endl;
 

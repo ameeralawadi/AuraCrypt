@@ -9,7 +9,7 @@ add_library(vault_core src/core/VaultCryptoEngine.cpp vendor/argon2/src/argon2.c
 target_include_directories(vault_core PUBLIC src vendor/argon2/include PRIVATE vendor/argon2/src)
 target_compile_definitions(vault_core PUBLIC NOMINMAX UNICODE _UNICODE _CRT_SECURE_NO_WARNINGS)
 target_link_libraries(vault_core PUBLIC bcrypt)
-add_executable(USB_Encryptor src/main.cpp src/core/SafetyFilters.cpp src/core/SecurityManager.cpp src/core/WinFspDynamic.cpp src/core/CryptoEngine.cpp src/core/FileShredder.cpp src/core/VirtualDrive.cpp src/core/WinExplorer.cpp src/core/AppController.cpp)
+add_executable(USB_Encryptor src/main.cpp src/core/SafetyFilters.cpp src/core/SecurityManager.cpp src/core/WinFspDynamic.cpp src/core/CryptoEngine.cpp src/core/FileShredder.cpp src/core/VirtualDrive.cpp src/core/AppController.cpp)
 target_include_directories(USB_Encryptor PRIVATE "${WINFSP_INCLUDE_DIR}")
 target_link_libraries(USB_Encryptor PRIVATE vault_core setupapi ole32 oleaut32 uuid version shlwapi crypt32 advapi32)
 if(MSVC)

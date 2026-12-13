@@ -5,7 +5,6 @@
 #include <cstring>
 #include <filesystem>
 #include <fstream>
-#include <future>
 #include <iostream>
 #include <iterator>
 #include <stdexcept>
@@ -22,17 +21,17 @@ static std::vector<unsigned char> testKey() {
     return key;
 }
 
-// Runs one in-place encrypt or decrypt job through processTarget, which removes its input.
-static bool runJob(const fs::path& file, bool encrypt, bool* legacy = nullptr) {
+// Runs one encrypt or decrypt job that writes its output into out and leaves the input in place.
+static bool runJob(const fs::path& file, bool encrypt, const fs::path& out, bool* legacy = nullptr) {
     CryptoEngine engine(testKey());
-    engine.setShredPasses(3);
-    std::promise<bool> done;
-    auto finished = done.get_future();
-    engine.onFinished = [&done](bool ok, const std::string&) { done.set_value(ok); };
-    engine.processTarget(file.wstring(), encrypt);
-    const bool ok = finished.get();
+    try {
+        if (encrypt) engine.encryptFileTo(file, out);
+        else engine.decryptFileTo(file, out);
+    } catch (const std::exception&) {
+        return false;
+    }
     if (legacy) *legacy = engine.legacyFormatRead;
-    return ok;
+    return true;
 }
 
 static void writeAll(const fs::path& path, const std::string& bytes) {
@@ -64,12 +63,17 @@ static fs::path freshFolder(const fs::path& folder) {
     return folder;
 }
 
-static std::string encrypt(const fs::path& folder, const std::wstring& name, const std::string& content) {
+// Each job reads its input from folder and writes into a separate, empty folder/out.
+static fs::path jobFolders(const fs::path& folder) {
     freshFolder(folder);
+    return freshFolder(folder / L"out");
+}
+
+static std::string encrypt(const fs::path& folder, const std::wstring& name, const std::string& content) {
+    const auto out = jobFolders(folder);
     writeAll(folder / name, content);
-    check(runJob(folder / name, true), "encryption failed");
-    const auto output = onlyFile(folder);
-    return readAll(output);
+    check(runJob(folder / name, true, out), "encryption failed");
+    return readAll(onlyFile(out));
 }
 
 // Start offset of every chunk record in a v3 file; the first one is where the header ends.
@@ -94,19 +98,19 @@ static std::string chunk(const std::string& file, const std::vector<size_t>& sta
 }
 
 static void expectDecrypts(const fs::path& folder, const std::string& encrypted, const std::wstring& name, const std::string& content, bool expectLegacy = false) {
-    freshFolder(folder);
+    const auto out = jobFolders(folder);
     writeAll(folder / L"input.AuraCrypt", encrypted);
     bool legacy = !expectLegacy;
-    check(runJob(folder / L"input.AuraCrypt", false, &legacy), "a valid file did not decrypt");
-    check(onlyFile(folder) == folder / name, "decryption did not restore the original name");
-    check(readAll(folder / name) == content, "decrypted content differs");
+    check(runJob(folder / L"input.AuraCrypt", false, out, &legacy), "a valid file did not decrypt");
+    check(onlyFile(out) == out / name, "decryption did not restore the original name");
+    check(readAll(out / name) == content, "decrypted content differs");
     check(legacy == expectLegacy, "legacy format was reported wrongly");
 }
 static void expectRejected(const fs::path& folder, const std::string& encrypted, const char* what) {
-    freshFolder(folder);
+    const auto out = jobFolders(folder);
     writeAll(folder / L"tampered.AuraCrypt", encrypted);
-    if (runJob(folder / L"tampered.AuraCrypt", false)) throw std::runtime_error(what);
-    check(onlyFile(folder) == folder / L"tampered.AuraCrypt", "a rejected file left an output behind");
+    if (runJob(folder / L"tampered.AuraCrypt", false, out)) throw std::runtime_error(what);
+    check(fs::is_empty(out), "a rejected file left an output behind");
 }
 
 // The --file-job-v2 API: inputs stay untouched, outputs land only in the given folder, verify writes nothing,

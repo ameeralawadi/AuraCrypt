@@ -21,13 +21,9 @@ const backendPath = path.resolve(
   __dirname,
   "../../engine/build-vault/Release/USB_Encryptor.exe",
 );
-test("legacy shred preflight retains exit 1 while v2 uses rejected exit 2", () =>
+test("shred preflight rejects with exit 2", () =>
   fixture(async (folder) => {
     const absent = path.join(folder, "does-not-exist.txt");
-    for (const args of [["--shred-job", absent, "1"], ["--shred-job", absent, "3"]]) {
-      const result = spawnSync(backendPath, args, { windowsHide: true, encoding: "utf8" });
-      assert.equal(result.status, 1, result.stderr);
-    }
     const result = spawnSync(backendPath, ["--shred-job-v2", absent, "1", "0", "0", "0", "0"], { windowsHide: true });
     assert.equal(result.status, 2);
   }));

@@ -1,14 +1,11 @@
 #include "AppController.h"
-#include "SafetyFilters.h"
 #include <iostream>
 #include <sstream>
 #include <filesystem>
-#include <fstream>
 
 // Platform-specific helpers
 #ifdef _WIN32
 #include <windows.h>
-#include <shlobj.h>
 #endif
 
 // ---------- Utility Helpers ----------
@@ -100,27 +97,8 @@ void AppController::sendJson(const std::string& action,bool success,const std::s
 
 static const char* const UNFINISHED_FILES="Vault paused: the disk holding this vault is full or failing, so a file that was still being copied is incomplete. Free some space and retry Close, or retry Close now to keep only the part that was written.";
 
-// ---------- Constructor / Destructor ----------
-
-AppController::AppController(SecurityManager* securityManager) 
-    : m_securityManager(securityManager), m_engine(nullptr) {
-    
-    auto masterKey = m_securityManager ? m_securityManager->getMasterKey() : std::vector<unsigned char>{};
-    if (!masterKey.empty()) {
-        m_engine = new CryptoEngine(masterKey);
-        SecureZeroMemory(masterKey.data(), masterKey.size()); // the engine holds its own locked copy
-        m_engine->onProgress = [this](int current, int total, const std::string& fileName) {
-            this->onCryptoProgress(current, total, fileName);
-        };
-        m_engine->onLog = [this](const std::string& message) {
-            this->onCryptoLog(message);
-        };
-        m_engine->onFinished = [this](bool success, const std::string& message) {
-            this->onCryptoFinished(success, message);
-        };
-    }
-    updateDashboardCounters();
-}
+// Vault passwords never depend on the separate file-encryption key, so the controller does not use it.
+AppController::AppController(SecurityManager*) {}
 
 AppController::~AppController() {
     // main normally obtains a successful prepareShutdown acknowledgement first.
@@ -129,32 +107,7 @@ AppController::~AppController() {
         std::cerr << "Vault persistence failed during shutdown; retaining state and retrying." << std::endl;
         Sleep(5000);
     }
-    delete m_engine;
 }
-
-// ---------- Dashboard ----------
-
-void AppController::updateDashboardCounters() {
-    // Count .vault files in the user's Documents/AuraCryptVaults folder
-    std::string vaultsDir;
-#ifdef _WIN32
-    char docPath[MAX_PATH];
-    if (SUCCEEDED(SHGetFolderPathA(NULL, CSIDL_PERSONAL, NULL, 0, docPath))) {
-        vaultsDir = std::string(docPath) + "\\AuraCryptVaults";
-    }
-#endif
-    m_vaultCount = 0;
-    m_encryptedCount = 0;
-    if (!vaultsDir.empty() && std::filesystem::exists(vaultsDir)) {
-        for (auto& entry : std::filesystem::directory_iterator(vaultsDir)) {
-            if (entry.path().extension() == ".vault") {
-                m_vaultCount++;
-            }
-        }
-    }
-}
-
-// ---------- Main Command Dispatcher ----------
 
 void AppController::handleCommand(const std::string& command) {
     if (command.empty()) return;
@@ -173,16 +126,6 @@ void AppController::handleCommand(const std::string& command) {
         handleDismountVault();
     } else if (action == "prepare_shutdown") {
         prepareShutdown(command == "prepare_shutdown|if_unused");
-    } else if (action == "list_vaults") {
-        handleListVaults();
-    } else if (action == "encrypt") {
-        if (delimPos != std::string::npos) {
-            requestEncryption(command.substr(delimPos + 1));
-        }
-    } else if (action == "decrypt") {
-        if (delimPos != std::string::npos) {
-            requestDecryption(command.substr(delimPos + 1));
-        }
     } else if (action == "status") {
         sendJson("status", true, "Vault engine ready");
     } else {
@@ -251,7 +194,6 @@ void AppController::handleCreateVault(const std::string& command) {
                                              primaryPassword, hiddenSizeBytes, hiddenPassword);
 
     if (result) {
-        updateDashboardCounters();
         sendJson("vault_created", true, "Vault created successfully at " + path);
     } else {
         sendJson("vault_created", false, m_vaultEngine.lastError());
@@ -323,112 +265,4 @@ bool AppController::prepareShutdown(bool onlyIfUnused) {
     const bool ok=releaseVault();
     sendJson("vault_shutdown",ok,ok ? "Vault state saved; shutdown is safe." : m_virtualDrive && m_virtualDrive->unfinishedFiles() ? UNFINISHED_FILES : "Vault paused: shutdown was stopped because its directory could not be saved. Keep the app open, restore disk access and retry Close.");
     return ok;
-}
-
-void AppController::handleListVaults() {
-    // Scan Documents/AuraCryptVaults for .vault files
-    std::string vaultsDir;
-#ifdef _WIN32
-    char docPath[MAX_PATH];
-    if (SUCCEEDED(SHGetFolderPathA(NULL, CSIDL_PERSONAL, NULL, 0, docPath))) {
-        vaultsDir = std::string(docPath) + "\\AuraCryptVaults";
-    }
-#endif
-
-    std::string jsonArray = "[";
-    bool first = true;
-
-    if (!vaultsDir.empty() && std::filesystem::exists(vaultsDir)) {
-        for (auto& entry : std::filesystem::directory_iterator(vaultsDir)) {
-            if (entry.path().extension() == ".vault") {
-                if (!first) jsonArray += ",";
-                first = false;
-                
-                uint64_t fileSize = std::filesystem::file_size(entry.path());
-                std::string name = entry.path().stem().string();
-                std::string fullPath = entry.path().string();
-                
-                // Escape backslashes for JSON
-                std::string escapedPath;
-                for (char c : fullPath) {
-                    if (c == '\\') escapedPath += "\\\\";
-                    else escapedPath += c;
-                }
-                
-                jsonArray += "{\"name\":\"" + name + "\","
-                           + "\"path\":\"" + escapedPath + "\","
-                           + "\"sizeBytes\":" + std::to_string(fileSize) + ","
-                           + "\"mounted\":" + (m_vaultEngine.isMounted() ? "true" : "false") + "}";
-            }
-        }
-    }
-
-    jsonArray += "]";
-
-    std::cout << "{\"action\":\"vault_list\",\"success\":true,\"vaults\":" << jsonArray << "}" << std::endl;
-    std::cout.flush();
-}
-
-// ---------- File Encryption (existing) ----------
-
-void AppController::requestEncryption(const std::string& path) {
-    handleBackgroundAction(toWide(path), true);
-}
-
-void AppController::requestDecryption(const std::string& path) {
-    handleBackgroundAction(toWide(path), false);
-}
-
-void AppController::handleBackgroundAction(const std::wstring& targetPath, bool isEncrypt) {
-    if (!m_engine) {
-        sendJson(isEncrypt ? "encrypt" : "decrypt", false, "Not authorized. No hardware key loaded.");
-        return;
-    }
-
-    std::wstring reason;
-    if (!isSafeToEncrypt(targetPath, reason)) {
-        // Convert wide reason to narrow for JSON
-        int len = WideCharToMultiByte(CP_UTF8, 0, reason.c_str(), -1, NULL, 0, NULL, NULL);
-        std::string narrowReason(len - 1, 0);
-        WideCharToMultiByte(CP_UTF8, 0, reason.c_str(), -1, &narrowReason[0], len, NULL, NULL);
-        sendJson(isEncrypt ? "encrypt" : "decrypt", false, "Safety blocked: " + narrowReason);
-        return;
-    }
-
-    m_progress = 0;
-    m_currentTask = isEncrypt ? "Encrypting..." : "Decrypting...";
-    sendJson("progress", true, m_currentTask);
-    
-    m_engine->processTarget(targetPath, isEncrypt);
-    
-    m_progress = 100;
-    m_currentTask = "Idle";
-    sendJson(isEncrypt ? "encrypted" : "decrypted", true, "Operation completed.");
-    updateDashboardCounters();
-}
-
-void AppController::onCryptoProgress(int current, int total, const std::string& fileName) {
-    if (total > 0) {
-        m_progress = (current * 100) / total;
-    }
-    sendJson("progress", true, "Processing " + fileName + " (" + std::to_string(m_progress) + "%)");
-}
-
-void AppController::onCryptoFinished(bool success, const std::string& message) {
-    m_progress = 100;
-    m_currentTask = "Idle";
-    sendJson("finished", success, message);
-    if (success) updateDashboardCounters();
-}
-
-void AppController::onCryptoLog(const std::string& message) {
-    sendJson("log", true, message);
-}
-
-void AppController::addContextMenuEntries() {
-    sendJson("context_menu", true, "Context menus added.");
-}
-
-bool AppController::isSafeToEncrypt(const std::wstring& target, std::wstring& reason) {
-    return ::isSafeToEncrypt(target, reason);
 }

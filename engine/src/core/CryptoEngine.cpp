@@ -3,8 +3,6 @@
 #include <bcrypt.h>
 #include <fstream>
 #include <iostream>
-#include <thread>
-#include <future>
 #include <random>
 #include <cstring>
 #include <algorithm>
@@ -63,22 +61,10 @@ static std::wstring utf8_decode(const std::string &str) {
 }
 
 CryptoEngine::CryptoEngine(const std::vector<unsigned char>& masterKey)
-    : masterKey(masterKey), processedCount(0), totalFiles(0), m_shredPasses(7) {
+    : masterKey(masterKey) {
     lockKeyPages(this->masterKey); // the file key copy stays out of the page file
 }
 CryptoEngine::~CryptoEngine() { wipeKey(masterKey); }
-
-void CryptoEngine::setShredPasses(int passes) {
-    m_shredPasses = passes;
-}
-
-int CryptoEngine::getShredPasses() const {
-    return m_shredPasses;
-}
-
-void CryptoEngine::processTarget(const std::wstring& path, bool isEncrypt) {
-    processTargetInternal(path, isEncrypt);
-}
 
 static bool hasEncryptedExtension(const fs::path& path) {
     auto extension=path.extension().wstring();
@@ -99,16 +85,16 @@ static fs::path createPartial(const fs::path& folder) {
     throw std::runtime_error("Cannot create the output in the selected folder.");
 }
 
-// Gives the finished partial file its name without replacing anything; numbered names avoid collisions when allowed.
-static fs::path publishPartial(const fs::path& partial, const fs::path& folder, const fs::path& name, bool numbered) {
+// Gives the finished partial file its name without replacing anything; numbered names avoid collisions.
+static fs::path publishPartial(const fs::path& partial, const fs::path& folder, const fs::path& name) {
     const auto stem = name.stem().wstring(), extension = name.extension().wstring();
-    for (int index = 0; index < (numbered ? 10000 : 1); index++) {
+    for (int index = 0; index < 10000; index++) {
         const auto target = index ? folder / (stem + L" (decrypted " + std::to_wstring(index) + L")" + extension) : folder / name;
         if (MoveFileExW(partial.c_str(), target.c_str(), MOVEFILE_WRITE_THROUGH)) return target;
         const auto error = GetLastError();
         if (error != ERROR_ALREADY_EXISTS && error != ERROR_FILE_EXISTS) throw std::runtime_error("Could not save the output file.");
     }
-    throw std::runtime_error(numbered ? "Choose a folder with fewer duplicate file names." : "The output already exists.");
+    throw std::runtime_error("Choose a folder with fewer duplicate file names.");
 }
 
 // Removes an unfinished partial file on every failure path.
@@ -144,36 +130,18 @@ struct Sha256 {
 };
 
 fs::path CryptoEngine::encryptFileTo(const fs::path& input, const fs::path& folder) {
-    return transformFile(input, true, folder, false, nullptr);
+    return transformFile(input, true, folder, nullptr);
 }
 fs::path CryptoEngine::decryptFileTo(const fs::path& input, const fs::path& folder) {
-    return transformFile(input, false, folder, false, nullptr);
+    return transformFile(input, false, folder, nullptr);
 }
 std::string CryptoEngine::plaintextSha256(const fs::path& input) {
     std::string hash;
-    transformFile(input, false, fs::path(), false, &hash);
+    transformFile(input, false, fs::path(), &hash);
     return hash;
 }
 
-bool CryptoEngine::processFile(const std::filesystem::path& path, bool isEncrypt) {
-    if (isEncrypt == hasEncryptedExtension(path)) return false;
-    try {
-        transformFile(path, isEncrypt, path.parent_path(), true, nullptr);
-    } catch (const std::exception& e) {
-        if (onLog) {
-            onLog("Error processing " + utf8_encode(path.wstring()) + ": " + e.what());
-        }
-        return false;
-    }
-
-    int current = ++processedCount;
-    if (onProgress) {
-        onProgress(current, totalFiles, utf8_encode(path.wstring()));
-    }
-    return true;
-}
-
-fs::path CryptoEngine::transformFile(const fs::path& path, bool isEncrypt, const fs::path& folder, bool consumeInput, std::string* plaintextHash) {
+fs::path CryptoEngine::transformFile(const fs::path& path, bool isEncrypt, const fs::path& folder, std::string* plaintextHash) {
         if (isEncrypt == hasEncryptedExtension(path))
             throw std::runtime_error(isEncrypt ? "This file already has an encrypted extension." : "Select an .AuraCrypt file.");
         if (isEncrypt) {
@@ -277,9 +245,8 @@ fs::path CryptoEngine::transformFile(const fs::path& path, bool isEncrypt, const
             out.close();
 
             if(!out || in.bad()) throw std::runtime_error("File output was incomplete.");
-            const auto published = publishPartial(partial.path, folder, newName, !consumeInput);
+            const auto published = publishPartial(partial.path, folder, newName);
             partial.path.clear();
-            if(consumeInput && !FileShredder::shredFile(path.wstring(), m_shredPasses)) throw std::runtime_error("Could not remove the temporary input.");
             return published;
         } else {
             BCRYPT_ALG_HANDLE hAlg = NULL;
@@ -361,7 +328,6 @@ fs::path CryptoEngine::transformFile(const fs::path& path, bool isEncrypt, const
             if (plaintextHash) {
                 hasher = std::make_unique<Sha256>();
             } else {
-                if(consumeInput && fs::exists(folder / outName)) throw std::runtime_error("The output already exists.");
                 partial.path = createPartial(folder);
                 out.open(partial.path, std::ios::binary);
                 if(!out) throw std::runtime_error("Cannot create the recovered file.");
@@ -448,50 +414,8 @@ fs::path CryptoEngine::transformFile(const fs::path& path, bool isEncrypt, const
             if (!success || !out) throw std::runtime_error(failure); // the guard removes the partial plaintext
             if (hasher) { *plaintextHash = hasher->hex(); return fs::path(); }
 
-            const auto published = publishPartial(partial.path, folder, outName, !consumeInput);
+            const auto published = publishPartial(partial.path, folder, outName);
             partial.path.clear();
-            if (consumeInput) fs::remove(path);
             return published;
         }
-}
-
-void CryptoEngine::processTargetInternal(const std::wstring& targetPath, bool isEncrypt) {
-    processedCount = 0;
-    totalFiles = 0;
-
-    std::vector<fs::path> files;
-    try {
-        fs::path p(targetPath);
-        if (fs::is_directory(p)) {
-            for (const auto& entry : fs::recursive_directory_iterator(p)) {
-                if (entry.is_regular_file()) {
-                    files.push_back(entry.path());
-                }
-            }
-        } else if (fs::is_regular_file(p)) {
-            files.push_back(p);
-        } else {
-            if (onFinished) onFinished(false, "Target does not exist or is inaccessible.");
-            return;
-        }
-    } catch (const std::exception& e) {
-        if (onLog) onLog(std::string("Error reading target: ") + e.what());
-        if (onFinished) onFinished(false, "Failed to read target path.");
-        return;
-    }
-
-    totalFiles = files.size();
-    if (totalFiles == 0) {
-        if (onFinished) onFinished(true, "No files found to process.");
-        return;
-    }
-
-    // Electron runs file operations in separate workers, so this job is synchronous.
-    {
-        bool success=true;
-        for (const auto& path : files) {
-            if(!processFile(path, isEncrypt)) success=false;
-        }
-        if (onFinished) onFinished(success, success ? "Completed processing files." : "One or more files could not be processed.");
-    }
 }
