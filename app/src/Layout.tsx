@@ -13,7 +13,9 @@ import { DashboardWidgets } from "./DashboardWidgets";
 import { EncryptedVaults } from "./EncryptedVaults";
 import { FileTools } from "./FileTools";
 import { UpdateCard, UpdateDialog } from "./Updates";
-import { Assistant, ActivityPage, SettingsPage } from "./WorkspacePages";
+import { ActivityPage } from "./pages/ActivityPage";
+import { Assistant } from "./pages/AssistantPage";
+import { SettingsPage } from "./pages/SettingsPage";
 
 type NavEntry = { page: Page; label: string; icon: IconName };
 
