@@ -93,7 +93,6 @@ export function KeyManager() {
       <section id="key" className="settings-section" aria-labelledby="key-h">
         <div className="settings-section-head-row">
           <h2 id="key-h">File key</h2>
-          {/* TODO: key-state reports only exists/pinEnabled. Show "Created <date> · <backup state>" once the API exposes them. */}
           {state === null && !error && <span className="settings-meta" role="status">Checking file key…</span>}
         </div>
         <p className="settings-lead">
@@ -136,7 +135,6 @@ export function KeyManager() {
                   <h3>Keep a copy off this PC</h3>
                   <p>A USB drive or another device. Not the folder you encrypt.</p>
                 </div>
-                {/* TODO: no API remembers where the backup was saved, so there is no "Show backup file" action yet. */}
               </li>
             </ol>
             <div className="key-restore-row">

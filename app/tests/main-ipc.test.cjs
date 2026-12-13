@@ -33,6 +33,8 @@ function harness(t, { fileWorker, singleInstance = true, vaultDir, root: existin
   app.isPackaged = installed;
   app.commandLine = { appendSwitch() {} };
   app.setAppUserModelId = (id) => assert.equal(id, "com.auracrypt.desktop");
+  const setPaths = [];
+  app.setPath = (name, value) => setPaths.push([name, value]);
   app.getPath = (name) => name === "userData" ? profile : root;
   let quitCalls = 0, killCalls = 0, exitCalls = 0;
   app.quit = () => { quitCalls++; };
@@ -150,7 +152,7 @@ function harness(t, { fileWorker, singleInstance = true, vaultDir, root: existin
   const event = { sender: webContents, reply: receive };
   return {
     app, backend, ipcMain, delivered, event, commands, workerCalls, trashCalls, vaultPath, createVault,
-    root, profile, vaults, dialogCalls, setups, opened, env,
+    root, profile, vaults, dialogCalls, setups, opened, env, setPaths,
     get relaunches() { return relaunches; },
     pickFolder(value) { folderPick = value; },
     createFile(name, contents = "disposable test content") {
@@ -200,6 +202,12 @@ test("installed builds drop developer overrides however their names are capitali
   const extraEnv = { AuraCrypt_File_Key_Dir: "C:\\elsewhere", auracrypt_debug: "1" };
   assert.deepEqual(overrides(harness(t, { installed: true, extraEnv })), []);
   assert.ok(overrides(harness(t, { extraEnv })).includes("auracrypt_debug"), "development builds keep them");
+});
+
+test("userData stays pinned to the legacy quick-start folder", (t) => {
+  const [call] = harness(t).setPaths;
+  assert.equal(call[0], "userData");
+  assert.match(call[1], /quick-start$/);
 });
 
 test("backend messages survive split UTF-8 JSON frames", (t) => {

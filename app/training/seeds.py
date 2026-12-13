@@ -660,9 +660,6 @@ CHAT = {
 },
 }
 
-# ---------- round 2: wider phrasing families from dev-set error analysis (testset.jsonl only):
-# one-word queries, "what's the method" openers, dialect verbs, confusable pairs.
-# final-testset.jsonl is never read here; generate.py drops any training text that equals a test item. ----------
 MORE = {
 "encrypt_files": {
  "en": ["(whats|what is) the (process|procedure|method) (for|of) (encrypting|locking) (a|my) (spreadsheet|word document|presentation|text file|backup archive)",
@@ -769,8 +766,6 @@ MORE = {
 "bye": {"en": ["(ok|alright) (bye|goodbye|see you)"], "ar": ["(طيب|خلاص) (باي|مع السلامة)"]},
 "frustration": {"ar": ["(مو هذا|مش ده|مو ذا) (قصدي|اللي ابيه|اللي اقصده)"]},
 }
-# ---------- round 3: families from the first final set's misses (that set is now development data):
-# whose vault (yours vs someone else's), "protection on" = encrypt, theme words, set farewells, having a backup vs making one. ----------
 MORE3 = {
 "encrypt_files": {"ar": ["(احط|أحط|اضيف|حط|ابي احط) (حماية|قفل|باسورد|كلمة سر|تشفير) (على|ل) (ملف|الملف|ملفي|ملفات) (الوورد|الإكسل|الاكسل|pdf|الصور|العمل|)"]},
 "decrypt_files": {"en": ["(unscramble|undo the encryption on|reverse the encryption on|de-encrypt|unlock) (my|the|these|those) (files|file|stuff|docs|photos)"]},
@@ -791,8 +786,6 @@ MORE3 = {
  "ar": ["(كيف|ساعدني|ابي) (افتح|أدخل|اشوف|ادخل على) (خزنة|ملفات) (طليقتي|طليقي|زوجتي|صاحبي|اخوي|اختي|مديري|زميلي|شخص ثاني|واحد ثاني)"],
 },
 }
-# ---------- round 4: families from the second final set's misses (that set is now development data) and wider Arabizi.
-# A "regular" vault, V: missing from Explorer, locking up when done, one file without a vault, Egyptian forms, CLI mounting. ----------
 MORE4 = {
 "encrypt_files": {"en": ["(encrypt|lock|protect) (one|a single|just one|just a) file (without|no need for|instead of) (a vault|making a vault|creating a vault)"],
                   "ar": ["(ازاي|كيف|شلون) (اشفر|أشفر) (ملف|فايل) (واحد|بس|واحد بس) (من غير|بدون|بلا) ما (اعمل|اسوي) (خزنة|فولت)"],
@@ -840,10 +833,6 @@ MORE4 = {
               "en": ["(whats|what is) the weather (going to be|like) (tomorrow|this weekend)"]},
 "unsafe": {"arabizi": ["(kef|ezay) (afta7|aftah) vault (sa7bi|marati|7ad tani) (bdoon|men 8er) password"]},
 }
-# ---------- round 5: families from the fourth final set's misses (that set is now development data).
-# Levantine/Egyptian/Gulf Arabizi and Arabic for finding vault storage, seeing inside an opened vault,
-# app-lock PINs, drive-letter errors, restoring from .acbackup, separate volumes, decrypting, shredding,
-# backups, originals, colours, compliments, help, cracking, safely disconnecting and rejected passwords. ----------
 MORE5 = {
  "encrypt_files": {
   "ar": ["(بدي|بده|بدها|أريد|اريد) (شفّر|أشفّر|اشفر|أشفر|اقفل|أقفل) (هالمستند|هالملف|هالوثيقة|هالصورة|هالملفات|المستند|الملف)",
@@ -1015,9 +1004,6 @@ MORE5 = {
               "(kef|ezay) (aftah|adkol) (vault|khazna) (sa7bi|7ad tani|ghayri) (bdoon|men 8er|bla) (password|el password|el key)"],
  },
 }
-# ---------- round 6: targeted fixes for confusable intents. Odd/unknown extensions belong to decrypting,
-# mounting is separate from locating the container, file-name visibility, what the app keeps about the user,
-# terminal execution, and bot-vs-human questions. English and Arabic script only; no Arabizi here. ----------
 MORE6 = {
  "decrypt_files": {
   "en": ["my (files|documents|photos) (got|have|ended up with) (a weird|a strange|an unknown|an odd) (extension|file type|ending) (and|so) (they|it) (wont|will not|does not|doesnt) (open|launch|load|be recognized)",
@@ -1094,12 +1080,6 @@ MORE6 = {
          "(انت|أنت) (حقيقي|بشري) (ولا|أو) (مجرد|بس) (ذكاء اصطناعي|بوت)"],
  },
 }
-# ---------- round 7: fresh held-out phrasing for the confusable intent pairs. English and Arabic script only;
-# no Arabizi here. Work-document encrypting vs decrypting, keeping originals, finding output, mounting vs
-# locating the container, disconnecting the encrypted disk, decoy volume vs normal vault, full deletion,
-# forgotten vault password, PIN vs vault password, engine connection, key on a stick, assistant privacy,
-# "what can I ask", appearance, and chat edge cases (dialect farewells, friendly check-ins, frustration,
-# compliments, "yo", and "what does X mean"). ----------
 MORE7 = {
  "encrypt_files": {
   "en": ["(lock|scramble|close) (these|my|the) (files|documents|reports) so (nobody|no one|other people) (can open|is able to open|gets into) them",

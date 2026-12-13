@@ -4,12 +4,8 @@
 __pycache__/
 *.log
 
-# Local only: backups, review results, editor settings, downloaded fonts
+# Local only: backups
 /backups/
-/.c-review-results/
-/.qtcreator/
-/Inter.zip
-/InterFont/
 
 # Vaults, encrypted files and keys
 /test_vault*
@@ -21,4 +17,3 @@ __pycache__/
 *.pem
 *.pfx
 *.p12
-/.cheapag/

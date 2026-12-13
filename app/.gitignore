@@ -25,16 +25,14 @@ dist-ssr
 
 # Disposable vault test runs and local validation outputs
 tests/.runs/
-tests/ui-smoke-result.json
 
 # Installer build output
 installer/out
 installer/**/bin
 installer/**/obj
 
-# Local snapshots, Cheap Agent worktrees, Python env
+# Local snapshots, Python env
 backups/
-.cheapag/
 training/.venv/
 
 training/models/

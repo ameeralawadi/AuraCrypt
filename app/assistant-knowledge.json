@@ -11,7 +11,7 @@
         "en": "AuraCrypt protects your vaults and files with AES-256, a widely trusted encryption standard.",
         "ar": "يحمي AuraCrypt خزناتك وملفاتك بتشفير AES-256، وهو معيار تشفير موثوق على نطاق واسع."
       },
-      "related": ["kb_encryption"], "source": "docs/engineering/DISCOVERY.md (source-observed native engine), key-service.cjs, docs/VAULT_VALIDATION.md"
+      "related": ["kb_encryption"], "source": "AuraCrypt engine behaviour; docs/VAULT_VALIDATION.md"
     },
     {
       "id": "kb_encryption", "category": "security", "title": "What encryption is", "title_ar": "ما هو التشفير",
@@ -109,7 +109,7 @@
         "en": "A key derivation function (KDF) turns a password into an encryption key. Password KDFs such as Argon2id, scrypt and PBKDF2 are deliberately slow and use a salt, so each guess costs an attacker real time. Argon2id and scrypt also need a lot of memory, which makes guessing on graphics cards and special hardware expensive.",
         "ar": "دالة اشتقاق المفاتيح (KDF) تحوّل كلمة المرور إلى مفتاح تشفير. دوال كلمات المرور مثل Argon2id و scrypt و PBKDF2 بطيئة عمداً وتستخدم ملحاً، فكل تخمين يكلّف المهاجم وقتاً حقيقياً. كما تحتاج Argon2id و scrypt إلى ذاكرة كبيرة، مما يجعل التخمين على بطاقات الرسوميات والعتاد المتخصص مكلفاً."
       },
-      "related": ["kb_salt", "kb_password_strength", "kb_auracrypt_algorithms"], "source": "RFC 9106 (Argon2); RFC 7914 (scrypt); NIST SP 800-132; docs/engineering/DISCOVERY.md"
+      "related": ["kb_salt", "kb_password_strength", "kb_auracrypt_algorithms"], "source": "RFC 9106 (Argon2); RFC 7914 (scrypt); NIST SP 800-132"
     },
     {
       "id": "kb_password_strength", "category": "security", "title": "Strong passwords", "title_ar": "كلمات المرور القوية",
@@ -259,7 +259,7 @@
         "en": "Deleting a file normally only removes its entry, so the data may stay on the drive until it is reused. On hard drives, overwriting a file usually replaces its data. SSDs and USB flash drives move data around internally (wear levelling), so overwriting a file cannot guarantee every old copy is gone, and backups, cloud sync or Windows snapshots may hold copies too. The reliable approach is to keep sensitive files encrypted from the start; AuraCrypt's shredding does not promise secure erasure on SSDs.",
         "ar": "حذف الملف عادةً يزيل مدخله فقط، فقد تبقى البيانات على القرص حتى يُعاد استخدام مكانها. في الأقراص الصلبة، الكتابة فوق الملف تستبدل بياناته عادةً. أما أقراص SSD والفلاشات فتنقل البيانات داخلياً (موازنة التآكل)، لذلك لا تضمن الكتابة فوق الملف إزالة كل النسخ القديمة، وقد توجد نسخ أيضاً في النسخ الاحتياطية أو مزامنة السحابة أو لقطات Windows. الطريقة الموثوقة هي إبقاء الملفات الحساسة مشفرة من البداية، والتمزيق في AuraCrypt لا يَعِد بمسح آمن على أقراص SSD."
       },
-      "related": ["kb_storage", "kb_recycle_bin"], "source": "NIST SP 800-88; AuraCrypt shredding limits (AGENTS.md security invariants)"
+      "related": ["kb_storage", "kb_recycle_bin"], "source": "NIST SP 800-88; AuraCrypt shredding limits"
     },
     {
       "id": "kb_backup_rule", "category": "security", "title": "The 3-2-1 backup rule", "title_ar": "قاعدة النسخ الاحتياطي 3-2-1",
@@ -340,7 +340,7 @@
         "en": "Because a lost key or container can't be recovered. Your file key is tied to this Windows account and PC: if Windows is reinstalled, the PC changes or the key is replaced, files encrypted with it can only be decrypted by restoring the encrypted .acbackup with its backup password. For a vault, keep a copy of the closed .vault container on another drive, since a damaged or deleted container can't be repaired.",
         "ar": "لأن المفتاح أو الحاوية الضائعة لا يمكن استرجاعها. مفتاح ملفاتك مرتبط بحساب Windows هذا وبالجهاز: إذا أُعيد تثبيت Windows أو تغيّر الجهاز أو استُبدل المفتاح، فلا يمكن فك تشفير الملفات التي شُفّرت به إلا باستعادة ملف ‎.acbackup‎ المشفر بكلمة مرور النسخة الاحتياطية. أما الخزنة فاحفظ نسخة من حاوية ‎.vault‎ وهي مغلقة على قرص آخر، لأن الحاوية التالفة أو المحذوفة لا يمكن إصلاحها."
       },
-      "facets": {}, "related": [], "source": "encrypt_files guide; AuraCrypt file-key backup and vault-container behaviour (AGENTS.md)"
+      "facets": {}, "related": [], "source": "encrypt_files guide; AuraCrypt file-key backup and vault-container behaviour"
     }
   ]
 }

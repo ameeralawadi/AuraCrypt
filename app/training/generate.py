@@ -22,7 +22,6 @@ def expand(template):
         result += expand(template[:match.start()] + option + template[match.end():])
     return result
 
-# ---------- noise ----------
 QWERTY = "qwertyuiop asdfghjkl zxcvbnm".split()
 NEAR = {c: (row[i - 1:i] + row[i + 1:i + 2]) for row in QWERTY for i, c in enumerate(row)}
 def typo(word):
@@ -103,7 +102,6 @@ def noisy(text, lang, chat):
         text = arabizi_variant(text)
     return re.sub(r"\s+", " ", text).strip()
 
-# ---------- build ----------
 def bases(spec):
     """All distinct expansions per language, capped per template."""
     out = []
