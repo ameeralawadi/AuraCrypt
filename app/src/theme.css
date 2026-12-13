@@ -70,7 +70,7 @@
   --onbad: #ffffff;
   color-scheme: dark;
 
-  /* Legacy aliases kept so shared/assistant styles resolve while pages are restyled. */
+  /* Aliases the shared and assistant styles still use. */
   --canvas: var(--bg);
   --sidebar: var(--side);
   --panel: var(--s1);
@@ -220,7 +220,7 @@ svg,
   font-variant-numeric: tabular-nums;
 }
 
-/* Motion stylesheet (spec 7.1). */
+/* Motion. */
 @keyframes ac-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes ac-fade{from{opacity:0}to{opacity:1}}
 @keyframes ac-dialog{from{opacity:0;transform:translateY(8px) scale(.985);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
@@ -1113,7 +1113,7 @@ select:focus-visible,
   color: var(--tx2);
 }
 
-/* Toasts: the only place with fixed colours (spec 6.9). */
+/* Toasts: the only place with fixed colours. */
 .toast {
   position: fixed;
   right: 32px;

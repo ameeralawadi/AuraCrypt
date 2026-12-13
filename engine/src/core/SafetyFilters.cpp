@@ -49,7 +49,6 @@ bool isSafeToEncrypt(const std::wstring& targetPath, std::wstring& outReason) {
     for (const auto& dangerous : DANGEROUS_DIRS) {
         std::wstring check1 = L"\\" + dangerous;
         std::wstring check2 = L":\\" + dangerous;
-        // Basic check if it contains the dangerous directory
         if (pathStrLower.find(check1) != std::wstring::npos || 
             (pathStrLower.length() >= check2.length() && 
              pathStrLower.compare(pathStrLower.length() - check2.length(), check2.length(), check2) == 0)) {
@@ -58,7 +57,6 @@ bool isSafeToEncrypt(const std::wstring& targetPath, std::wstring& outReason) {
         }
     }
 
-    // Check app dir
     wchar_t exePath[MAX_PATH];
     if (GetModuleFileNameW(NULL, exePath, MAX_PATH)) {
         fs::path appDir = fs::path(exePath).parent_path();

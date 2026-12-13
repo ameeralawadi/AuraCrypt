@@ -258,7 +258,7 @@
   margin-top: 0;
 }
 
-/* Full-height chat, as in the Assistant design: no page header, no inset panel. */
+/* Full-height chat: no page header, no inset panel. */
 .page-ai_assistant.main-workspace { padding: 0; overflow: hidden; }
 .page-ai_assistant > .page-container { max-width: none; height: 100%; }
 .assistant-chat-shell { display: flex; flex-wrap: wrap; height: 100%; border: 0; border-radius: 0; background: transparent; }

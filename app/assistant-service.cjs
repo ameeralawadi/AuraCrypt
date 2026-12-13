@@ -164,7 +164,6 @@ function validateQuestion(payload) {
   catch { throw new AssistantError('INVALID_QUESTION', 'The previous help topics are invalid. Start a new conversation.'); }
   return { question, priorGuideIds, context };
 }
-// ---------- intent model (assistant-model/, run in assistant-worker.cjs) ----------
 // Replies for the model's conversation intents, in English and Arabic. Guide answers come from the guidebook.
 const replies = {
   greeting: { en: ['Hi, how can I help?', 'Hello. What would you like to do?', 'Hey, how can I help?'],
@@ -293,7 +292,6 @@ function decide(question, priorGuideIds, top, lang) {
   return respect(message('clarify', lang, lines.unsure[lang], [...candidates, ...starters.filter(id => !candidates.includes(id))].slice(0, 4), provider));
 }
 
-// ---------- general knowledge (assistant-knowledge.json) ----------
 const kbTopic = (entry, lang) => ({ id: entry.id, title: (lang === 'ar' && entry.title_ar) || entry.title });
 // Reviewed modules only: the facet the question asks for ("is it secure", "how does it work") or the direct answer.
 function knowledgeReply(entry, lang, question, provider) {

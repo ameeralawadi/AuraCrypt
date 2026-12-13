@@ -119,7 +119,6 @@ int wmain(int argc, wchar_t *argv[]) {
 
     std::cout << "{\"status\": \"ready\", \"message\": \"AuraCrypt engine ready\"}" << std::endl;
 
-    // A simple event loop that waits for commands from Electron via stdin
     std::string line;
     line.reserve(65536); // commands carry vault passwords; a growing buffer would leave copies behind
     while (std::getline(std::cin, line)) {
@@ -128,7 +127,6 @@ int wmain(int argc, wchar_t *argv[]) {
             continue; // Persistence failed: retain the drive and accept a retry.
         }
         
-        // Let AppController handle the JSON command
         appController.handleCommand(line);
         // Create and open commands carry vault passwords; do not leave them in the reused line buffer.
         if (!line.empty()) SecureZeroMemory(line.data(), line.size());

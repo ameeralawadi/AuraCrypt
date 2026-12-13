@@ -28,7 +28,6 @@ const addSeen = (state, key) => { state.seen = [...state.seen.filter(item => ite
 const hasSeen = (state, key) => state.seen.includes(key);
 const textOf = (value, lang) => (value && (value[lang] || value.en)) || '';
 
-// ---------- context validation ----------
 function validateSeenKey(key) {
   const parts = key.split('.');
   if (parts[0] === 'chat') {
@@ -72,7 +71,6 @@ function validateContext(value) {
   return { topic: value.topic, seen: [...value.seen], offer: value.offer, awaiting: value.awaiting, refused: value.refused };
 }
 
-// ---------- matching ----------
 const fillerPhrases = data.filler.map(item => safety.normalize(item).trim()).filter(Boolean).sort((a, b) => b.split(' ').length - a.split(' ').length);
 const cleanEdges = text => text.trim().replace(/^[.+#-]+|[.+#-]+$/g, '').trim().replace(/\s+/g, ' ');
 function stripEdgeFiller(text) {
@@ -147,7 +145,6 @@ const internalsDetail = safety.words(data.internals.detail);
 const internalsOwn = safety.words(data.internals.own);
 const matchesInternalsCode = question => internalsCode.test(safety.normalize(question));
 
-// ---------- variants and lines ----------
 function pickVariant(list, prefix, state) {
   const used = state.seen.filter(key => key.startsWith(prefix + '.')).map(key => Number(key.slice(prefix.length + 1)));
   const fresh = list.findIndex((_, i) => !used.includes(i));
@@ -178,7 +175,6 @@ function chatReply(question, lang, state, { onlyId } = {}) {
   return { kind: 'chat', lang, answer: chosen.text, guideIds: [], related: [], options: [], action: null, provider: 'local' };
 }
 
-// ---------- topic helpers ----------
 const topicOf = (id, lang) => { const guide = guideById.get(id); return { id, title: (lang === 'ar' && guide.title_ar) || guide.title }; };
 const actionOf = (id, lang) => {
   const guide = guideById.get(id);
@@ -226,7 +222,6 @@ function fullOrNoMore(topicId, lang, state) {
   return chatLine('no_more', lang, state);
 }
 
-// ---------- layered replies ----------
 function crisisReply(question, lang, state) { return chatReply(question, lang, state, { onlyId: 'crisis' }); }
 function codeReply(lang, state) {
   const answer = pickLine('no_code', lang, state);
@@ -340,7 +335,6 @@ function asksReply(question, topicId, lang, state, top) {
   return givePart(topicId, part, lang, state, { opener: part === 'main' });
 }
 
-// ---------- composing a routed answer ----------
 function composeGuideAnswer(reply, question, lang, state) {
   const id = reply.guideIds[0];
   const config = topics[id];

@@ -241,7 +241,7 @@
 }
 
 
-/* Settings: sub-navigation plus flat sections, as in the Settings designs. */
+/* Settings: sub-navigation plus flat sections. */
 .settings-layout {
   display: flex;
   flex-wrap: wrap;

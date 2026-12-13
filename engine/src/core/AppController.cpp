@@ -3,12 +3,10 @@
 #include <sstream>
 #include <filesystem>
 
-// Platform-specific helpers
 #ifdef _WIN32
 #include <windows.h>
 #endif
 
-// ---------- Utility Helpers ----------
 
 std::wstring AppController::toWide(const std::string& s) {
     if (s.empty()) return L"";
@@ -113,7 +111,6 @@ void AppController::handleCommand(const std::string& command) {
     if (command.empty()) return;
 
     // Commands are pipe-delimited: action|arg1|arg2|...
-    // Extract the action (everything before the first '|')
     auto delimPos = command.find('|');
     std::string action = (delimPos != std::string::npos) ? command.substr(0, delimPos) : command;
 
@@ -136,7 +133,6 @@ void AppController::handleCommand(const std::string& command) {
     }
 }
 
-// ---------- Vault Commands ----------
 
 void AppController::handleCreateVault(const std::string& command) {
     // Format: create_vault|path|sizeGB|isDeniable|primaryPassword|hiddenPassword
@@ -181,7 +177,6 @@ void AppController::handleCreateVault(const std::string& command) {
         sendJson("vault_created", false, "Dismount the open vault before creating another one.");
         return;
     }
-    // Ensure the parent directory exists
     std::wstring widePath = toWide(path);
     std::filesystem::path parentDir = std::filesystem::path(widePath).parent_path();
     if (!parentDir.empty() && !std::filesystem::exists(parentDir)) {
